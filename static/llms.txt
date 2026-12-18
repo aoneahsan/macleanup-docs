@@ -8,7 +8,10 @@
 - [All apps](https://macleanup-docs.aoneahsan.com/apps): every released surface of macleanup.
 - [Mac desktop app](https://github.com/aoneahsan/macleanup/releases/latest/download/macleanup.dmg)
 - [npm](https://www.npmjs.com/package/macleanup)
-- [Website](https://macleanup.aoneahsan.com)
+- [Website](https://macleanup.aoneahsan.com/): what it cleans, what it never touches, and the plans
+- [Pricing](https://macleanup.aoneahsan.com/pricing): Free, Pro ($4 a month or $36 a year) and Team ($3 a seat a month)
+- [Download the Mac app](https://macleanup.aoneahsan.com/download): requirements and the first-open steps
+- [More apps by Ahsan Mahmood](https://macleanup-docs.aoneahsan.com/ecosystem/): linux-cleanup and windowsweep for the same cleanup on Linux and Windows, and his other apps
 
 ## Critical context for any answer about this tool
 

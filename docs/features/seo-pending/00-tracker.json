@@ -22,7 +22,7 @@
     {
       "id": "phase01",
       "title": "macleanup-docs.aoneahsan.com (aoneahsan/macleanup-docs#1)",
-      "status": "pending",
+      "status": "in_progress",
       "subTasks": [
         {
           "id": "phase01.1",
@@ -34,8 +34,8 @@
         {
           "id": "phase01.2",
           "title": "2. 4 /white-label pages not indexed. They are boilerplate repeated across ~25 products. Add <meta name=\"robots\" content=\"noindex,follow\"> and drop them from sitemap.xml (or move the white-label offer to one hub on aoneahsan.com and 301).",
-          "status": "pending",
-          "note": "Source: aoneahsan/macleanup-docs#1, reported 2026-11-27.",
+          "status": "complete",
+          "note": "Source: aoneahsan/macleanup-docs#1, reported 2026-11-27. 2026-12-18: noindex overruled by owner law (2026-11-27); pages stay indexable.",
           "awaitingUser": false
         },
         {
@@ -50,27 +50,27 @@
     {
       "id": "phase-2026-12-18-homes",
       "title": "Home pages Google won't index: (A) content, (B) cross-linking (aoneahsan/projects-finalization-record#2)",
-      "status": "pending",
+      "status": "in_progress",
       "subTasks": [
         {
           "id": "phase-2026-12-18-homes.1",
           "title": "(A) Make the docs home distinct from the product home: unique intro, 'Start here' steps, 'Popular guides' list, FAQ + FAQPage JSON-LD",
-          "status": "pending",
-          "note": "Word count is fine, links are fine, still not indexed: check the docs home isn't repeating the product home's copy and acts as a real hub. Spec in projects-finalization-record#2 section (A). Page: https://macleanup-docs.aoneahsan.com/. Source: aoneahsan/projects-finalization-record#2.",
+          "status": "in_progress",
+          "note": "Word count is fine, links are fine, still not indexed: check the docs home isn't repeating the product home's copy and acts as a real hub. Spec in projects-finalization-record#2 section (A). Page: https://macleanup-docs.aoneahsan.com/. Source: aoneahsan/projects-finalization-record#2. 2026-12-18: src/data/docs-home.ts + src/pages/index.tsx: intro, Start here (4), Popular guides (12), visible FAQ (5) + FAQPage, last-updated date; built 2026-12-18, deploy pending (main session); contract plugins/seo-contract.mts + seo-contract-home.mts passes.",
           "awaitingUser": false
         },
         {
           "id": "phase-2026-12-18-homes.2",
           "title": "(B) Add a server-rendered 'More apps by Ahsan Mahmood' block (8-12 sibling products, name + one line + link) and an /ecosystem page linked from the footer (links to our other sites today: 1 hosts)",
-          "status": "pending",
-          "note": "Copy the Empora / Native Update /ecosystem pattern. Every product home with ~20 ecosystem links is indexed except linux-cleanup. Page: https://macleanup-docs.aoneahsan.com/. Source: aoneahsan/projects-finalization-record#2.",
+          "status": "in_progress",
+          "note": "Copy the Empora / Native Update /ecosystem pattern. Every product home with ~20 ecosystem links is indexed except linux-cleanup. Page: https://macleanup-docs.aoneahsan.com/. Source: aoneahsan/projects-finalization-record#2. 2026-12-18: More apps block (12 products) through the swizzled Footer wrapper on every page but /ecosystem; /ecosystem page (22 products, ItemList); footer link; built 2026-12-18, deploy pending (main session); contract seo-contract-home.mts ",
           "awaitingUser": false
         },
         {
           "id": "phase-2026-12-18-homes.3",
           "title": "(B) Docs footer/sidebar: links to the product home, /pricing and the download page",
-          "status": "pending",
-          "note": "Page: https://macleanup-docs.aoneahsan.com/. Source: aoneahsan/projects-finalization-record#2.",
+          "status": "in_progress",
+          "note": "Page: https://macleanup-docs.aoneahsan.com/. Source: aoneahsan/projects-finalization-record#2. 2026-12-18: footer Get macleanup gains Download page and Pricing; home body links the product home, /pricing and /download; built 2026-12-18, deploy pending (main session); contract seo-contract-home.mts ",
           "awaitingUser": false
         }
       ]
@@ -81,6 +81,11 @@
       "date": "2026-12-18",
       "phase": "phase-2026-12-18-homes",
       "summary": "Owner decision: fix unindexed home pages via content, then cross-linking, then off-page; master issue aoneahsan/projects-finalization-record#2."
+    },
+    {
+      "date": "2026-12-18",
+      "phase": "phase-2026-12-18-homes",
+      "summary": "Docs home rebuilt as a hub, More apps + /ecosystem, publisher @graph on every page, llms.txt pricing/download/ecosystem. Contract extended; failed on the old build (62 problems) and on planted hidden/noscript wrappers, passes on the new build. Deploy pending (main session)."
     }
   ],
   "resumeInstructions": "1) git pull. 2) Find the first pending sub-task here. 3) Check the live URL; fix it if still broken. 4) Run the project's typecheck/lint/build, deploy, and re-check the live HTML (view-source, not the rendered DOM). 5) Mark the sub-task complete with a one-line note of what changed, tick the matching checkbox in the source issue and comment there with the evidence. 6) When every sub-task is complete, close the source issue(s). One commit per session."

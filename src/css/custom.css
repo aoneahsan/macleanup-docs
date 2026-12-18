@@ -147,3 +147,14 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* The "Built by Ahsan Mahmood at Zaions" links in the copyright line read on the dark footer. */
+.footer__copyright a {
+  color: var(--ifm-footer-link-color);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.footer__copyright a:hover {
+  color: var(--ifm-footer-link-hover-color);
+}

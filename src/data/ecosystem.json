@@ -1,0 +1,256 @@
+{
+  "source": "projects-finalization-record/ecosystem/products.json, rows with showcase: true, minus macleanup",
+  "sourceCommit": "355b5f1",
+  "vendored": "2026-12-18",
+  "note": "Each line says how that product works under the hood, written from its roster facts only (cross-host family: mechanism).",
+  "groups": [
+    {
+      "key": "cleanup",
+      "title": "The same preview-first cleanup, on other systems"
+    },
+    {
+      "key": "build",
+      "title": "For people who build software on their Mac"
+    },
+    {
+      "key": "life",
+      "title": "Apps for the rest of the day"
+    }
+  ],
+  "home": [
+    "linux-cleanup",
+    "windowsweep",
+    "native-update",
+    "strata-storage",
+    "capacitor-auth-manager",
+    "ztools",
+    "video-controls-plus",
+    "trizlink",
+    "netcage",
+    "clearhire",
+    "habitforge",
+    "lifewell"
+  ],
+  "products": [
+    {
+      "id": "linux-cleanup",
+      "name": "linux-cleanup",
+      "group": "cleanup",
+      "url": "https://linux-cleanup.aoneahsan.com/",
+      "docs": "https://linux-cleanup-docs.aoneahsan.com/",
+      "category": "UtilitiesApplication",
+      "os": "Linux",
+      "line": "Lists named Linux cache paths in a dry run that deletes nothing, removes them only on a real run, then writes a receipt. MIT CLI over npx."
+    },
+    {
+      "id": "windowsweep",
+      "name": "windowsweep",
+      "group": "cleanup",
+      "url": "https://windowsweep.aoneahsan.com/",
+      "docs": "https://windowsweep-docs.aoneahsan.com/",
+      "category": "UtilitiesApplication",
+      "os": "Windows",
+      "line": "Each of its 33 sections lists the Windows paths it would clear before anything runs, and the cleanup itself sends nothing over the network."
+    },
+    {
+      "id": "native-update",
+      "name": "Native Update",
+      "group": "build",
+      "url": "https://nativeupdate.aoneahsan.com/",
+      "docs": "https://nativeupdate-docs.aoneahsan.com/",
+      "category": "DeveloperApplication",
+      "os": "Android, iOS, Web",
+      "line": "Pulls a new web bundle from the hosted service, or from your server speaking its documented HTTP contract, and swaps it into the app."
+    },
+    {
+      "id": "strata-storage",
+      "name": "Strata Storage",
+      "group": "build",
+      "url": "https://www.npmjs.com/package/strata-storage",
+      "docs": "https://stratastorage-docs.aoneahsan.com/",
+      "category": "DeveloperApplication",
+      "os": "Web, Android, iOS",
+      "line": "Routes each value through one interface to the right storage layer; secrets go to the iOS Keychain or Android encrypted preferences."
+    },
+    {
+      "id": "capacitor-auth-manager",
+      "name": "Capacitor Auth Manager",
+      "group": "build",
+      "url": "https://www.npmjs.com/package/capacitor-auth-manager",
+      "docs": "https://capacitor-auth-manager-docs.aoneahsan.com/",
+      "category": "DeveloperApplication",
+      "os": "Web, Android, iOS",
+      "line": "Under one call sits Google sign-in for the web, Android and iOS builds; 4.x ships no other provider and needs no Firebase."
+    },
+    {
+      "id": "ztools",
+      "name": "ZTools",
+      "group": "build",
+      "url": "https://ztools.zaions.com/",
+      "docs": "https://ztools-docs.zaions.com/",
+      "category": "UtilitiesApplication",
+      "os": "Web, Android, Chrome",
+      "line": "Some tools compute entirely in your browser and others post the file or text to a server; every tool page states which path it takes."
+    },
+    {
+      "id": "video-controls-plus",
+      "name": "Video Controls Plus",
+      "group": "build",
+      "url": "https://vcpeai.aoneahsan.com/",
+      "docs": "https://vcpeai-docs.aoneahsan.com/",
+      "category": "BrowserApplication",
+      "os": "Chrome",
+      "line": "Works on the page's HTML5 video: playback rate from 0.1x to 16x, A-B loop, frame-step, audio gain up to 400%, filters and colour."
+    },
+    {
+      "id": "trizlink",
+      "name": "Trizlink",
+      "group": "build",
+      "url": "https://trizlink.com/",
+      "docs": "https://docs.trizlink.com/",
+      "category": "BusinessApplication",
+      "os": "Web, Android",
+      "line": "Each short link is a fixed slug pointing at an editable destination, so a printed QR code keeps working; clicks are counted best-effort."
+    },
+    {
+      "id": "netcage",
+      "name": "NetCage",
+      "group": "life",
+      "url": "https://netcage.aoneahsan.com/",
+      "docs": "https://netcage-docs.aoneahsan.com/",
+      "category": "UtilitiesApplication",
+      "os": "Android",
+      "line": "Each per-app rule names an app and a connection type, Wi-Fi or mobile data; profiles schedule sets of rules by day and hour."
+    },
+    {
+      "id": "clearhire",
+      "name": "ClearHire",
+      "group": "life",
+      "url": "https://clearhire.aoneahsan.com/",
+      "docs": "https://clearhire-docs.aoneahsan.com/",
+      "category": "BusinessApplication",
+      "os": "Web, Android",
+      "line": "A work-history line is sent to the named company to confirm; nothing is public until you publish a profile or a resume link."
+    },
+    {
+      "id": "habitforge",
+      "name": "HabitForge",
+      "group": "life",
+      "url": "https://habitforge.aoneahsan.com/",
+      "docs": "https://habitforge-docs.aoneahsan.com/",
+      "category": "LifestyleApplication",
+      "os": "Web, Android",
+      "line": "Each check-in adds thickness to a drawn rope and each missed day shows as fraying; one account keeps web and Android in step."
+    },
+    {
+      "id": "lifewell",
+      "name": "LifeWell",
+      "group": "life",
+      "url": "https://lifewell.aoneahsan.com/",
+      "docs": "https://lifewell-docs.aoneahsan.com/",
+      "category": "LifestyleApplication",
+      "os": "Web, Android",
+      "line": "Each person record holds what they said and what they like and links into the family tree; a photo attaches to a person and a date."
+    },
+    {
+      "id": "achat",
+      "name": "AchatAI",
+      "group": "life",
+      "url": "https://achat.aoneahsan.com/",
+      "docs": "https://achat-docs.aoneahsan.com/",
+      "category": "CommunicationApplication",
+      "os": "Web, Android",
+      "line": "A contact is resolved from a username, an invite link or a scanned QR code, never a phone number; anonymous rooms skip account creation."
+    },
+    {
+      "id": "callvault",
+      "name": "CallVault",
+      "group": "life",
+      "url": "https://callvault.aoneahsan.com/",
+      "docs": "https://callvault-docs.aoneahsan.com/",
+      "category": "CommunicationApplication",
+      "os": "Android",
+      "line": "Records from whichever call-audio source the phone exposes and stores files locally; private cloud backup stays off until enabled."
+    },
+    {
+      "id": "eatthis",
+      "name": "Eat This",
+      "group": "life",
+      "url": "https://eatthis.aoneahsan.com/",
+      "docs": "https://eatthis-docs.aoneahsan.com/",
+      "category": "HealthApplication",
+      "os": "Android",
+      "line": "Foods are indexed by nutrient, feeling and time of day, and each nutrient figure is worked out for a single serving."
+    },
+    {
+      "id": "empora",
+      "name": "Empora",
+      "group": "build",
+      "url": "https://empora.aoneahsan.com/",
+      "docs": "https://empora-docs.aoneahsan.com/",
+      "category": "BusinessApplication",
+      "os": "WordPress",
+      "line": "Each WooCommerce module ships inside the one plugin but stays dormant until the merchant flips its switch; licences live in a separate dashboard."
+    },
+    {
+      "id": "labflow",
+      "name": "LabFlow",
+      "group": "life",
+      "url": "https://labflow.aoneahsan.com/",
+      "docs": "https://labflow-docs.aoneahsan.com/",
+      "category": "BusinessApplication",
+      "os": "Web, Android",
+      "line": "Every result carries a status that moves from draft through validation to released, next to billing, inventory and QC records."
+    },
+    {
+      "id": "pregnancypal",
+      "name": "PregnancyPal",
+      "group": "life",
+      "url": "https://pregnancypal.aoneahsan.com/",
+      "docs": "https://pregnancypal-docs.aoneahsan.com/",
+      "category": "HealthApplication",
+      "os": "Web, Android",
+      "line": "Entries are tied to your pregnancy week; the Plus and Family plans compile them into a doctor-visit page and a PDF record."
+    },
+    {
+      "id": "rentparty",
+      "name": "RentParty",
+      "group": "life",
+      "url": "https://rentparty.aoneahsan.com/",
+      "docs": "https://rentparty-docs.aoneahsan.com/",
+      "category": "GameApplication",
+      "os": "Web, Android",
+      "line": "The bank and deed ownership are saved game state, so a paused match resumes with every property in place, on one shared phone or online."
+    },
+    {
+      "id": "smsapp",
+      "name": "SMS App",
+      "group": "life",
+      "url": "https://smsapp.aoneahsan.com/",
+      "docs": "https://smsapp-docs.aoneahsan.com/",
+      "category": "CommunicationApplication",
+      "os": "Android",
+      "line": "A send job built from contacts, a CSV or typed numbers waits unsent until released, then the phone sends with gaps and can pause."
+    },
+    {
+      "id": "tilawah",
+      "name": "Tilawah",
+      "group": "life",
+      "url": "https://tilawah.aoneahsan.com/",
+      "docs": null,
+      "category": "EducationalApplication",
+      "os": "Web",
+      "line": "Each self-paced lesson records how far the learner got; a live session is held as a booking and displayed in the learner's local time."
+    },
+    {
+      "id": "waylock",
+      "name": "Waylock",
+      "group": "life",
+      "url": "https://waylock.aoneahsan.com/",
+      "docs": "https://waylock-docs.aoneahsan.com/",
+      "category": "TravelApplication",
+      "os": "Android",
+      "line": "Orders the stops into one route and hands it to Google Maps; holding a stop in place is planned. Internal testing, no public install."
+    }
+  ]
+}

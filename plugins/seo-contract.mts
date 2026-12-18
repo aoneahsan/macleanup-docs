@@ -15,6 +15,7 @@ import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {type Redirect, seoRedirects} from './seo-redirects.mts';
+import {homeProblems} from './seo-contract-home.mts';
 
 const PAGE_EXCEPTIONS = new Set(['404.html', 'search/index.html']);
 
@@ -50,13 +51,16 @@ export function pageProblems(html: string, file: string, siteUrl: string): strin
   const href = /href=["']?([^"'\s>]+)/.exec(canonicals[0]?.[0] ?? '')?.[1] ?? '';
   if (canonicals.length === 1 && href.startsWith(siteUrl) && !href.endsWith('/')) problems.push(`canonical ${href} is not in the slashed form`);
   if (/<meta[^>]+name=["']?robots["']?[^>]+noindex/i.test(html)) problems.push('noindex on a public page');
-  for (const [, json] of html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)) {
+  const blocks = [...html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1] ?? '');
+  for (const json of blocks) {
     try {
-      JSON.parse(json ?? '');
+      JSON.parse(json);
     } catch {
       problems.push('a JSON-LD block does not parse');
     }
   }
+  if (!blocks.some((b) => b.includes('"@id":"https://aoneahsan.com/#person"') && b.includes('"@id":"https://zaions.com/#organization"'))) problems.push('no publisher graph (Person and Zaions)');
+  if (blocks.some((b) => b.includes('SearchAction'))) problems.push('a SearchAction: the search page takes no URL query this contract has proven');
   return problems.map((problem) => `${file}: ${problem}`);
 }
 
@@ -96,6 +100,15 @@ export function checkLocale({outDir, prefix, siteUrl, redirects, skip}: {
   }
   const sitemap = path.join(outDir, 'sitemap.xml');
   if (existsSync(sitemap)) {
+    const locs = new Set([...readFileSync(sitemap, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
+    for (const file of files) {
+      const relative = file.split(path.sep).join('/');
+      if (PAGE_EXCEPTIONS.has(relative)) continue;
+      const html = readFileSync(path.join(outDir, file), 'utf8');
+      if (isRedirectPage(html)) continue;
+      const canonical = /<link[^>]+rel=["']?canonical["']?[^>]+href=["']?([^"'\s>]+)/.exec(html)?.[1] ?? /<link[^>]+href=["']?([^"'\s>]+)["']?[^>]+rel=["']?canonical/.exec(html)?.[1];
+      if (canonical?.startsWith(siteUrl) && !locs.has(canonical)) problems.push(`sitemap: lacks the canonical ${canonical}`);
+    }
     for (const [, loc = ''] of readFileSync(sitemap, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) {
       if (!loc.startsWith(siteUrl)) continue;
       if (!loc.endsWith('/') && !/\.[a-z]+$/.test(loc)) problems.push(`sitemap: ${loc} is not in the slashed form`);
@@ -120,6 +133,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const siteUrl = /const SITE_URL\s*=[^\n]*?'(https?:\/\/[^']+)'/.exec(config)?.[1] ?? '';
   const problems: string[] = [];
   if (!/^\s*trailingSlash: true,/m.test(config)) problems.push('trailingSlash must be true: GitHub Pages 404s the slashed form otherwise');
+  if (!/^\s*onBrokenLinks: 'throw',/m.test(config)) problems.push('onBrokenLinks must be \'throw\'');
   const buildDir = path.join(siteDir, 'build');
   const i18nDir = path.join(siteDir, 'i18n');
   const locales = existsSync(i18nDir) ? readdirSync(i18nDir).filter((locale) => locale !== 'en') : [];
@@ -127,6 +141,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const redirects = seoRedirects(siteDir);
   const skip = new Set(locales);
   problems.push(...checkLocale({outDir: buildDir, prefix: '', siteUrl, redirects, skip}));
+  problems.push(...homeProblems(readFileSync(path.join(buildDir, 'index.html'), 'utf8'), readFileSync(path.join(buildDir, 'sitemap.xml'), 'utf8'), siteUrl));
   for (const locale of builtLocales) {
     problems.push(...checkLocale({outDir: path.join(buildDir, locale), prefix: `/${locale}`, siteUrl, redirects, skip: new Set()}));
   }

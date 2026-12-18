@@ -227,9 +227,13 @@ const compareData = JSON.parse(readFileSync(path.join(SITE_DIR, 'src/data/compet
   competitors: { slug: string; lastChecked: string }[];
 };
 
+/** Our other products (the "More apps" block before every footer): ours, so followed. */
+const ecosystemUrls = (JSON.parse(readFileSync(path.join(SITE_DIR, 'src/data/ecosystem.json'), 'utf8')) as { products: { url: string; docs: string | null }[] }).products
+  .flatMap((p) => [p.url, p.docs].filter((u): u is string => Boolean(u)));
+
 /** Every third-party link on a compare guide is a new tab with nofollow, checked in the built HTML. */
 function checkCompareLinks(outDir: string, siteUrl: string): void {
-  const ours = [siteUrl, 'https://macleanup.aoneahsan.com', 'https://aoneahsan.com', 'https://github.com/aoneahsan/', 'https://www.npmjs.com/package/macleanup'];
+  const ours = [siteUrl, 'https://macleanup.aoneahsan.com', 'https://aoneahsan.com', 'https://github.com/aoneahsan/', 'https://www.npmjs.com/package/macleanup', 'https://zaions.com', ...ecosystemUrls];
   // `trailingSlash: true`: every page is `<route>/index.html` (macleanup-docs#1, SA-P26).
   const files = ['compare/index.html', ...compareData.competitors.map((c) => `compare/${c.slug}/index.html`)];
   const faults: string[] = [];
@@ -417,6 +421,8 @@ export async function createSitemapItems<T extends SitemapItem>(params: {
   byPath.set('/compare', compareData.lastChecked);
   for (const c of compareData.competitors) byPath.set(`/compare/${c.slug}`, c.lastChecked);
   byPath.set('/feed', fileDate(CHANGELOG));
+  // The home's words live in src/data/docs-home.ts as much as in the page file; the newer of the two dates it.
+  byPath.set('/', newest([byPath.get('/'), fileDate('src/data/docs-home.ts')]) ?? TODAY);
   // The blog's own page lists its posts, so it takes the newest of their dates (each post is dated by its file).
   const postDates = [...byPath].filter(([p]) => p.startsWith('/blog/')).map(([, date]) => date);
   if (postDates.length) byPath.set('/blog', newest(postDates) ?? '');

@@ -127,3 +127,100 @@
 .also { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .4rem 1rem; margin: 1.25rem 0 0; position: relative; }
 .also a { color: inherit; text-decoration: underline; min-height: 2.75rem; display: inline-flex; align-items: center; }
 .also span { opacity: .85; }
+
+/* Docs home: intro, Start here, Popular guides, the plans line and the FAQ. */
+.intro {
+  max-width: 72ch;
+  font-size: 1.05rem;
+}
+
+.steps,
+.guides {
+  display: grid;
+  gap: 0.25rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  counter-reset: step;
+}
+
+.guides {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.steps li,
+.guides li {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.steps li {
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ifm-color-primary);
+}
+
+.steps a,
+.guides a {
+  font-weight: 700;
+}
+
+.steps span,
+.guides span {
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.95rem;
+}
+
+.faq {
+  max-width: 78ch;
+  margin: 0;
+}
+
+.faq > div {
+  padding: 1rem 0;
+  border-top: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.faq dt {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.faq dd {
+  margin: 0.4rem 0 0;
+}
+
+.faq dd p {
+  margin-bottom: 0.3rem;
+}
+
+.updated {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+@media (max-width: 996px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .steps,
+  .guides {
+    grid-template-columns: 1fr;
+  }
+}

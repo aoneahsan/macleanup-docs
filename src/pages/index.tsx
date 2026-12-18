@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react';
 import clsx from 'clsx';
+import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 
 import { OTHER_PLATFORMS } from '@site/src/data/platforms';
+import { HOME_FAQ, HOME_INTRO, HOME_UPDATED, POPULAR_GUIDES, START_HERE, type HomeLink } from '@site/src/data/docs-home';
 import styles from './index.module.css';
 
 type Card = {
@@ -100,6 +102,24 @@ function HomepageHeader(): ReactNode {
   );
 }
 
+/** A list of linked guides, each with its one-line purpose. */
+function GuideList({ links }: { links: readonly HomeLink[] }): ReactNode {
+  return (
+    <ul className={styles.guides}>
+      {links.map((link) => (
+        <li key={link.to}><Link to={link.to}>{link.title}</Link><span>{link.line}</span></li>
+      ))}
+    </ul>
+  );
+}
+
+/** FAQPage JSON-LD from the same questions the page shows. */
+const FAQ_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: HOME_FAQ.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })),
+};
+
 function CardGrid({ cards }: { cards: Card[] }): ReactNode {
   return (
     <div className={clsx('row', styles.cardGrid)}>
@@ -118,9 +138,12 @@ function CardGrid({ cards }: { cards: Card[] }): ReactNode {
 export default function Home(): ReactNode {
   return (
     <Layout
-      title="macOS cleanup CLI — see exactly what it deletes first"
-      description="Documentation for macleanup, a safe-by-default macOS cleanup and maintenance CLI. 28 targeted sections, per-section confirmation, and a real --dry-run so you can see every file before it goes."
+      title="macleanup docs: sections, flags and recovery"
+      description="The macleanup manual: what each of the 28 sections deletes and how to recover it, every flag and profile, the dry run, the desktop app and common fixes."
     >
+      <Head>
+        <script type="application/ld+json">{JSON.stringify(FAQ_LD)}</script>
+      </Head>
       <HomepageHeader />
 
       <div className={styles.warningStrip}>
@@ -137,6 +160,26 @@ export default function Home(): ReactNode {
       </div>
 
       <main>
+        <section className={styles.section} aria-labelledby="about-docs">
+          <div className="container">
+            <h2 id="about-docs" className={styles.sectionTitle}>What these docs are for</h2>
+            <div className={styles.intro}>
+              {HOME_INTRO.map((paragraph) => <p key={paragraph.slice(0, 24)}>{paragraph}</p>)}
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.section} aria-labelledby="start-here">
+          <div className="container">
+            <h2 id="start-here" className={styles.sectionTitle}>Start here</h2>
+            <ol className={styles.steps}>
+              {START_HERE.map((step) => (
+                <li key={step.to}><Link to={step.to}>{step.title}</Link><span>{step.line}</span></li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
         <section className={styles.section}>
           <div className="container">
             <h2 className={styles.sectionTitle}>What it removes</h2>
@@ -160,31 +203,44 @@ export default function Home(): ReactNode {
           </div>
         </section>
 
-        <section className={styles.section}>
-          <div className="container" style={{ textAlign: 'center' }}>
-            <h2 className={styles.sectionTitle}>Start here</h2>
-            <p className={styles.sectionLead}>
-              Read what it deletes, preview a run, then install.
-            </p>
-            <div className={styles.buttons}>
-              <Link className="button button--primary button--lg" to="/intro">
-                Introduction
-              </Link>
-              <Link
-                className="button button--secondary button--lg"
-                to="/reference/sections"
-              >
-                The 28 sections
-              </Link>
-              <Link
-                className="button button--secondary button--lg"
-                to="/reference/cli"
-              >
-                CLI reference
-              </Link>
-            </div>
+        <section className={styles.section} aria-labelledby="popular-guides">
+          <div className="container">
+            <h2 id="popular-guides" className={styles.sectionTitle}>Popular guides</h2>
+            <GuideList links={POPULAR_GUIDES} />
           </div>
         </section>
+
+        <section className={styles.section} aria-labelledby="get-app">
+          <div className="container">
+            <h2 id="get-app" className={styles.sectionTitle}>The app and the plans</h2>
+            <p className={styles.sectionLead}>
+              The command line is free and MIT licensed. The Mac app runs the same script; previews are free on every
+              plan, the Free plan includes 15 real runs a month on each Mac, and Pro removes the limit.{' '}
+              <Link href="https://macleanup.aoneahsan.com/">Go to the macleanup website</Link>, read{' '}
+              <Link href="https://macleanup.aoneahsan.com/pricing">the plans and prices</Link>, or{' '}
+              <Link href="https://macleanup.aoneahsan.com/download">download the Mac app</Link>.
+            </p>
+          </div>
+        </section>
+
+        <section className={styles.section} aria-labelledby="home-faq">
+          <div className="container">
+            <h2 id="home-faq" className={styles.sectionTitle}>Questions people ask first</h2>
+            <dl className={styles.faq}>
+              {HOME_FAQ.map((item) => (
+                <div key={item.question}>
+                  <dt>{item.question}</dt>
+                  <dd><p>{item.answer}</p><Link to={item.more.to}>{item.more.label} →</Link></dd>
+                </div>
+              ))}
+            </dl>
+            <p className={styles.updated}>
+              This page was last updated <time dateTime={HOME_UPDATED}>{new Date(`${HOME_UPDATED}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time>.{' '}
+              <Link to="/faq">All questions and answers</Link>.
+            </p>
+          </div>
+        </section>
+
       </main>
     </Layout>
   );

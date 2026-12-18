@@ -8,6 +8,7 @@ import faqSchema from './plugins/faq-schema';
 import { seoRedirects } from './plugins/seo-redirects.mts';
 import { BLOG_DESCRIPTION, BLOG_PATH, BLOG_TITLE } from './src/data/blog';
 import { OTHER_PLATFORMS } from './src/data/platforms';
+import { siteGraph } from './src/data/structured-data';
 
 // ---------------------------------------------------------------------------
 // macleanup — Documentation site config
@@ -184,90 +185,7 @@ const config: Config = {
     {
       tagName: 'script',
       attributes: { type: 'application/ld+json' },
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: 'macleanup Documentation',
-        url: SITE_URL,
-        description:
-          'Documentation for macleanup, a safe-by-default macOS cleanup and maintenance command-line tool. 28 targeted sections covering developer caches, browser caches, logs, temp files, orphaned app data, stale build artefacts and unused apps. Every destructive action confirms first and --dry-run previews without deleting. Author: Ahsan Mahmood.',
-        inLanguage: 'en',
-        publisher: {
-          '@type': 'Person',
-          name: 'Ahsan Mahmood',
-          url: 'https://aoneahsan.com',
-          email: 'aoneahsan@gmail.com',
-          sameAs: [
-            'https://linkedin.com/in/aoneahsan',
-            'https://github.com/aoneahsan',
-            'https://www.npmjs.com/~aoneahsan',
-          ],
-        },
-        license: 'https://opensource.org/licenses/MIT',
-      }),
-    },
-    {
-      tagName: 'script',
-      attributes: { type: 'application/ld+json' },
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareSourceCode',
-        name: 'macleanup',
-        codeRepository: 'https://github.com/aoneahsan/macleanup',
-        programmingLanguage: 'Shell',
-        runtimePlatform: 'macOS 11+, bash 3.2+',
-        license: 'https://opensource.org/licenses/MIT',
-        author: {
-          '@type': 'Person',
-          name: 'Ahsan Mahmood',
-          url: 'https://aoneahsan.com',
-        },
-        description:
-          'Single-file bash macOS cleanup and maintenance tool with 28 targeted sections, per-section confirmation, a real dry-run mode, named profiles, and dated logs and reports written to ~/.macleanup/.',
-        keywords:
-          'macos, cleanup, disk space, cache, uninstall, developer tools, node_modules, xcode, homebrew, docker, cli, bash, dry-run',
-      }),
-    },
-    {
-      tagName: 'script',
-      attributes: { type: 'application/ld+json' },
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        name: 'macleanup',
-        applicationCategory: 'DeveloperApplication',
-        operatingSystem: 'macOS 11+',
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-        url: 'https://www.npmjs.com/package/macleanup',
-        author: {
-          '@type': 'Person',
-          name: 'Ahsan Mahmood',
-          url: 'https://aoneahsan.com',
-        },
-        description:
-          'Command-line macOS cleanup tool: reclaim disk space from developer caches, browser caches, logs, temp files, orphaned application data, stale build artefacts and unused apps — with per-section confirmation and a dry-run preview.',
-        softwareVersion: PKG_VERSION,
-        license: 'https://opensource.org/licenses/MIT',
-      }),
-    },
-    {
-      tagName: 'script',
-      attributes: { type: 'application/ld+json' },
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Organization',
-        name: 'Ahsan Mahmood',
-        alternateName: 'aoneahsan',
-        url: 'https://aoneahsan.com',
-        email: 'aoneahsan@gmail.com',
-        sameAs: [
-          'https://linkedin.com/in/aoneahsan',
-          'https://github.com/aoneahsan',
-          'https://www.npmjs.com/~aoneahsan',
-          'https://aoneahsan.com',
-        ],
-        founder: { '@type': 'Person', name: 'Ahsan Mahmood' },
-      }),
+      innerHTML: JSON.stringify(siteGraph(SITE_URL, PKG_VERSION)),
     },
     // Microsoft Clarity — emitted ONLY when the project id is configured.
     ...(CLARITY_PROJECT_ID
@@ -484,6 +402,8 @@ const config: Config = {
           title: 'Get macleanup',
           items: [
             ...OTHER_PLATFORMS.map((platform) => ({ label: platform.name, href: platform.href })),
+            { label: 'Download page', href: 'https://macleanup.aoneahsan.com/download' },
+            { label: 'Pricing', href: 'https://macleanup.aoneahsan.com/pricing' },
             { label: 'All apps', to: '/apps' },
           ],
         },
@@ -529,6 +449,7 @@ const config: Config = {
             { label: 'Sitemap', to: '/sitemap' },
             { label: 'Moving to macleanup', to: '/compare' },
             { label: 'Release feed', to: '/feed' },
+            { label: 'More apps by Ahsan Mahmood', to: '/ecosystem' },
             // feed.xml is written after the build, where the link checker
             // cannot see it, so it is linked by its absolute URL.
             { label: 'RSS (feed.xml)', href: `${SITE_URL}/feed.xml` },
@@ -536,7 +457,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Ahsan Mahmood. Built with Docusaurus. macleanup is MIT-licensed and comes with no warranty.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Ahsan Mahmood. Built by <a href="https://aoneahsan.com/">Ahsan Mahmood</a> at <a href="https://zaions.com/">Zaions</a>. macleanup is MIT-licensed and comes with no warranty.`,
     },
     prism: {
       theme: readable(prismThemes.github),

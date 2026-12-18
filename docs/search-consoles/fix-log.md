@@ -5,6 +5,8 @@ Fixed path in every repo (`aoneahsan-cccs-search-issue-remediation`). Newest fir
 
 ## projects-finalization-record#2 (A, B) — docs home as a hub, More apps, publisher graph · 2026-12-18
 
+Status: live-verified 2026-12-19 (commit `ef00db8`, gh-pages `df11934`). `/`, `/ecosystem/`, `sitemap.xml` and `llms.txt` byte-identical to `build/`; zero build warnings, no local paths in client JS; rendered live at 1440 and 390, no overflow, no errors; IndexNow 200 (54 URLs).
+
 Status: **built, deploy pending (main session)**. `yarn typecheck` passes (and failed on a planted type error).
 `yarn build` passes with zero warnings, ending in "seo-contract: 1 locale(s) pass". The extended contract failed on
 the previous `build/` with 62 problems, then on a planted `<div hidden>` around "Start here" and on planted

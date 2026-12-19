@@ -18,6 +18,8 @@ import {type Redirect, seoRedirects} from './seo-redirects.mts';
 import {homeProblems} from './seo-contract-home.mts';
 
 const PAGE_EXCEPTIONS = new Set(['404.html', 'search/index.html']);
+/** macleanup's page on the builder's portfolio, linked do-follow from the footer of every page. */
+const PROJECT_PAGE_URL = 'https://aoneahsan.com/projects/com.aoneahsan.macleanup';
 
 function htmlFiles(dir: string, base = dir): string[] {
   return readdirSync(dir, {withFileTypes: true}).flatMap((entry) => {
@@ -61,6 +63,10 @@ export function pageProblems(html: string, file: string, siteUrl: string): strin
   }
   if (!blocks.some((b) => b.includes('"@id":"https://aoneahsan.com/#person"') && b.includes('"@id":"https://zaions.com/#organization"'))) problems.push('no publisher graph (Person and Zaions)');
   if (blocks.some((b) => b.includes('SearchAction'))) problems.push('a SearchAction: the search page takes no URL query this contract has proven');
+  // Search-audit "raise indexing odds", part 3: every page links the aoneahsan.com project page, followed.
+  const projectLink = [...html.matchAll(/<a\s[^>]*>/g)].map(([anchor]) => anchor).find((anchor) => anchor.includes(`href="${PROJECT_PAGE_URL}"`) || anchor.includes(`href=${PROJECT_PAGE_URL}`));
+  if (!projectLink) problems.push('no link to the macleanup project page');
+  else if (/rel=["']?[^"'>]*(?:nofollow|ugc|sponsored)/.test(projectLink)) problems.push('the macleanup project page link is not followed');
   return problems.map((problem) => `${file}: ${problem}`);
 }
 

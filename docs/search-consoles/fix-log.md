@@ -3,6 +3,22 @@
 Fixed path in every repo (`aoneahsan-cccs-search-issue-remediation`). Newest first. Not published: excluded in
 `docusaurus.config.ts`. The audit session retests with the commands under **Retest**.
 
+## 2026-12-19 — "More from Zaions" in the owner's order
+
+The vendored roster follows the owner's order of 2026-12-19 (`projects-finalization-record` commit `18807c9`). The band before the footer shows every product with a `mainOrder`, lowest number first, without this host's own product. `/ecosystem` shows every product, main ones first, then the rest by id. aoneahsan.com (button "Visit aoneahsan.com") and SlackVault joined the list, each with a line written for this site.
+
+The build's contract counts the band's followed product links, so a short or missing band stops the build. Retest: open the home page without scripts and compare the band with the roster's `mainOrder`.
+
+## 2026-12-19 — aoneahsan/macleanup-docs#1 (raise indexing odds, part 3): link to the aoneahsan.com project page
+
+**Why.** The search audit's "raise indexing odds" box asks that product, docs and the aoneahsan.com project page link each other both ways with descriptive anchors. The website already links `https://aoneahsan.com/projects/com.aoneahsan.macleanup` (200); the docs did not.
+
+**Fix.** Footer column "Project": "The macleanup project page" (`docusaurus.config.ts:443`), so every page carries it, do-follow.
+
+**Contract.** `plugins/seo-contract.mts:22`, `:66-69` (chained after the build) requires the link on every page and refuses nofollow/ugc/sponsored. Removing it from `build/index.html` fails ("/ index.html: no link to the macleanup project page", exit 1); restored, "seo-contract: 1 locale(s) pass".
+
+**Live proof.** pending deploy (gh-pages).
+
 ## projects-finalization-record#2 (A, B) — docs home as a hub, More apps, publisher graph · 2026-12-18
 
 Status: live-verified 2026-12-19 (commit `ef00db8`, gh-pages `df11934`). `/`, `/ecosystem/`, `sitemap.xml` and `llms.txt` byte-identical to `build/`; zero build warnings, no local paths in client JS; rendered live at 1440 and 390, no overflow, no errors; IndexNow 200 (54 URLs).

@@ -53,7 +53,7 @@ export default function Ecosystem(): ReactNode {
                     <p className={styles.meta}>{product.os}</p>
                   </div>
                   <div className={styles.actions}>
-                    <OurLink href={product.url}>Visit {product.name} ↗</OurLink>
+                    <OurLink href={product.url}>Visit {product.visitName ?? product.name} ↗</OurLink>
                     {product.docs ? <OurLink href={product.docs}>Documentation ↗</OurLink> : null}
                   </div>
                 </li>

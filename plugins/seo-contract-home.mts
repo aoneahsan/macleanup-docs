@@ -5,7 +5,7 @@
  * It checks: an intro of 150 to 250 words; "Start here" with 3 to 5 steps; "Popular guides" with 8 to 12; a
  * visible FAQ of 4 to 6 questions mirrored word for word by FAQPage; a visible last-updated date equal to the
  * home's sitemap lastmod; links to the product home, /pricing and the download page; "More apps by Ahsan
- * Mahmood" with 8 to 12 of our other products; at least 500 visible words; and no word inside a hidden, inert,
+ * Mahmood" with 15 to 20 of our other products; at least 500 visible words; and no word inside a hidden, inert,
  * noscript, template or closed-details container.
  */
 
@@ -88,7 +88,7 @@ export function homeProblems(built: string, sitemap: string, siteUrl: string): s
   const steps = (section(html, 'start-here').match(/<li/g) ?? []).length;
   if (steps < 3 || steps > 5) p.push(`"Start here" has ${steps} steps; the standard is 3 to 5`);
   const guides = (section(html, 'popular-guides').match(/<li/g) ?? []).length;
-  if (guides < 8 || guides > 12) p.push(`"Popular guides" has ${guides} links; the standard is 8 to 12`);
+  if (guides < 8 || guides > 12) p.push(`"Popular guides" has ${guides} links; the standard is 15 to 20`);
   const faqHtml = section(html, 'home-faq');
   const visible = [...faqHtml.matchAll(/<dt>([\s\S]*?)(?:<\/dt>)?\s*<dd><p>([\s\S]*?)<\/p>/g)].map((m) => [text(m[1] ?? ''), text(m[2] ?? '')]);
   if (visible.length < 4 || visible.length > 6) p.push(`the FAQ shows ${visible.length} questions; the standard is 4 to 6`);
@@ -105,7 +105,7 @@ export function homeProblems(built: string, sitemap: string, siteUrl: string): s
   const hosts = new Set([...apps.matchAll(/<a href="https:\/\/([^/"]+)[^"]*" target="_blank" rel="noopener">/g)].map((m) => m[1]));
   hosts.delete('aoneahsan.com');
   hosts.delete('zaions.com');
-  if (hosts.size < 8 || hosts.size > 12) p.push(`"More apps by Ahsan Mahmood" links ${hosts.size} other products; the standard is 8 to 12`);
+  if (hosts.size < 15 || hosts.size > 20) p.push(`"More apps by Ahsan Mahmood" links ${hosts.size} other products; the standard is 15 to 20`);
   const body = html.slice(html.indexOf('<body')).replace(/<(script|style|svg|noscript)[\s\S]*?<\/\1>/g, ' ');
   const total = words(body);
   if (total < 500) p.push(`${total} visible words; the standard is at least 500`);

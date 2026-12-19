@@ -440,6 +440,7 @@ const config: Config = {
             { label: 'npm package', href: 'https://www.npmjs.com/package/macleanup' },
             { label: 'Report an issue', href: 'https://github.com/aoneahsan/macleanup/issues' },
             { label: 'About and contact', to: '/about-the-author' },
+            { label: 'The macleanup project page', href: 'https://aoneahsan.com/projects/com.aoneahsan.macleanup' },
           ],
         },
         {

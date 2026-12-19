@@ -8,7 +8,7 @@ import styles from './styles.module.css';
  * A product from the vendored roster (`src/data/ecosystem.json`, a copy of the website's
  * `content/ecosystem.json`, itself from projects-finalization-record/ecosystem/products.json).
  */
-export type EcoProduct = (typeof roster.products)[number];
+export type EcoProduct = (typeof roster.products)[number] & {visitName?: string};
 
 /** Products that never appear, whatever the roster says (ecosystem-showcase law). */
 const NEVER = new Set(['macleanup', 'sngdc', 'ahsan-notebook', 'fileshub']);

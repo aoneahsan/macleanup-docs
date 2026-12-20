@@ -1,7 +1,7 @@
 {
   "product": "macleanup",
   "variant": "product",
-  "lastChecked": "2026-11-17",
+  "lastChecked": "2026-12-20",
   "productLines": [
     {
       "key": "mac-cleaner",
@@ -94,38 +94,38 @@
       "line": "mac-cleaner",
       "officialUrl": "https://macpaw.com/cleanmymac",
       "whatItIs": "A paid all-in-one Mac maintenance app from MacPaw that cleans junk, checks for malware and manages performance.",
-      "lastChecked": "2026-11-17",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "Starting price, as the product page states it",
           "amount": 3.33,
           "currency": "USD",
           "period": "month",
-          "note": "The product page says “Starting at $3.33/month”. MacPaw's store asked our reader for a human check on 17 November 2026, so its plan list could not be read again and its earlier figures are no longer shown.",
+          "note": "The product page says “Starting at $3.33/month”. MacPaw's store asked our reader for a human check on 17 November and again on 20 December 2026, so its plan list could not be read and its earlier figures are no longer shown.",
           "source": "https://macpaw.com/cleanmymac",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
         "caches": {
           "status": "yes",
           "source": "https://macpaw.com/support/cleanmymac/knowledgebase/system-junk",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "logs": {
           "status": "yes",
           "source": "https://macpaw.com/support/cleanmymac/knowledgebase/system-junk",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "orphan-files": {
           "status": "yes",
           "source": "https://macpaw.com/support/cleanmymac/knowledgebase/uninstaller",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "app-uninstaller": {
           "status": "yes",
           "source": "https://macpaw.com/cleanmymac",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "disk-map": {
           "status": "not-stated"
@@ -133,13 +133,13 @@
         "free-use": {
           "status": "partial",
           "source": "https://macpaw.com/cleanmymac",
-          "checkedOn": "2026-11-17",
+          "checkedOn": "2026-12-20",
           "note": "The product page offers a free trial. It does not state what runs after the trial without a plan."
         },
         "app-store-or-notarised": {
           "status": "yes",
           "source": "https://macpaw.com/cleanmymac",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "open-source": {
           "status": "not-stated"
@@ -155,6 +155,10 @@
         {
           "on": "2026-11-17",
           "what": "Store prices replaced by the product page's “Starting at $3.33/month”: the store asked for a human check and could not be re-read"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "Re-checked; the product page still says “Starting at $3.33/month”. The store again asked for a human check"
         }
       ]
     },
@@ -164,16 +168,25 @@
       "line": "mac-cleaner",
       "officialUrl": "https://daisydiskapp.com/",
       "whatItIs": "A disk space analyser that draws your disk as a sunburst map so you can find and delete the largest files yourself.",
-      "lastChecked": "2026-11-17",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "Mac App Store edition",
           "amount": 9.99,
           "currency": "USD",
           "period": "once",
-          "note": "The vendor's own site states a one-time licence fee for the stand-alone edition but shows no figure on the pages we checked",
+          "note": "The price on the Mac App Store listing",
           "source": "https://apps.apple.com/us/app/daisydisk/id411643860",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
+        },
+        {
+          "plan": "Lifetime License",
+          "amount": 9.99,
+          "currency": "USD",
+          "period": "once",
+          "note": "The stand-alone edition on the maker's own site: a one-time purchase for up to 5 personal Macs",
+          "source": "https://daisydiskapp.com/",
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
@@ -192,18 +205,18 @@
         "disk-map": {
           "status": "yes",
           "source": "https://daisydiskapp.com/guide/full-vs-trial",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "free-use": {
           "status": "partial",
           "source": "https://daisydiskapp.com/guide/full-vs-trial",
-          "checkedOn": "2026-11-17",
+          "checkedOn": "2026-12-20",
           "note": "Free trial: you can browse the map; deleting needs the paid app."
         },
         "app-store-or-notarised": {
           "status": "yes",
           "source": "https://apps.apple.com/us/app/daisydisk/id411643860",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "open-source": {
           "status": "not-stated"
@@ -219,6 +232,10 @@
         {
           "on": "2026-11-17",
           "what": "Re-checked; App Store row now cites the App Store listing"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "The maker's own site now shows the stand-alone licence at $9.99, one-time, for up to 5 personal Macs; added beside the App Store price"
         }
       ]
     },
@@ -228,7 +245,7 @@
       "line": "mac-cleaner",
       "officialUrl": "https://www.titanium-software.fr/en/onyx.html",
       "whatItIs": "A donationware maintenance utility from Titanium Software with one build per macOS version, covering cleaning, system checks and hidden settings.",
-      "lastChecked": "2026-11-17",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "Donationware",
@@ -237,14 +254,14 @@
           "period": "once",
           "note": "Free to download and use; donations optional",
           "source": "https://www.titanium-software.fr/en/donate.html",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
         "caches": {
           "status": "yes",
           "source": "https://www.titanium-software.fr/en/onyx.html",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "logs": {
           "status": "not-stated"
@@ -255,7 +272,7 @@
         "app-uninstaller": {
           "status": "yes",
           "source": "https://www.titanium-software.fr/en/onyx.html",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "disk-map": {
           "status": "not-stated"
@@ -263,7 +280,7 @@
         "free-use": {
           "status": "yes",
           "source": "https://www.titanium-software.fr/en/donate.html",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "app-store-or-notarised": {
           "status": "not-stated"
@@ -271,7 +288,7 @@
         "open-source": {
           "status": "no",
           "source": "https://www.titanium-software.fr/en/donate.html",
-          "checkedOn": "2026-11-17",
+          "checkedOn": "2026-12-20",
           "note": "Free to copy and share. The page bars changing it for distribution."
         }
       },
@@ -285,6 +302,10 @@
         {
           "on": "2026-11-17",
           "what": "Re-checked; no change"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "Re-checked; no change"
         }
       ]
     },
@@ -294,7 +315,7 @@
       "line": "mac-cleaner",
       "officialUrl": "https://freemacsoft.net/appcleaner/",
       "whatItIs": "A small drag-and-drop uninstaller from FreeMacSoft that finds the files an app spread around your Mac and deletes them with the app.",
-      "lastChecked": "2026-11-17",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "Download",
@@ -303,7 +324,7 @@
           "period": "once",
           "note": "No price on the pages we checked; direct download links and a Donate link",
           "source": "https://freemacsoft.net/appcleaner/",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
@@ -316,13 +337,13 @@
         "orphan-files": {
           "status": "partial",
           "source": "https://freemacsoft.net/appcleaner/",
-          "checkedOn": "2026-11-17",
+          "checkedOn": "2026-12-20",
           "note": "Removes related files along with an app. No stated scan for apps already gone."
         },
         "app-uninstaller": {
           "status": "yes",
           "source": "https://freemacsoft.net/appcleaner/",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "disk-map": {
           "status": "not-stated"
@@ -347,6 +368,10 @@
         {
           "on": "2026-11-17",
           "what": "Re-checked; no change"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "Re-checked; no change"
         }
       ]
     },
@@ -356,7 +381,7 @@
       "line": "mac-cleaner",
       "officialUrl": "https://www.ccleaner.com/ccleaner-mac",
       "whatItIs": "The Mac edition of CCleaner from Gen Digital, with a free tier for junk, duplicates and uninstalls and a paid tier for photo analysis and scheduled browser cleaning.",
-      "lastChecked": "2026-11-17",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "Free",
@@ -365,7 +390,7 @@
           "period": "once",
           "note": "1 device",
           "source": "https://www.ccleaner.com/ccleaner-mac",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "Professional, 1 Mac",
@@ -374,14 +399,14 @@
           "period": "year",
           "note": "Billed annually",
           "source": "https://secure.ccleaner.com/502/uurl-c5scrvrib9",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
         "caches": {
           "status": "yes",
           "source": "https://www.ccleaner.com/ccleaner-mac",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "logs": {
           "status": "not-stated"
@@ -392,7 +417,7 @@
         "app-uninstaller": {
           "status": "yes",
           "source": "https://www.ccleaner.com/ccleaner-mac",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "disk-map": {
           "status": "not-stated"
@@ -400,7 +425,7 @@
         "free-use": {
           "status": "yes",
           "source": "https://www.ccleaner.com/ccleaner-mac",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "app-store-or-notarised": {
           "status": "not-stated"
@@ -419,6 +444,10 @@
         {
           "on": "2026-11-17",
           "what": "Re-checked; no change"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "Re-checked; no change"
         }
       ]
     },
@@ -428,7 +457,7 @@
       "line": "mac-cleaner",
       "officialUrl": "https://github.com/alienator88/Pearcleaner",
       "whatItIs": "A free, source-available Mac app uninstaller with an orphaned file search, a Homebrew manager and a development environment manager.",
-      "lastChecked": "2026-11-17",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "Free",
@@ -437,7 +466,7 @@
           "period": "once",
           "note": "Source-available under Apache 2.0 with Commons Clause",
           "source": "https://github.com/alienator88/Pearcleaner",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
@@ -450,12 +479,12 @@
         "orphan-files": {
           "status": "yes",
           "source": "https://github.com/alienator88/Pearcleaner",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "app-uninstaller": {
           "status": "yes",
           "source": "https://github.com/alienator88/Pearcleaner",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "disk-map": {
           "status": "not-stated"
@@ -463,7 +492,7 @@
         "free-use": {
           "status": "yes",
           "source": "https://github.com/alienator88/Pearcleaner",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "app-store-or-notarised": {
           "status": "not-stated"
@@ -471,7 +500,7 @@
         "open-source": {
           "status": "partial",
           "source": "https://github.com/alienator88/Pearcleaner",
-          "checkedOn": "2026-11-17",
+          "checkedOn": "2026-12-20",
           "note": "Source-available under Apache 2.0 with Commons Clause."
         }
       },
@@ -485,6 +514,10 @@
         {
           "on": "2026-11-17",
           "what": "Re-checked; no change"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "Re-checked; no change"
         }
       ]
     },
@@ -494,7 +527,7 @@
       "line": "mac-cleaner",
       "officialUrl": "https://cindori.com/sensei",
       "whatItIs": "A paid system monitor from Cindori with a cleaning tab, an uninstaller, drive health reports and benchmarks.",
-      "lastChecked": "2026-11-17",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "Sensei Plan, up to 3 Macs",
@@ -503,7 +536,7 @@
           "period": "year",
           "note": "Billed annually",
           "source": "https://cindori.com/store/sensei",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "Sensei License, up to 3 Macs",
@@ -512,19 +545,19 @@
           "period": "once",
           "note": "One time purchase",
           "source": "https://cindori.com/store/sensei",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
         "caches": {
           "status": "yes",
           "source": "https://cindori.com/sensei",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "logs": {
           "status": "yes",
           "source": "https://cindori.com/sensei",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "orphan-files": {
           "status": "not-stated"
@@ -532,7 +565,7 @@
         "app-uninstaller": {
           "status": "yes",
           "source": "https://cindori.com/sensei",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "disk-map": {
           "status": "not-stated"
@@ -557,6 +590,10 @@
         {
           "on": "2026-11-17",
           "what": "Re-checked; no change"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "Re-checked; no change"
         }
       ]
     },
@@ -566,16 +603,16 @@
       "line": "mac-cleaner",
       "officialUrl": "https://mackeeper.com/",
       "whatItIs": "A subscription Mac suite from Clario that bundles cleanup and an uninstaller with antivirus, a VPN, adware blocking and identity monitoring.",
-      "lastChecked": "2026-11-21",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "1-month plan, 1 Mac",
           "amount": 10.95,
           "currency": "USD",
           "period": "month",
-          "note": "The public product page says starting at $10.95/month and one 1-month checkout variant shows $10.95; another pricing redirect showed $14.95 on 21 November 2026. The price offered to a visitor may vary.",
+          "note": "The public product page says starting at $10.95/month. The pricing redirect we got on 20 December 2026 showed $14.95 for the 1-month plan; on 21 November one redirect showed $10.95 and another $14.95. The price offered to a visitor may vary.",
           "source": "https://mackeeper.com/",
-          "checkedOn": "2026-11-21"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "12-month plan, 1 Mac",
@@ -584,7 +621,7 @@
           "period": "year",
           "note": "First-year offer shown in one pricing redirect; the amount and any later billing can vary by checkout offer.",
           "source": "https://mackeeper.com/pricing/",
-          "checkedOn": "2026-11-21"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "12-month plan, 3 Macs",
@@ -593,7 +630,7 @@
           "period": "year",
           "note": "First-year offer shown in one pricing redirect; the amount and any later billing can vary by checkout offer.",
           "source": "https://mackeeper.com/pricing/",
-          "checkedOn": "2026-11-21"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
@@ -606,12 +643,12 @@
         "orphan-files": {
           "status": "yes",
           "source": "https://mackeeper.com/mac-uninstaller/",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "app-uninstaller": {
           "status": "yes",
           "source": "https://mackeeper.com/mac-uninstaller/",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "disk-map": {
           "status": "not-stated"
@@ -619,13 +656,13 @@
         "free-use": {
           "status": "partial",
           "source": "https://mackeeper.com/pricing/",
-          "checkedOn": "2026-11-17",
+          "checkedOn": "2026-12-20",
           "note": "The Free column shows cleanup limited to one week or one time."
         },
         "app-store-or-notarised": {
           "status": "yes",
           "source": "https://mackeeper.com/",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "open-source": {
           "status": "not-stated"
@@ -641,6 +678,10 @@
         {
           "on": "2026-11-17",
           "what": "Renewal price no longer stated on the plan page; notes updated, monthly price sourced from the home page"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "Home page still says starting at $10.95/month; the pricing redirect showed $14.95 for the 1-month plan and the same first-year offers"
         }
       ]
     },
@@ -650,7 +691,7 @@
       "line": "mac-cleaner",
       "officialUrl": "https://grandperspectiv.sourceforge.net/",
       "whatItIs": "An open-source utility under the GPL that draws disk usage as a tree map and lets you delete files and folders from the view.",
-      "lastChecked": "2026-11-17",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "Sourceforge download",
@@ -659,7 +700,7 @@
           "period": "once",
           "note": "Free",
           "source": "https://grandperspectiv.sourceforge.net/",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "Mac App Store",
@@ -668,7 +709,7 @@
           "period": "once",
           "note": "Same app; the page says the App Store copy supports distribution costs",
           "source": "https://grandperspectiv.sourceforge.net/",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
@@ -687,22 +728,22 @@
         "disk-map": {
           "status": "yes",
           "source": "https://grandperspectiv.sourceforge.net/",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "free-use": {
           "status": "yes",
           "source": "https://grandperspectiv.sourceforge.net/",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "app-store-or-notarised": {
           "status": "yes",
           "source": "https://grandperspectiv.sourceforge.net/",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "open-source": {
           "status": "yes",
           "source": "https://grandperspectiv.sourceforge.net/",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         }
       },
       "strongerThere": "Choose GrandPerspective if you want a free, open-source tree map of your disk and prefer to pick the large files yourself.",
@@ -715,6 +756,10 @@
         {
           "on": "2026-11-17",
           "what": "Re-checked; no change"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "Re-checked; no change"
         }
       ]
     },
@@ -724,7 +769,7 @@
       "line": "mac-cleaner",
       "officialUrl": "https://nektony.com/mac-cleaner-pro",
       "whatItIs": "A paid bundle of six Nektony cleanup tools, including an app uninstaller, a disk space analyser and a cache and log cleaner.",
-      "lastChecked": "2026-11-17",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "Subscription or one-time purchase",
@@ -733,45 +778,45 @@
           "period": "month",
           "note": "The product page says “Pricing from $14.95/mo” and offers a subscription or a one-time purchase. The pricing page we used before now returns 404.",
           "source": "https://nektony.com/mac-cleaner-pro",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
         "caches": {
           "status": "yes",
           "source": "https://nektony.com/mac-cleaner-pro",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "logs": {
           "status": "yes",
           "source": "https://nektony.com/mac-cleaner-pro",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "orphan-files": {
           "status": "yes",
           "source": "https://nektony.com/mac-cleaner-pro",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "app-uninstaller": {
           "status": "yes",
           "source": "https://nektony.com/mac-cleaner-pro",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "disk-map": {
           "status": "yes",
           "source": "https://nektony.com/mac-cleaner-pro",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "free-use": {
           "status": "partial",
           "source": "https://nektony.com/mac-cleaner-pro",
-          "checkedOn": "2026-11-17",
+          "checkedOn": "2026-12-20",
           "note": "A 2-day free trial."
         },
         "app-store-or-notarised": {
           "status": "yes",
           "source": "https://nektony.com/mac-cleaner-pro",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "open-source": {
           "status": "not-stated"
@@ -787,6 +832,10 @@
         {
           "on": "2026-11-17",
           "what": "Pricing page returned 404; the product page's “Pricing from $14.95/mo” recorded"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "Re-checked; no change"
         }
       ]
     },
@@ -796,41 +845,41 @@
       "line": "mac-cleaner",
       "officialUrl": "https://www.drbuho.com/buhocleaner",
       "whatItIs": "A paid Mac cleaner from Dr. Buho with a one-tap Flash Clean, an app uninstaller with leftover removal, a disk space analyser and startup item controls.",
-      "lastChecked": "2026-11-17",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
-          "plan": "1 Year Subscription, 3 Macs",
+          "plan": "1 Year Subscription, 1 Mac",
           "amount": 17.99,
           "currency": "USD",
           "period": "year",
           "note": "Sale price; the store shows $39.99 struck through",
           "source": "https://www.drbuho.com/store",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "Lifetime License",
           "amount": 25.99,
           "currency": "USD",
           "period": "once",
-          "note": "Sale price; the store shows $67.99 struck through",
+          "note": "Sale price for 1 Mac; the store shows $67.99 struck through",
           "source": "https://www.drbuho.com/store",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "10 Macs, Lifetime",
           "amount": 69.99,
           "currency": "USD",
           "period": "once",
-          "note": "Sale price; the store shows $189.99 struck through",
+          "note": "Sale price; the store shows $179.99 struck through",
           "source": "https://www.drbuho.com/store",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
         "caches": {
           "status": "yes",
           "source": "https://www.drbuho.com/buhocleaner",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "logs": {
           "status": "not-stated"
@@ -838,17 +887,17 @@
         "orphan-files": {
           "status": "yes",
           "source": "https://www.drbuho.com/buhocleaner",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "app-uninstaller": {
           "status": "yes",
           "source": "https://www.drbuho.com/buhocleaner",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "disk-map": {
           "status": "yes",
           "source": "https://www.drbuho.com/buhocleaner",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "free-use": {
           "status": "not-stated"
@@ -856,7 +905,7 @@
         "app-store-or-notarised": {
           "status": "yes",
           "source": "https://www.drbuho.com/buhocleaner",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "open-source": {
           "status": "not-stated"
@@ -872,6 +921,10 @@
         {
           "on": "2026-11-17",
           "what": "Prices unchanged; the store link now opens the Black Friday sale page"
+        },
+        {
+          "on": "2026-12-20",
+          "what": "The store link now opens the Christmas sale page. $17.99 and $25.99 are shown under its 1 Mac tab; the struck price of the 10 Macs licence went from $189.99 to $179.99"
         }
       ]
     },
@@ -881,7 +934,7 @@
       "line": "mac-cleaner",
       "officialUrl": "https://github.com/mac-cleanup/mac-cleanup-py",
       "whatItIs": "An open-source Python command-line script under Apache 2.0 that clears caches and deletes logs through a list of named modules.",
-      "lastChecked": "2026-11-17",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "Open source",
@@ -890,19 +943,19 @@
           "period": "once",
           "note": "Apache License 2.0",
           "source": "https://github.com/mac-cleanup/mac-cleanup-py/blob/main/LICENSE",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
         "caches": {
           "status": "yes",
           "source": "https://github.com/mac-cleanup/mac-cleanup-py",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "logs": {
           "status": "yes",
           "source": "https://github.com/mac-cleanup/mac-cleanup-py",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "orphan-files": {
           "status": "not-stated"
@@ -916,7 +969,7 @@
         "free-use": {
           "status": "yes",
           "source": "https://github.com/mac-cleanup/mac-cleanup-py/blob/main/LICENSE",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         },
         "app-store-or-notarised": {
           "status": "not-stated"
@@ -924,7 +977,7 @@
         "open-source": {
           "status": "yes",
           "source": "https://github.com/mac-cleanup/mac-cleanup-py/blob/main/LICENSE",
-          "checkedOn": "2026-11-17"
+          "checkedOn": "2026-12-20"
         }
       },
       "strongerThere": "Choose mac-cleanup-py if you already run Python and want a module-per-tool cache cleaner you can install with pip or Homebrew.",
@@ -936,6 +989,10 @@
         },
         {
           "on": "2026-11-17",
+          "what": "Re-checked; no change"
+        },
+        {
+          "on": "2026-12-20",
           "what": "Re-checked; no change"
         }
       ]

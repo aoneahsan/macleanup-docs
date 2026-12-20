@@ -3,6 +3,12 @@
 Fixed path in every repo (`aoneahsan-cccs-search-issue-remediation`). Newest first. Not published: excluded in
 `docusaurus.config.ts`. The audit session retests with the commands under **Retest**.
 
+## 2026-12-20 — projects-finalization-record#2: the home-page check · pending deploy
+
+Status: pending deploy.
+
+The roster's `source` line and the hidden-id list no longer name a private repository in the page code (`src/data/ecosystem.json`, `src/components/MoreApps/index.tsx`).
+
 ## 2026-12-19 — "More from Zaions" in the owner's order
 
 The vendored roster follows the owner's order of 2026-12-19 (`projects-finalization-record` commit `18807c9`). The band before the footer shows every product with a `mainOrder`, lowest number first, without this host's own product. `/ecosystem` shows every product, main ones first, then the rest by id. aoneahsan.com (button "Visit aoneahsan.com") and SlackVault joined the list, each with a line written for this site.

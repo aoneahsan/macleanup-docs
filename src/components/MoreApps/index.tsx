@@ -11,7 +11,7 @@ import styles from './styles.module.css';
 export type EcoProduct = (typeof roster.products)[number] & {visitName?: string};
 
 /** Products that never appear, whatever the roster says (ecosystem-showcase law). */
-const NEVER = new Set(['macleanup', 'sngdc', 'ahsan-notebook', 'fileshub']);
+const NEVER = new Set(['macleanup', 'sngdc', 'fileshub']);
 
 /** Every product a reader may see, in roster order. */
 export const PRODUCTS: readonly EcoProduct[] = roster.products.filter((product) => !NEVER.has(product.id));

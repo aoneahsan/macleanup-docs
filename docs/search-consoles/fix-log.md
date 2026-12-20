@@ -3,9 +3,9 @@
 Fixed path in every repo (`aoneahsan-cccs-search-issue-remediation`). Newest first. Not published: excluded in
 `docusaurus.config.ts`. The audit session retests with the commands under **Retest**.
 
-## 2026-12-20 — projects-finalization-record#2: the home-page check · pending deploy
+## 2026-12-20 — projects-finalization-record#2: the home-page check
 
-Status: pending deploy.
+Status: live since 2026-12-20, commit `3bc9713`, gh-pages `dc2f4c0b`. Seen at 1440 and 390; live pages match the build; IndexNow 200.
 
 The roster's `source` line and the hidden-id list no longer name a private repository in the page code (`src/data/ecosystem.json`, `src/components/MoreApps/index.tsx`).
 

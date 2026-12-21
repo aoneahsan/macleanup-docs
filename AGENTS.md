@@ -93,3 +93,9 @@ yarn typecheck
 The site documents **macleanup 5.3.0**. When the package publishes a new version, update
 `PKG_VERSION` in `docusaurus.config.ts`, the version line in `docs/intro.md`, `docs/changelog.md`, and
 `static/llms.txt` in the same change.
+
+## Owner-typed exceptions
+
+| Date | His words (verbatim) | Thing | Exception |
+| --- | --- | --- | --- |
+| 2026-12-21 | "DEPLOY EACH AS YOU FINISH IT AS BEST AS POSSIBLE, I APPROVE" | The long home pages (site and docs home, 3,000+ words) written in the SEO + AEO programme on 21 December 2026 (projects-finalization-record#4, `seo-aeo-fix/home-content-brief.md`) | GATE 4 (owner sign-off before publishing new reader-facing words) is waived for these home pages: each deploys as it is finished. Approved words elsewhere stay as they are. |

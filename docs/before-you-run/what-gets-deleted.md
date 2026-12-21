@@ -1,6 +1,6 @@
 ---
-title: What gets deleted
-description: A section-by-section inventory of macleanup deletion methods, recovery paths, and limits.
+title: "What macleanup deletes, section by section"
+description: "Every macleanup section's deletion method, recovery path and limits, grouped by tier: routine direct removal, moved to the Trash, or permanent."
 topics: [safety, deletion, macos, cleanup, reference]
 sidebar_position: 1
 sidebar_label: What gets deleted

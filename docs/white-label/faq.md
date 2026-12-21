@@ -1,6 +1,6 @@
 ---
 title: White-label questions
-description: Answers about the macleanup white-label — exclusivity, source code, changes to your build, updates and payments.
+description: "Answers about the macleanup white-label: whether a licence is exclusive, who gets the source code, changes beyond the name, updates and how to pay."
 topics: [white-label, licensing, faq]
 sidebar_position: 5
 sidebar_label: Questions

@@ -1,5 +1,5 @@
 ---
-title: JSON event stream
+title: "The macleanup JSON event stream"
 description: The macleanup --json-events schema, version 1 — the newline-delimited JSON events a run writes to stdout, their fields, ordering guarantees and exit codes.
 topics: [reference, json, events, automation, scripting]
 sidebar_position: 6

@@ -1,6 +1,6 @@
 ---
 title: Check a macleanup licence
-description: How to check a macleanup white-label licence by key or by website, and the licence file each deployment serves.
+description: "How to check a macleanup white-label licence by key or by website, the licence file each branded deployment serves, and what the check shows you."
 topics: [white-label, licensing, verification]
 sidebar_position: 4
 sidebar_label: Check a licence

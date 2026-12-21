@@ -1,5 +1,5 @@
 ---
-title: Recipes
+title: "macleanup recipes: commands by goal"
 description: Copy-paste macleanup commands organised by goal — reclaim developer space, audit before deciding, uninstall an app properly, automate a weekly sweep.
 topics: [recipes, examples, cookbook, cli]
 sidebar_position: 4

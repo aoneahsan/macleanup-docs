@@ -28,8 +28,10 @@ export const PLATFORMS: readonly Platform[] = [
 
 export const APPS_PAGE = {
   title: 'Get macleanup',
+  /** The browser title: 30 to 60 characters with the site name, longer than the page heading. */
+  metaTitle: 'Get macleanup: the Mac app, npm and the docs',
   description:
-    'Every place macleanup is released: the Mac desktop app, the npm CLI, the website and these docs.',
+    'Every place macleanup is released: the Mac app as a disk image, the command line on npm as npx macleanup, the website with plans, and these docs.',
   lead: 'The desktop app for your Mac, the same engine as a CLI on npm, and these docs a tab away.',
 } as const;
 

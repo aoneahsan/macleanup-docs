@@ -1,6 +1,6 @@
 ---
 title: White-label licence and buyout
-description: How the macleanup white-label works — the desktop app and the command-line tool built, published and updated under your name, the MIT boundary, and the desktop app buyout.
+description: "How the macleanup white-label works: the Mac app and command line built, published and updated under your name, what MIT already gives, and the buyout."
 topics: [white-label, licensing]
 sidebar_position: 1
 sidebar_label: Overview

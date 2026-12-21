@@ -1,6 +1,6 @@
 ---
-title: Installation
-description: Three ways to run macleanup on macOS — zero-install with npx, a global npm install, or a direct git checkout that needs no Node at all.
+title: "Install macleanup with npx, npm or git"
+description: "Three ways to run macleanup on macOS 11 or later: with npx and nothing installed, a global npm install, or a git checkout that needs no Node."
 topics: [installation, npx, npm, macos, setup]
 sidebar_position: 1
 sidebar_label: Installation

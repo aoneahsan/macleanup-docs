@@ -1,6 +1,6 @@
 ---
-title: Upgrading to 5.0
-description: macleanup 5.0.0 uses one name everywhere. What changed for the command, data folder, config file and environment variables, and what the first 5.x run does for you.
+title: "Upgrading to macleanup 5.0"
+description: "macleanup 5.0.0 uses one name everywhere: what changed for the command, data folder, config file and variables, and what the first 5.x run does."
 topics: [upgrade, migration, installation, configuration]
 sidebar_position: 3
 sidebar_label: Upgrading to 5.0

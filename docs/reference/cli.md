@@ -1,6 +1,6 @@
 ---
-title: CLI reference
-description: Every macleanup command-line flag — selection, confirmation, thresholds, output, persistence and informational commands — with defaults, examples and exit codes.
+title: "CLI reference: every macleanup flag"
+description: "Every macleanup flag, from selection and confirmation to thresholds, output and history commands, with its default, an example and the exit codes."
 topics: [reference, cli, flags, options]
 sidebar_position: 1
 sidebar_label: CLI reference

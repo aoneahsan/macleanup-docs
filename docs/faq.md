@@ -1,6 +1,6 @@
 ---
-title: FAQ
-description: Straight answers about macleanup — whether it is safe, what it can break, why it ships as one bash file, whether it collects telemetry, and what it deliberately will not do.
+title: "macleanup FAQ: safety, privacy and use"
+description: "Plain answers about macleanup: whether it is safe, what it can break, why it is one Bash file, whether it collects data, and what it will not do."
 topics: [faq, questions, safety, licence, privacy]
 sidebar_position: 5
 sidebar_label: FAQ

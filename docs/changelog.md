@@ -1,5 +1,5 @@
 ---
-title: Release history
+title: "Release history of macleanup"
 description: What changed in each macleanup release — the safety fixes, the two-condition rule, age-aware cache pruning, and the sections added along the way.
 topics: [changelog, releases, versions, history]
 sidebar_position: 6

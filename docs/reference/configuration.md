@@ -1,5 +1,5 @@
 ---
-title: Configuration
+title: "Configuring macleanup: file and variables"
 description: Set macleanup defaults once in ~/.macleanuprc, point logs and reports elsewhere with environment variables, and understand the precedence order between them.
 topics: [reference, configuration, config-file, environment]
 sidebar_position: 4

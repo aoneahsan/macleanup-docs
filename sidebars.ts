@@ -4,7 +4,7 @@ import type { SidebarsConfig } from '@docusaurus/plugin-content-docs';
  * Sidebar layout for macleanup docs.
  *
  * Ordering is deliberate and reflects what the tool is: macleanup DELETES
- * files. "Before you run" therefore sits ABOVE "Getting started" — a reader
+ * files. 'Before you run' therefore sits ABOVE 'Getting started' — a reader
  * must be able to see what will be removed, and how to preview it, before
  * they are shown how to install and invoke it.
  */
@@ -19,7 +19,7 @@ const sidebars: SidebarsConfig = {
         type: 'generated-index',
         title: 'Before you run macleanup',
         description:
-          'macleanup deletes files. Read these three pages first: what it removes, how to preview a run without deleting anything, and the guarantees the safety model does and does not give you.',
+          'macleanup deletes files. Read these three pages first: what it removes, how to preview a run that deletes nothing, and where the safety rules stop.',
         slug: '/before-you-run',
       },
       items: [
@@ -34,9 +34,9 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       link: {
         type: 'generated-index',
-        title: 'Getting started',
+        title: 'Getting started with macleanup',
         description:
-          'Install macleanup — or run it with no install at all — and walk through a first session end to end.',
+          'Install macleanup, or run it with nothing installed, then walk through a first session: preview, audit, one real section, and the interactive menu.',
         slug: '/getting-started',
       },
       items: ['getting-started/installation', 'getting-started/first-run', 'getting-started/upgrading-to-5'],
@@ -47,9 +47,9 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       link: {
         type: 'generated-index',
-        title: 'Reference',
+        title: 'macleanup reference: flags and sections',
         description:
-          'Every flag, every section, every profile, the config file, where logs and reports are written, and the JSON event stream.',
+          'Every flag with its default, every section and profile, the config file, where the logs and reports go, and the JSON event stream for scripts.',
         slug: '/reference',
       },
       items: [
@@ -67,9 +67,9 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       link: {
         type: 'generated-index',
-        title: 'The macleanup desktop app',
+        title: 'The macleanup desktop app pages',
         description:
-          'The macleanup desktop app runs the same script in a window: installing it, what the plans include, what stays on your Mac, and the keyboard shortcuts.',
+          'The macleanup Mac app runs the same script in a window: installing it, what the plans include, what stays on your Mac, the assistant and shortcuts.',
         slug: '/desktop-app',
       },
       items: [
@@ -89,7 +89,7 @@ const sidebars: SidebarsConfig = {
         type: 'generated-index',
         title: 'White-label & licensing',
         description:
-          'macleanup under your name: what a white-label licence delivers for the desktop app and the command-line tool, updates and renewals, the desktop app buyout, and how to check a licence.',
+          'macleanup under your name: what a white-label licence delivers for the Mac app and command line, updates and renewals, the buyout, and licence checks.',
         slug: '/white-label',
       },
       items: ['white-label/overview', 'white-label/delivery', 'white-label/updates', 'white-label/verify', 'white-label/faq'],
@@ -122,7 +122,7 @@ const sidebars: SidebarsConfig = {
         type: 'generated-index',
         title: 'When something goes wrong',
         description:
-          'Symptom-to-fix troubleshooting, and how to restore developer tooling removed by the v4.3.0 section 23 bug.',
+          'Fix a problem by its symptom, recover files after a cleanup, and restore developer tools removed by the 4.3.0 section 23 bug, with the commands.',
         slug: '/help',
       },
       items: ['troubleshooting', 'recovery'],

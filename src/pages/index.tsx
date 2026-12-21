@@ -6,7 +6,8 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 
 import { OTHER_PLATFORMS } from '@site/src/data/platforms';
-import { HOME_FAQ, HOME_INTRO, HOME_UPDATED, POPULAR_GUIDES, START_HERE, type HomeLink } from '@site/src/data/docs-home';
+import { HOME_DEFINITION, HOME_FAQ, HOME_INTRO, HOME_UPDATED, POPULAR_GUIDES, START_HERE, type HomeLink } from '@site/src/data/docs-home';
+import DocsHomeGuide from '@site/src/components/DocsHomeGuide';
 import styles from './index.module.css';
 
 type Card = {
@@ -74,6 +75,7 @@ function HomepageHeader(): ReactNode {
     <header className={clsx('hero', styles.heroBanner)}>
       <div className="container">
         <h1 className={styles.heroTitle}>{siteConfig.title}</h1>
+        <p className={styles.heroTagline}>{HOME_DEFINITION}</p>
         <p className={styles.heroTagline}>{siteConfig.tagline}</p>
         <div className={styles.heroCode}>npx macleanup --dry-run --all</div>
         <div className={styles.buttons}>
@@ -222,6 +224,8 @@ export default function Home(): ReactNode {
             </p>
           </div>
         </section>
+
+        <DocsHomeGuide />
 
         <section className={styles.section} aria-labelledby="home-faq">
           <div className="container">

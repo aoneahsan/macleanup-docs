@@ -1,6 +1,6 @@
 ---
 title: Assistant, Speak and receipt backups
-description: Ask the macleanup desktop app about a preview by typing or speaking. The assistant sees section numbers and sizes, never file paths. Pro and Team can back up receipt summaries and restore them on another Mac.
+description: "Ask the macleanup Mac app about a preview by typing or speaking. It sees section numbers and sizes, never paths. Pro and Team can back up receipts."
 topics: [desktop-app, assistant, privacy, plans]
 sidebar_position: 4
 sidebar_label: Assistant and backups

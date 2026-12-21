@@ -1,6 +1,6 @@
 ---
 title: Desktop app keyboard shortcuts
-description: The macleanup desktop app's default keyboard shortcuts — ⌘K command palette, ⌘N new preview, ⌘Y history, ⌘, settings — and the rule that every shortcut is rebindable.
+description: "The macleanup Mac app's default shortcuts: ⌘K command palette, ⌘N new preview, ⌘Y history, ⌘, settings. Every one can be rebound, and a clash is refused."
 topics: [desktop-app, keyboard, shortcuts]
 sidebar_position: 6
 sidebar_label: Keyboard shortcuts

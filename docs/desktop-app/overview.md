@@ -1,6 +1,6 @@
 ---
 title: The macleanup desktop app
-description: What the macleanup desktop app adds to the command line — the same script underneath, a disk gauge, a dry-run ledger with keep, archive or delete, run receipts, apps and leftovers, and both launchd domains.
+description: "What the macleanup Mac app adds to the command line: the same script, a disk gauge, a dry-run ledger, run receipts, apps and both launchd domains."
 topics: [desktop-app, macos, overview]
 sidebar_position: 1
 sidebar_label: Overview

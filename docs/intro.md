@@ -1,6 +1,7 @@
 ---
-title: Introduction
-description: macleanup is a safe-by-default macOS cleanup CLI that reclaims disk space from caches, logs, stale build artefacts and unused apps — with per-section confirmation and a real dry-run.
+title: "Introduction to the macleanup manual"
+sidebar_label: Introduction
+description: "macleanup is a macOS cleanup tool that clears caches, logs, stale build output and unused apps in 28 sections, with prompts and a real dry run."
 topics: [macleanup, macos, cleanup, cli, overview]
 sidebar_position: 1
 slug: /intro

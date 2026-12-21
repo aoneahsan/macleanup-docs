@@ -1,6 +1,6 @@
 ---
-title: Reports and logs
-description: Where macleanup writes its dated session logs and per-section report files, what each one contains, and how to move, skip or prune them.
+title: "Where macleanup writes reports and logs"
+description: "Where macleanup writes its dated session logs and per-section reports, what each one holds, and how to move them, skip them or prune old ones."
 topics: [reference, logs, artefacts, output]
 sidebar_position: 5
 sidebar_label: Reports and logs

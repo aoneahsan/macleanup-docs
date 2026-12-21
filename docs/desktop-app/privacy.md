@@ -1,6 +1,6 @@
 ---
 title: Privacy in the desktop app
-description: What the macleanup desktop app keeps on your Mac and what it syncs — usage counts with no paths, file paths never leave the Mac, and a signed-in sync of section ids, byte counts, statuses and the macOS version only.
+description: "What the macleanup Mac app keeps on your Mac and what it syncs: file paths never leave it, and sign-in syncs only section ids, sizes and statuses."
 topics: [desktop-app, privacy, sync]
 sidebar_position: 5
 sidebar_label: Privacy in the app

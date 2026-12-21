@@ -5,7 +5,11 @@
  */
 
 /** The day these words last changed; shown on the page and checked by the SEO contract. */
-export const HOME_UPDATED = '2026-12-18';
+export const HOME_UPDATED = '2026-12-21';
+
+/** The one-sentence definition from seo/project.seo.json, word for word, shown first under the heading. */
+export const HOME_DEFINITION =
+  'macleanup is a cleanup tool for Mac users who want to read the paths before anything is deleted: a free command-line script, and a desktop app that runs the same script in a window.';
 
 export const HOME_INTRO: readonly string[] = [
   'This is the manual for macleanup, the macOS cleanup tool that removes caches, logs, temp files, stale build output and the data deleted apps leave behind, one numbered section at a time. It is written for two readers: someone about to run it for the first time who wants to know exactly what will disappear, and someone who already runs it and needs a flag, a profile or a path.',

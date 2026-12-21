@@ -26,7 +26,7 @@ export default function Ecosystem(): ReactNode {
   return (
     <Layout
       title="More apps by Ahsan Mahmood"
-      description={`${PRODUCTS.length} other apps and packages from the maker of macleanup: linux-cleanup and windowsweep for the same cleanup on other systems, developer packages, and Android and web apps.`}>
+      description={`${PRODUCTS.length} other apps and packages from the maker of macleanup: linux-cleanup and windowsweep for Linux and Windows, developer packages, and Android and web apps.`}>
       <Head>
         <script type="application/ld+json">{JSON.stringify(list)}</script>
       </Head>

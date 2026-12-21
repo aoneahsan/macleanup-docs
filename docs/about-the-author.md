@@ -1,6 +1,6 @@
 ---
-title: About and contact
-description: How to reach the macleanup team — get in touch, report an issue, contribute, or report a security problem privately.
+title: "About macleanup and how to reach us"
+description: "How to reach the people who make macleanup: report an issue on GitHub, suggest a change, contribute code, or report a security problem privately."
 topics: [about, contact, contributing, security]
 sidebar_position: 1
 sidebar_label: About and contact

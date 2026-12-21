@@ -1,5 +1,5 @@
 ---
-title: Your first run
+title: "Your first macleanup run, step by step"
 description: A step-by-step first session with macleanup — preview, read the report, run one section, then widen. Nothing is deleted before you choose to run a cleanup.
 topics: [getting-started, tutorial, dry-run, walkthrough]
 sidebar_position: 2

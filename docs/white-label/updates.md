@@ -1,6 +1,6 @@
 ---
 title: White-label updates and renewals
-description: What counts as an update to a macleanup white-label build, how long updates are included, and renewing them by licence key.
+description: "What counts as an update to a macleanup white-label build, how long updates are included, and renewing them by licence key for 3, 6 or 12 months."
 topics: [white-label, licensing, updates]
 sidebar_position: 3
 sidebar_label: Updates and renewals

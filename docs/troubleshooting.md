@@ -1,5 +1,5 @@
 ---
-title: Troubleshooting
+title: "Troubleshooting macleanup by symptom"
 description: Symptom, cause and fix for the problems people actually hit with macleanup — install failures, sections that find nothing, permission prompts and slow scans.
 topics: [troubleshooting, errors, fixes, support]
 sidebar_position: 1

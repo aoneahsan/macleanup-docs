@@ -212,6 +212,15 @@
   color: var(--ifm-color-emphasis-700);
 }
 
+/* The worked first task: two columns, so each step's command has room. */
+.taskSteps {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.taskSteps code {
+  justify-self: start;
+}
+
 @media (max-width: 996px) {
   .steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));

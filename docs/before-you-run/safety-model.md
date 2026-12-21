@@ -1,6 +1,6 @@
 ---
-title: Safety model
-description: The six design rules that keep macleanup from deleting more than you intended — the two-condition rule, the deep-section gate, sudo handling, and where the guarantees stop.
+title: "Safety model: what macleanup guarantees"
+description: "The six rules that keep macleanup from deleting more than you chose: the two-condition rule, the deep-section gate, sudo, and where the rules stop."
 topics: [safety, design, sudo, confirmation, macos]
 sidebar_position: 3
 sidebar_label: Safety model

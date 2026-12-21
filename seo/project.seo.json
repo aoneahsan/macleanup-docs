@@ -1,0 +1,216 @@
+{
+  "id": "macleanup",
+  "name": "macleanup",
+  "alternateNames": [],
+  "kind": "product",
+  "tagline": "Preview a Mac cleanup.",
+  "definition": "macleanup is a cleanup tool for Mac users who want to read the paths before anything is deleted: a free command-line script, and a desktop app that runs the same script in a window.",
+  "description": "Preview a Mac cleanup before it runs: 28 numbered sections, a dry run that deletes nothing, a free command line, and a Mac app that runs the same script.",
+  "primaryKeyword": "mac cleanup tool",
+  "secondaryKeywords": [
+    "macOS cleanup command line",
+    "clear Mac caches",
+    "Mac cleaner with a dry run",
+    "free Mac cleaner"
+  ],
+  "audience": "Mac users, many of them developers, who want to reclaim disk space and read what a cleanup removes before it runs.",
+  "category": "UtilitiesApplication",
+  "platforms": [
+    "macOS 11 or later, Apple silicon and Intel (desktop app, .dmg)",
+    "Terminal on macOS 11 or later (npx macleanup, npm or git checkout)"
+  ],
+  "pages": {
+    "pricing": "/pricing",
+    "features": "/#features",
+    "download": "/download",
+    "about": "https://macleanup-docs.aoneahsan.com/about-the-author/",
+    "ecosystem": "/ecosystem",
+    "changelog": "/feed",
+    "compare": "/compare",
+    "faq": "/#faq",
+    "contact": "https://github.com/aoneahsan/macleanup/issues",
+    "privacy": "/privacy",
+    "terms": "/terms"
+  },
+  "pricing": [
+    {
+      "name": "Command line",
+      "price": 0,
+      "currency": "USD",
+      "unit": null,
+      "includes": "the MIT-licensed script, run with npx macleanup, with no limits"
+    },
+    {
+      "name": "Free",
+      "price": 0,
+      "currency": "USD",
+      "unit": null,
+      "includes": "the Mac app with unlimited previews and reports, 15 real runs a month on each Mac and 15 more after sign-in"
+    },
+    {
+      "name": "Pro, monthly",
+      "price": 4,
+      "currency": "USD",
+      "unit": "month",
+      "includes": "no monthly limit on real runs, synced history on up to 5 Macs, schedules and CSV exports"
+    },
+    {
+      "name": "Pro, yearly",
+      "price": 36,
+      "currency": "USD",
+      "unit": "year",
+      "includes": "the Pro plan, billed once a year"
+    },
+    {
+      "name": "Team, monthly",
+      "price": 3,
+      "currency": "USD",
+      "unit": "seat per month",
+      "includes": "Pro for every seat plus a shared fleet report, from 3 seats"
+    },
+    {
+      "name": "Team, yearly",
+      "price": 30,
+      "currency": "USD",
+      "unit": "seat per year",
+      "includes": "the Team plan, billed once a year, from 3 seats"
+    }
+  ],
+  "releaseDate": "2026-05-09",
+  "version": "5.3.1",
+  "themeColor": "#f5f5ee",
+  "author": {
+    "name": "Ahsan Mahmood",
+    "url": "https://aoneahsan.com",
+    "sameAs": [
+      "https://github.com/aoneahsan",
+      "https://www.linkedin.com/in/aoneahsan",
+      "https://zaions.com"
+    ]
+  },
+  "publisher": {
+    "name": "Zaions",
+    "url": "https://zaions.com",
+    "logo": "https://zaions.com/assets/logos/zaions-mark.png"
+  },
+  "images": {
+    "logo": "/assets/logo-512.png",
+    "og": "/assets/social-card.png",
+    "screenshots": []
+  },
+  "alternatives": [
+    {
+      "name": "CleanMyMac",
+      "comparePath": "/compare/cleanmymac",
+      "factsCheckedOn": "2026-12-20"
+    },
+    {
+      "name": "DaisyDisk",
+      "comparePath": "/compare/daisydisk",
+      "factsCheckedOn": "2026-12-20"
+    },
+    {
+      "name": "OnyX",
+      "comparePath": "/compare/onyx",
+      "factsCheckedOn": "2026-12-20"
+    },
+    {
+      "name": "AppCleaner",
+      "comparePath": "/compare/appcleaner",
+      "factsCheckedOn": "2026-12-20"
+    },
+    {
+      "name": "CCleaner for Mac",
+      "comparePath": "/compare/ccleaner-mac",
+      "factsCheckedOn": "2026-12-20"
+    },
+    {
+      "name": "Pearcleaner",
+      "comparePath": "/compare/pearcleaner",
+      "factsCheckedOn": "2026-12-20"
+    },
+    {
+      "name": "Sensei",
+      "comparePath": "/compare/sensei",
+      "factsCheckedOn": "2026-12-20"
+    },
+    {
+      "name": "MacKeeper",
+      "comparePath": "/compare/mackeeper",
+      "factsCheckedOn": "2026-12-20"
+    },
+    {
+      "name": "GrandPerspective",
+      "comparePath": "/compare/grandperspective",
+      "factsCheckedOn": "2026-12-20"
+    },
+    {
+      "name": "MacCleaner Pro",
+      "comparePath": "/compare/maccleaner-pro",
+      "factsCheckedOn": "2026-12-20"
+    },
+    {
+      "name": "BuhoCleaner",
+      "comparePath": "/compare/buhocleaner",
+      "factsCheckedOn": "2026-12-20"
+    },
+    {
+      "name": "mac-cleanup-py",
+      "comparePath": "/compare/mac-cleanup-py",
+      "factsCheckedOn": "2026-12-20"
+    }
+  ],
+  "facts": [
+    {
+      "label": "macleanup-1",
+      "value": "A Mac cleanup in 28 numbered sections you can look at before you run one.",
+      "source": "macleanup.aoneahsan.com (home)",
+      "checkedOn": "2026-12-16"
+    },
+    {
+      "label": "macleanup-3",
+      "value": "Sections that delete files ask first by default; some move files to the Trash and some delete for good.",
+      "source": "macleanup.aoneahsan.com (home); github.com/aoneahsan/macleanup README",
+      "checkedOn": "2026-12-16"
+    },
+    {
+      "label": "macleanup-4",
+      "value": "A dry run shows what would go and deletes nothing.",
+      "source": "macleanup.aoneahsan.com (home)",
+      "checkedOn": "2026-12-16"
+    },
+    {
+      "label": "Price",
+      "value": "Command line free (MIT); Mac app Free, Pro $4 a month or $36 a year, Team $3 a seat a month",
+      "source": "/pricing",
+      "checkedOn": "2026-12-21"
+    }
+  ],
+  "related": [
+    "linux-cleanup",
+    "windowsweep"
+  ],
+  "retired": [],
+  "privatePaths": [
+    "/white-label/thank-you"
+  ],
+  "locales": [
+    "en"
+  ],
+  "socials": [],
+  "sites": {
+    "product": {
+      "origin": "https://macleanup.aoneahsan.com",
+      "indexNowKey": "2a369f79d199b508514086e96e9c6248",
+      "touchIcon": "/assets/pwa/apple-touch-icon.png"
+    },
+    "docs": {
+      "origin": "https://macleanup-docs.aoneahsan.com",
+      "indexNowKey": "2a369f79d199b508514086e96e9c6248",
+      "touchIcon": "/img/apple-touch-icon.png",
+      "touchIconSize": "180x180",
+      "ecosystem": "/ecosystem/"
+    }
+  },
+  "lastReviewed": "2026-12-21"
+}

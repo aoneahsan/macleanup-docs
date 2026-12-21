@@ -77,7 +77,7 @@ export default function SitemapPage({ data }: Props): ReactNode {
   };
 
   return (
-    <Layout title="Sitemap" description="Every page of the macleanup documentation, grouped by topic, with a search that tolerates typos.">
+    <Layout title="Sitemap of the macleanup documentation" description="Every page of the macleanup documentation grouped by topic, from before-you-run to reference and the Mac app, with a search that tolerates typos.">
       <main className="container margin-vert--lg">
         <h1>Sitemap</h1>
         <p>Every page of the macleanup documentation, grouped in the order of the sidebar.</p>

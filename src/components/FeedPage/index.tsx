@@ -15,7 +15,7 @@ const formatDate = (iso: string) =>
 export default function FeedPage({ data }: Props): ReactNode {
   const posts = data.posts ?? [];
   return (
-    <Layout title="Release feed" description="Every macleanup release, newest first, with the date it shipped and what changed. Subscribe with the RSS feed.">
+    <Layout title="Release feed: every macleanup version" description="Every macleanup release, newest first, with the date it shipped and what changed in the command line and the Mac app. Subscribe with the RSS feed.">
       <main className="container margin-vert--lg">
         <h1>Release feed</h1>
         <p>

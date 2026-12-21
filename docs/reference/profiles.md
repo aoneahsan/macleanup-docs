@@ -1,6 +1,6 @@
 ---
-title: Profiles
-description: The five named macleanup section bundles — dev, minimal, cache-only, deep and audit — what each one runs, when to use it, and which of them can delete permanently.
+title: "Profiles: macleanup's section bundles"
+description: "The five macleanup profiles, dev, minimal, cache-only, deep and audit: what each runs, when to use it, and which ones delete files permanently."
 topics: [reference, profiles, presets, cli]
 sidebar_position: 3
 sidebar_label: Profiles

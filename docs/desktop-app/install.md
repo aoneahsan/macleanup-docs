@@ -1,6 +1,6 @@
 ---
 title: Install the desktop app
-description: Install the macleanup desktop app on macOS 11 or later — one disk image for Apple silicon and Intel, the one-time Gatekeeper Open Anyway step, Full Disk Access setup, and in-app updates.
+description: "Install the macleanup Mac app on macOS 11 or later: one disk image for Apple silicon and Intel, Open Anyway once, Full Disk Access and updates."
 topics: [desktop-app, installation, gatekeeper, full-disk-access]
 sidebar_position: 2
 sidebar_label: Install and first launch

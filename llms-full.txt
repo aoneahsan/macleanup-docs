@@ -208,12 +208,68 @@ This page was last updated 21 December 2026 . All questions and answers .
 
 ---
 
+# Built by Ahsan Mahmood
+
+Source: https://macleanup-docs.aoneahsan.com/about-developer/
+
+About the developer macleanup is written and maintained by Ahsan Mahmood (aoneahsan) at Zaions. He made it for his own 512 GB Mac, which kept dropping to a few gigabytes of free space, after finding that the cleaners able to fix it cost more than he thought a cleanup should. If you are reading the manual to decide whether to let a script delete files, this page says who wrote it, why, and what changed release by release. Visit Ahsan's portfolio ↗ Zaions, where he publishes his apps ↗
+
+## Why it exists
+
+Caches, logs and the leftovers of apps he had already uninstalled kept filling Ahsan's disk. The tools that cleared them well were priced beyond what he wanted to pay, and he did not think most Mac owners should have to pay that either. As he put it: “I wanted one app to manage it all.” In his view, macOS should have shipped this itself. Three decisions follow from that:
+- One place to inspect and clean caches, logs and what removed apps leave behind.
+- Basic cleanup stays cheap: the command line is free and MIT-licensed, and the Mac app has a free plan.
+- Every change can be previewed before a file is removed. Start with --dry-run .
+His 512 GB Mac is one machine, not a typical result. How much space a run frees depends on what is on yours.
+
+## The journey
+
+Dates are read from the git history, the changelog and GitHub releases. A bare number is a command-line release; “app” marks the desktop app.
+- 17 Apr 2026 4.0.0 macleanup is rewritten as one self-contained Bash script. All sections share one confirmation helper, and --all no longer runs a destructive section by itself.
+- 10 May 2026 4.3.0 The repository goes public on GitHub; the package is on npm by the same night.
+- 8 Jun 2026 app 4.6.0 A first desktop app for Intel Macs, unsigned. A real run asks for the admin password once; a dry run never asks.
+- 25 Jul 2026 docs This documentation site is started, on Docusaurus.
+- 23 Oct 2026 4.7.0 Orphan data and app removals stop falling back to permanent deletion. When Finder cannot move an item to the Trash, it stays where it is.
+- 26 Oct 2026 website The marketing website goes live on Cloudflare Pages.
+- 29 Oct 2026 5.0.0 The command, the script, the data folder and the settings file all take one name: macleanup. The old names are still read during 5.x.
+- 30 Oct 2026 app 5.2.0 The desktop app is rebuilt on Tauri 2 and React, as one universal disk image. It runs the same macleanup.sh you run with npx.
+- 7 Nov 2026 compare Comparison guides for 12 other Mac cleaners, each fact sourced and dated.
+- 17 Nov 2026 app 5.3.8 A new version reaches the app as soon as it is published, rather than at the next periodic check.
+- 22 Nov 2026 app 5.3.12 The newest desktop release when this page was written; it keeps the Update link visible in a narrow window.
+
+## How it is built
+
+A script you can read macleanup.sh and its ordered modules in lib/, each file under 500 lines, plus a short Node launcher for npx. It runs on macOS 11 or later with bash 3.2 or later, under the MIT licence.
+Preview first --dry-run reports the paths a run would remove and removes none. Normal logs and reports may still be written to ~/.macleanup/.
+Three recovery tiers Sections 12, 21 and 24 move items to the Trash. Every other deletion is direct, so a backup is the only way back; the page on what gets deleted lists each section.
+One engine, two front ends The Mac app (Tauri 2 and React) starts the same script and reads its --json-events stream, then keeps a receipt for each run.
+Accounts and updates Sign-in, plans and synced history live on Supabase. App updates come through a signed updater.
+No paths for the assistant The in-app assistant is given section numbers, sizes and counts. It is never given a file path.
+The full list of what each section removes is on what gets deleted , and the source is on GitHub ↗ .
+
+## More from Ahsan and Zaions
+
+- More apps by Ahsan Mahmood His other apps and packages, each with one line on what it does.
+- Ahsan's projects ↗ The full list, on aoneahsan.com.
+- The macleanup project page ↗ macleanup as written up on his own site.
+- Zaions ↗ The name his products are published under.
+- GitHub ↗ Public source, the macleanup script and this site among it.
+- LinkedIn ↗ His work history and current work.
+
+## Contact
+
+Questions and bug reports go to the issue tracker ↗ ; run macleanup --report-issue to prefill your versions and the latest log path, which stays on your Mac until you press Submit. Security problems are reported privately, as SECURITY.md ↗ explains. Every route is on About and contact . Last updated 21 December 2026
+
+---
+
 # About and contact
 
 Source: https://macleanup-docs.aoneahsan.com/about-the-author/
 
 macleanup is built and maintained by the macleanup team . The command line
-is MIT-licensed open source; the desktop app runs that same script.
+is MIT-licensed open source; the desktop app runs that same script. Who started
+it and why, with every dated milestone, is on
+About the developer .
 
 The macleanup team
 
@@ -304,7 +360,7 @@ If macleanup saved you time, a star on the
 GitHub repository and a mention to
 another Mac developer are the kindest thanks.
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -684,7 +740,7 @@ tmutil snapshot is the last line of defence that actually works.
 - Recovery — restoring tooling after the v4.3.0 section 23 bug.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -817,7 +873,7 @@ and pass both --yes and --i-understand-deep . Preview any profile with
 - The 28 sections — per-section detail, sudo needs and flags.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1212,7 +1268,7 @@ loss arising from its use.
 - Recovery — the 4.3.0 incident in full.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1257,7 +1313,7 @@ deletions need a backup: read What gets deleted .
 The same comparisons, written for choosing rather than moving, are on the
 macleanup website .
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1314,7 +1370,7 @@ Last checked 20 December 2026 . Check AppCleaner yourself AppCleaner plan Price 
 macleanup's own prices are on Plans and allowance . What AppCleaner macleanup Finds orphan files from removed apps Partial Removes related files along with an app. No stated scan for apps already gone. Source Yes Section 12. Uninstalls apps Yes Source Yes Section 21, moved to the Trash.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1365,7 +1421,7 @@ Last checked 20 December 2026 . Check BuhoCleaner yourself BuhoCleaner plan Pric
 macleanup's own prices are on Plans and allowance . What BuhoCleaner macleanup Clears caches Yes Source Yes Sections 3, 5 and 19. Clears logs Not stated on the pages we checked Yes Section 7. Finds orphan files from removed apps Yes Source Yes Section 12. Uninstalls apps Yes Source Yes Section 21, moved to the Trash. Disk usage map Yes Source Partial A text report from section 26. No visual map. Free to use Not stated on the pages we checked Yes The command line has no limit. The app has a Free plan with a monthly run limit. Mac App Store or notarised Yes Source No Not notarised by Apple and not on the Mac App Store. Open source Not stated on the pages we checked Partial The command line is MIT and public. The desktop app source is private.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1426,7 +1482,7 @@ Last checked 20 December 2026 . Check CCleaner for Mac yourself CCleaner for Mac
 macleanup's own prices are on Plans and allowance . What CCleaner for Mac macleanup Clears caches Yes Source Yes Sections 3, 5 and 19. Uninstalls apps Yes Source Yes Section 21, moved to the Trash. Free to use Yes Source Yes The command line has no limit. The app has a Free plan with a monthly run limit.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1489,7 +1545,7 @@ Last checked 20 December 2026 . Check CleanMyMac yourself CleanMyMac plan Price 
 macleanup's own prices are on Plans and allowance . What CleanMyMac macleanup Clears caches Yes Source Yes Sections 3, 5 and 19. Clears logs Yes Source Yes Section 7. Finds orphan files from removed apps Yes Source Yes Section 12. Uninstalls apps Yes Source Yes Section 21, moved to the Trash. Disk usage map Not stated on the pages we checked Partial A text report from section 26. No visual map. Free to use Partial The product page offers a free trial. It does not state what runs after the trial without a plan. Source Yes The command line has no limit. The app has a Free plan with a monthly run limit. Mac App Store or notarised Yes Source No Not notarised by Apple and not on the Mac App Store. Open source Not stated on the pages we checked Partial The command line is MIT and public. The desktop app source is private.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1545,7 +1601,7 @@ Last checked 20 December 2026 . Check DaisyDisk yourself DaisyDisk plan Price So
 macleanup's own prices are on Plans and allowance . What DaisyDisk macleanup Disk usage map Yes Source Partial A text report from section 26. No visual map. Free to use Partial Free trial: you can browse the map; deleting needs the paid app. Source Yes The command line has no limit. The app has a Free plan with a monthly run limit. Mac App Store or notarised Yes Source No Not notarised by Apple and not on the Mac App Store.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1597,7 +1653,7 @@ Last checked 20 December 2026 . Check GrandPerspective yourself GrandPerspective
 macleanup's own prices are on Plans and allowance . What GrandPerspective macleanup Clears caches Not stated on the pages we checked Yes Sections 3, 5 and 19. Clears logs Not stated on the pages we checked Yes Section 7. Finds orphan files from removed apps Not stated on the pages we checked Yes Section 12. Uninstalls apps Not stated on the pages we checked Yes Section 21, moved to the Trash. Disk usage map Yes Source Partial A text report from section 26. No visual map. Free to use Yes Source Yes The command line has no limit. The app has a Free plan with a monthly run limit. Mac App Store or notarised Yes Source No Not notarised by Apple and not on the Mac App Store. Open source Yes Source Partial The command line is MIT and public. The desktop app source is private.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1653,7 +1709,7 @@ Last checked 20 December 2026 . Check mac-cleanup-py yourself mac-cleanup-py pla
 macleanup's own prices are on Plans and allowance . What mac-cleanup-py macleanup Clears caches Yes Source Yes Sections 3, 5 and 19. Clears logs Yes Source Yes Section 7. Finds orphan files from removed apps Not stated on the pages we checked Yes Section 12. Uninstalls apps Not stated on the pages we checked Yes Section 21, moved to the Trash. Disk usage map Not stated on the pages we checked Partial A text report from section 26. No visual map. Free to use Yes Source Yes The command line has no limit. The app has a Free plan with a monthly run limit. Mac App Store or notarised Not stated on the pages we checked No Not notarised by Apple and not on the Mac App Store. Open source Yes Source Partial The command line is MIT and public. The desktop app source is private.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1706,7 +1762,7 @@ Last checked 20 December 2026 . Check MacCleaner Pro yourself MacCleaner Pro pla
 macleanup's own prices are on Plans and allowance . What MacCleaner Pro macleanup Clears caches Yes Source Yes Sections 3, 5 and 19. Clears logs Yes Source Yes Section 7. Finds orphan files from removed apps Yes Source Yes Section 12. Uninstalls apps Yes Source Yes Section 21, moved to the Trash. Disk usage map Yes Source Partial A text report from section 26. No visual map. Free to use Partial A 2-day free trial. Source Yes The command line has no limit. The app has a Free plan with a monthly run limit. Mac App Store or notarised Yes Source No Not notarised by Apple and not on the Mac App Store. Open source Not stated on the pages we checked Partial The command line is MIT and public. The desktop app source is private.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1762,7 +1818,7 @@ Last checked 20 December 2026 . Check MacKeeper yourself MacKeeper plan Price So
 macleanup's own prices are on Plans and allowance . What MacKeeper macleanup Clears caches Not stated on the pages we checked Yes Sections 3, 5 and 19. Clears logs Not stated on the pages we checked Yes Section 7. Finds orphan files from removed apps Yes Source Yes Section 12. Uninstalls apps Yes Source Yes Section 21, moved to the Trash. Disk usage map Not stated on the pages we checked Partial A text report from section 26. No visual map. Free to use Partial The Free column shows cleanup limited to one week or one time. Source Yes The command line has no limit. The app has a Free plan with a monthly run limit. Mac App Store or notarised Yes Source No Not notarised by Apple and not on the Mac App Store. Open source Not stated on the pages we checked Partial The command line is MIT and public. The desktop app source is private.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -1870,7 +1926,7 @@ Last checked 20 December 2026 . Check Pearcleaner yourself Pearcleaner plan Pric
 macleanup's own prices are on Plans and allowance . What Pearcleaner macleanup Clears caches Not stated on the pages we checked Yes Sections 3, 5 and 19. Clears logs Not stated on the pages we checked Yes Section 7. Finds orphan files from removed apps Yes Source Yes Section 12. Uninstalls apps Yes Source Yes Section 21, moved to the Trash. Disk usage map Not stated on the pages we checked Partial A text report from section 26. No visual map. Free to use Yes Source Yes The command line has no limit. The app has a Free plan with a monthly run limit. Mac App Store or notarised Not stated on the pages we checked No Not notarised by Apple and not on the Mac App Store. Open source Partial Source-available under Apache 2.0 with Commons Clause. Source Partial The command line is MIT and public. The desktop app source is private.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -2004,7 +2060,7 @@ section, its number, status, sizes and item count. It holds no file paths and
 is not a backup of your files. Deleting a backup, or your account, removes it.
 See Privacy in the app .
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -2090,7 +2146,7 @@ reloads the page.
 - Preview with --dry-run — what a preview does and does not prove.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -2120,7 +2176,7 @@ Privacy in the app .
 - Overview
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -2175,7 +2231,7 @@ licensed and has no run limits.
 - Keyboard shortcuts — the defaults, all rebindable.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -2227,7 +2283,7 @@ Terms of Service .
 - Privacy in the app
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -2316,7 +2372,7 @@ Privacy Policy .
 - FAQ — privacy questions about the command line.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -2754,7 +2810,7 @@ macleanup --check-update
 - CLI reference — every flag.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -2969,7 +3025,7 @@ gathered environment info. Nothing is transmitted until you press Submit.
 - CLI reference — every flag in one page.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -3123,7 +3179,7 @@ More symptoms and fixes: Troubleshooting .
 - CLI reference — every flag.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -3185,7 +3241,7 @@ rm -rf ~/.mac-cleanup
 
 The [NOTE] lines stop once nothing uses an old name.
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -3293,7 +3349,7 @@ You want to Read Know exactly what disappears What gets deleted Preview a run sa
 Package macleanup on npm — current documented version 5.3.1 Command installed macleanup Source github.com/aoneahsan/macleanup Requirements macOS 11+, bash 3.2+; Node only if you use npx or a global npm install Licence MIT — use, modify, redistribute, sell; no warranty, no liability Maintained by The macleanup team
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -3561,7 +3617,7 @@ macleanup --profile deep --exclude 17,23 --yes
 - Profiles — the bundles behind --profile .
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -3765,7 +3821,7 @@ instead of opening a public issue.
 - What gets deleted — reversible versus not.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -4253,7 +4309,7 @@ Goal Flags Preview the safe batch --dry-run --all Unattended cron / launchd --al
 - Recipes — ready-made commands by goal.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -4399,7 +4455,7 @@ echo "${MACLEANUP_RC:-~/.macleanuprc}"
 - Recipes — commands that combine config with flags.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -4509,7 +4565,7 @@ CLI exit codes .
 - Desktop app — the window that reads this stream.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -4678,7 +4734,7 @@ to a profile — use --only with an explicit list instead.
 - Recipes — goal-shaped commands, profiles included.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -4852,7 +4908,7 @@ carry the snapshot count.
 - Recipes — capturing output for review.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -5151,7 +5207,7 @@ Out-of-range or junk tokens are silently ignored.
 - Safety model — the gates in detail.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -5479,7 +5535,7 @@ pbcopy is available) so you can paste them straight into the issue.
 - Safety model — what the gates guarantee.
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -5597,7 +5653,7 @@ The licence terms
 in plain words, and the payment terms in the
 Terms of Service .
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -5653,7 +5709,7 @@ set it out.
 - Questions
 
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -5679,7 +5735,7 @@ whichever is later.
 
 Without a renewal, your build keeps running on the last version we shipped.
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -5711,4 +5767,4 @@ comes back. If the key is revoked or unknown, the app stops at a "This licence
 is not active" screen. Nothing on the Mac is changed or deleted. Without a
 network connection the app keeps working and checks again at the next start.
 Edit this page
-Last updated on Nov 27, 2026
+Last updated on Dec 21, 2026

@@ -12,6 +12,7 @@
 - [Pricing](https://macleanup.aoneahsan.com/pricing): Free, Pro ($4 a month or $36 a year) and Team ($3 a seat a month)
 - [Download the Mac app](https://macleanup.aoneahsan.com/download): requirements and the first-open steps
 - [More apps by Ahsan Mahmood](https://macleanup-docs.aoneahsan.com/ecosystem/): linux-cleanup and windowsweep for the same cleanup on Linux and Windows, and his other apps
+- [About the developer](https://macleanup-docs.aoneahsan.com/about-developer/): why Ahsan Mahmood built macleanup, its dated milestones since the 4.0.0 rewrite (17 April 2026), and how the script and app are built
 
 ## Critical context for any answer about this tool
 

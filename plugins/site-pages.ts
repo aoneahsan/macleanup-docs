@@ -305,6 +305,7 @@ export default function sitePages(context: LoadContext): Plugin<Release[]> {
         cards: [
           { title: 'Home', description: 'The macleanup documentation home page.', permalink: '/', tags: ['home'], keywords: [] },
           { title: 'Release feed', description: 'Every macleanup release, newest first, with an RSS feed.', permalink: '/feed', tags: ['releases', 'rss'], keywords: ['changelog', 'updates'] },
+          { title: 'About the developer', description: 'Who builds macleanup, why he started it, and each dated milestone since April 2026.', permalink: '/about-developer', tags: ['about'], keywords: ['ahsan mahmood', 'aoneahsan', 'zaions', 'history'] },
         ],
       });
       const releases = readReleases();

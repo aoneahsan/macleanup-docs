@@ -440,6 +440,7 @@ const config: Config = {
             { label: 'npm package', href: 'https://www.npmjs.com/package/macleanup' },
             { label: 'Report an issue', href: 'https://github.com/aoneahsan/macleanup/issues' },
             { label: 'About and contact', to: '/about-the-author' },
+            { label: 'About the developer', to: '/about-developer' },
             { label: 'The macleanup project page', href: 'https://aoneahsan.com/projects/com.aoneahsan.macleanup' },
           ],
         },
@@ -458,7 +459,8 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Ahsan Mahmood. Built by <a href="https://aoneahsan.com/">Ahsan Mahmood</a> at <a href="https://zaions.com/">Zaions</a>. macleanup is MIT-licensed and comes with no warranty.`,
+      // The about-developer standard: the credit line, and the copyright belongs to the product.
+      copyright: `macleanup — developed with love by the <a href="https://zaions.com/">Zaions</a> team · © ${new Date().getFullYear()} macleanup · MIT-licensed, with no warranty.`,
     },
     prism: {
       theme: readable(prismThemes.github),

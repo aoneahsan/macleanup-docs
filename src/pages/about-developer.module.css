@@ -1,0 +1,118 @@
+/* /about-developer, in the docs' own Infima tokens. The journey is set as a ledger: code type for the
+   date and version, one ruled row per release, the way the manual lays out its section tables. */
+
+.kicker {
+  margin-bottom: 0.4rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ifm-color-primary);
+}
+
+.hero {
+  max-width: 72ch;
+}
+
+.lead {
+  font-size: 1.1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.block {
+  max-width: 78ch;
+  margin-top: 3rem;
+}
+
+.note {
+  padding-left: 1rem;
+  border-left: 3px solid var(--ifm-color-primary);
+  color: var(--ifm-color-emphasis-800);
+}
+
+.journey {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ifm-font-color-base);
+}
+
+.journey li {
+  display: grid;
+  grid-template-columns: 7rem 6.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+  margin: 0;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.journey time,
+.journey b {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8rem;
+}
+
+.journey b {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ifm-color-primary);
+}
+
+.journey p {
+  margin: 0;
+}
+
+.built div {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.built dt {
+  font-weight: 700;
+}
+
+.built dd {
+  margin: 0.25rem 0 0;
+}
+
+.links {
+  padding: 0;
+  list-style: none;
+}
+
+.links li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.links span {
+  color: var(--ifm-color-emphasis-800);
+}
+
+.updated {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+@media (max-width: 640px) {
+  .journey li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.3rem 1rem;
+  }
+
+  .journey p {
+    grid-column: 1 / -1;
+  }
+}

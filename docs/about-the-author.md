@@ -10,7 +10,9 @@ keywords: [macleanup contact, macleanup support, macleanup security, macleanup c
 # About and contact
 
 macleanup is built and maintained by **the macleanup team**. The command line
-is MIT-licensed open source; the desktop app runs that same script.
+is MIT-licensed open source; the desktop app runs that same script. Who started
+it and why, with every dated milestone, is on
+[About the developer](/about-developer/).
 
 <div className="ml-author-card">
 

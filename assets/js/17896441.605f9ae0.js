@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkmacleanup_docs=self.webpackChunkmacleanup_docs||[]).push([["106"],{9558(e,l,n){n.d(l,{A:()=>r});var s=n(4848),c=n(6540);let a=(0,c.lazy)(()=>Promise.all([n.e("4014"),n.e("5561"),n.e("5028")]).then(n.bind(n,2093)));function r(e){return(0,s.jsx)(c.Suspense,{fallback:(0,s.jsx)("pre",{children:e.children}),children:(0,s.jsx)(a,{...e})})}}}]);

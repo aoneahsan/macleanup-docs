@@ -9,7 +9,10 @@ Status: live since 2026-12-23. The live speed check follows on a quiet machine.
 
 React has a file of its own, the code highlighter and its languages come only with a code block, links on screen are
 fetched one at a time, and a long page's lower blocks and the footer are laid out as they come near. Start-up script:
-539,728 to 446,216 bytes. Section links land where they did at 1440 and 390, and code keeps its colours.
+539,728 to 446,184 bytes. Section links land where they did at 1440 and 390, and code keeps its colours.
+
+The first release of this (`f1d7d2d`) put the code blocks of 30 pages at the end of the served HTML, where a script moved
+them into place. The code block now loads without waiting, so all 55 pages are served with their code where it is read.
 
 ## 2026-12-20 — projects-finalization-record#2: the home-page check
 

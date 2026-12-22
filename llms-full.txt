@@ -288,11 +288,8 @@ message before submitting it.
 
 ```
 macleanup --contact # the contact card
-
 macleanup --feedback # opens your mail client, prefilled
-
 macleanup --report-issue # opens a pre-filled GitHub issue
-
 macleanup --stats # your run history under ~/.macleanup
 ```
 
@@ -461,19 +458,15 @@ The 28 sections or npx macleanup --list .
 
 ```
 # Which stale build directories would go, at a 90-day threshold?
-
 npx macleanup --only 23 --stale-build-days 90 --dry-run
 
 # Which apps count as idle after 60 days?
-
 npx macleanup --only 21 --threshold 60 --dry-run
 
 # Which files are both 2 GB+ and untouched for 180 days?
-
 npx macleanup --only 24 --large-file-size-gb 2 --large-file-days 180 --dry-run
 
 # What would a whole profile do?
-
 npx macleanup --profile deep --dry-run
 ```
 
@@ -485,7 +478,6 @@ allowed and does not delete files; it still writes its normal log:
 
 ```
 npx macleanup --only 21 --yes --dry-run # previews; deletes nothing
-
 npx macleanup --only 21 --yes # refused in batch mode without --i-understand-deep
 ```
 
@@ -499,11 +491,9 @@ better options:
 
 ```
 # Save it to a file and read it in an editor
-
 npx macleanup --only 23 --dry-run --no-color > ~/Desktop/macleanup-preview.txt
 
 # Or get a machine-readable summary
-
 npx macleanup --only 3,5 --dry-run --json
 ```
 
@@ -681,9 +671,7 @@ Add your own protected trees with the repeatable --exclude-path :
 
 ```
 npx macleanup --only 23 \
-
 --exclude-path "$HOME/Code/active-project" \
-
 --exclude-path "$HOME/Code/client-work" --dry-run
 ```
 
@@ -891,7 +879,6 @@ macleanup --check-update before installing or updating.
 
 ```
 macleanup --version # what you have
-
 macleanup --check-update # what is published
 ```
 
@@ -1680,11 +1667,8 @@ Clone it and list the sections. No Python, no Node.
 
 ```
 git clone https://github.com/aoneahsan/macleanup.git
-
 cd macleanup
-
 chmod +x macleanup.sh
-
 ./macleanup.sh --list
 ```
 
@@ -2717,7 +2701,6 @@ minification, no bundled binary.
 
 ```
 git clone https://github.com/aoneahsan/macleanup.git
-
 cd macleanup && less macleanup.sh
 ```
 
@@ -2748,7 +2731,6 @@ for your machine:
 
 ```
 macleanup --dry-run --all # estimates the space it would free
-
 macleanup --profile audit # reports where the space actually went
 ```
 
@@ -2779,7 +2761,6 @@ macleanup --all --yes --quiet --notify
 
 ```
 macleanup --uninstall-data # remove ~/.macleanup (asks first)
-
 npm uninstall -g macleanup # remove the command
 ```
 
@@ -2797,7 +2778,6 @@ removed it. See Upgrading to 5.0 .
 
 ```
 macleanup --version
-
 macleanup --check-update
 ```
 
@@ -2959,15 +2939,12 @@ Once you know which sections suit your machine, pick a cadence:
 
 ```
 # Weekly, mostly safe. Preview it once before adding --yes.
-
 macleanup --profile minimal --dry-run
 
 # Developer caches plus stale build dirs
-
 macleanup --profile dev --dry-run
 
 # Unattended, after you have validated the exact command
-
 macleanup --all --yes --quiet --notify
 ```
 
@@ -2981,19 +2958,12 @@ More ready-made commands: Recipes .
 
 ```
 ~/.macleanup/
-
 ├── logs/
-
 │ └── macleanup-YYYY-MM-DD.log
-
 └── reports/
-
 ├── orphans-YYYY-MM-DD.txt
-
 ├── unused-apps-YYYY-MM-DD.txt
-
 ├── large-files-YYYY-MM-DD.txt
-
 └── …
 ```
 
@@ -3001,7 +2971,6 @@ Logs are kept indefinitely and are small. Prune them when you like:
 
 ```
 macleanup --prune-history 30 --dry-run # preview
-
 macleanup --prune-history 30 # delete logs+reports older than 30 days
 ```
 
@@ -3053,9 +3022,7 @@ reclaims the cache afterwards. Nothing is installed permanently.
 
 ```
 npx macleanup --dry-run --all # preview the safe batch, delete nothing
-
 npx macleanup --list # print every section, then exit
-
 npx macleanup --version # print the version
 ```
 
@@ -3083,7 +3050,6 @@ That puts two identical commands on your PATH :
 
 ```
 macleanup --version
-
 macleanup --version # same binary, same behaviour
 ```
 
@@ -3095,7 +3061,6 @@ Updating and removing:
 
 ```
 npm update -g macleanup # update
-
 npm uninstall -g macleanup # remove the command
 ```
 
@@ -3110,11 +3075,8 @@ is a reasonable thing to want from a tool that deletes files.
 
 ```
 git clone https://github.com/aoneahsan/macleanup.git
-
 cd macleanup
-
 chmod +x macleanup.sh
-
 ./macleanup.sh
 ```
 
@@ -3129,7 +3091,6 @@ bundled binary.
 
 ```
 macleanup --version # prints the version
-
 macleanup --list # prints all 28 sections and exits
 ```
 
@@ -3153,11 +3114,8 @@ If you find yourself repeating the same thresholds, put them in
 
 ```
 # ~/.macleanuprc
-
 cache-age-days = 60
-
 idle-days = 120
-
 large-file-size-gb = 2
 ```
 
@@ -3235,7 +3193,6 @@ yourself. This is a permanent deletion, so check the copy first:
 
 ```
 ls ~/.macleanup/reports
-
 rm -rf ~/.mac-cleanup
 ```
 
@@ -3293,15 +3250,12 @@ and recovery method before you confirm a destructive section.
 
 ```
 # 1. See what a safe-batch cleanup would remove — deletes nothing.
-
 npx macleanup --dry-run --all
 
 # 2. List every section so you know what the numbers mean.
-
 npx macleanup --list
 
 # 3. Run interactively and choose sections one at a time.
-
 npx macleanup
 ```
 
@@ -3368,21 +3322,16 @@ flags are the same.
 
 ```
 # Full read-only audit — writes .txt files you can read at leisure
-
 macleanup --profile audit --dry-run
-
 open ~/.macleanup/reports/
 
 # Per-directory usage for $HOME and ~/Library
-
 macleanup --only 26
 
 # Every file ≥ 500 MB under $HOME, with no age filter
-
 macleanup --only 18
 
 # System health and what is currently running
-
 macleanup --only 0
 ```
 
@@ -3393,23 +3342,18 @@ cleanup blind.
 
 ```
 # Preview the whole developer bundle
-
 macleanup --profile dev --dry-run
 
 # Developer caches and Docker prune; Docker volume deletion has a separate prompt
-
 macleanup --only "1,2,3,4" --dry-run
 
 # Xcode alone: DerivedData, DeviceSupport, simulator leftovers
-
 macleanup --only 1 --dry-run
 
 # Package-manager caches with a tighter age threshold
-
 macleanup --only 3 --cache-age-days 30 --dry-run
 
 # Docker: containers, images and build cache; volumes require a separate interactive yes
-
 macleanup --only 4 --dry-run
 ```
 
@@ -3419,21 +3363,15 @@ Section 23 deletes permanently. Preview, protect what matters, then run.
 
 ```
 # Every node_modules-shaped dir untouched for 90+ days
-
 macleanup --only 23 --stale-build-days 90 --dry-run
 
 # Point it at your real project roots
-
 macleanup --only 23 --scan-roots "$HOME/repos:$HOME/code" --dry-run
 
 # Protect specific trees — the flag is repeatable
-
 macleanup --only 23 \
-
 --exclude-path "$HOME/Code/active-client" \
-
 --exclude-path "$HOME/Code/side-project" \
-
 --stale-build-days 120 --dry-run
 ```
 
@@ -3446,11 +3384,9 @@ protect it with --exclude-path .
 
 ```
 # 2 GB+, untouched for 180 days
-
 macleanup --only 24 --large-file-size-gb 2 --large-file-days 180 --dry-run
 
 # 5 GB+, untouched for a year
-
 macleanup --only 24 --large-file-size-gb 5 --large-file-days 365 --dry-run
 ```
 
@@ -3465,15 +3401,12 @@ Selected files go to the Trash , so they are recoverable until you empty it.
 
 ```
 # Which apps have been idle for 60+ days?
-
 macleanup --only 21 --threshold 60 --dry-run
 
 # A year or more
-
 macleanup --only 21 --threshold 365 --dry-run
 
 # Review and choose interactively (recommended)
-
 macleanup --only 21 --threshold 180
 ```
 
@@ -3488,15 +3421,12 @@ the Trash with no further prompt. Preview first, always.
 
 ```
 # Every cache layer
-
 macleanup --profile cache-only --dry-run
 
 # Browser caches only — history, logins and bookmarks are untouched
-
 macleanup --only 19
 
 # User caches, skipping everything that needs sudo
-
 macleanup --only 5 --no-sudo
 ```
 
@@ -3532,11 +3462,9 @@ Validate the exact command with --dry-run before it ever runs unattended.
 
 ```
 # Step 1 — verify
-
 macleanup --all --dry-run
 
 # Step 2 — automate the verified command
-
 macleanup --all --yes --quiet --notify
 ```
 
@@ -3544,7 +3472,6 @@ A launchd weekly job, using the global install:
 
 ```
 # ~/Library/LaunchAgents/com.aoneahsan.macleanup.plist runs this:
-
 /usr/local/bin/macleanup --all --yes --quiet --no-reports
 ```
 
@@ -3555,15 +3482,12 @@ is exactly what you want from an unattended job.
 
 ```
 # Just the number of KB freed
-
 macleanup --all --yes --json | jq .freed_kb
 
 # Freed space plus which sections ran
-
 macleanup --only 3,5 --yes --json | jq '{freed: .freed_kb, sections: .sections_done}'
 
 # Fail a CI step if nothing was reclaimed
-
 test "$(macleanup --all --yes --json | jq .freed_kb)" -gt 0
 ```
 
@@ -3582,13 +3506,9 @@ macleanup --profile deep --dry-run --no-color > ~/Desktop/macleanup-preview.txt
 
 ```
 macleanup --stats # what is in ~/.macleanup
-
 macleanup --prune-history 30 --dry-run # preview a 30-day prune
-
 macleanup --prune-history 30 # prune
-
 macleanup --uninstall-data # remove ~/.macleanup entirely
-
 macleanup --check-update # is a newer version published?
 ```
 
@@ -3596,15 +3516,12 @@ macleanup --check-update # is a newer version published?
 
 ```
 # 1. Snapshot first
-
 tmutil snapshot
 
 # 2. Preview
-
 macleanup --profile deep --dry-run
 
 # 3. Run it, minus the sections you want to keep control of
-
 macleanup --profile deep --exclude 17,23 --yes
 ```
 
@@ -3690,43 +3607,29 @@ fell back to $HOME on its own, and your global tools then stopped working.
 
 ```
 # bun — one curl line reinstalls it cleanly
-
 curl -fsSL https://bun.sh/install | bash
 
 # pnpm — corepack ships with Node 16+, no extra install needed
-
 corepack enable
-
 corepack prepare pnpm@latest --activate
-
 # then re-install your global pnpm packages, for example:
-
 pnpm add -g typescript ts-node prettier eslint
 
 # yarn — the same corepack path
-
 corepack prepare yarn@stable --activate
 
 # nvm + Node — if ~/.nvm survived, just re-source it
-
 source "$HOME/.nvm/nvm.sh"
-
 nvm use --lts
 
 # global npm packages — reinstall from a recent npm-shrinkwrap if you have
-
 # one; otherwise list them manually
-
 npm install -g typescript prettier serve
 
 # Volta, asdf, fnm, Deno, rbenv, pyenv, rustup — re-run their installers
-
 curl https://get.volta.sh | bash
-
 curl https://raw.githubusercontent.com/asdf-vm/asdf/master/bin/install | sh
-
 curl -fsSL https://fnm.vercel.app/install | bash
-
 curl -fsSL https://deno.land/install.sh | sh
 ```
 
@@ -3738,7 +3641,6 @@ openssl , which silently breaks everything built on them.
 
 ```
 brew log # recently uninstalled formulae
-
 brew install node python openssl # reinstall what you still want
 ```
 
@@ -3767,7 +3669,6 @@ intact, so reinstall:
 
 ```
 cd ~/path/to/project
-
 npm ci # or: yarn install --immutable / pnpm install --frozen-lockfile
 ```
 
@@ -3780,19 +3681,14 @@ deletion in What gets deleted .
 
 ```
 # Snapshot before a large run
-
 tmutil snapshot
 
 # Preview everything, always
-
 macleanup --profile deep --dry-run
 
 # Be explicit about scan roots, and protect what is live
-
 macleanup --only 23 \
-
 --scan-roots "$HOME/Code:$HOME/repos" \
-
 --exclude-path "$HOME/Code/active-client" --dry-run
 
 # Keep thresholds conservative in ~/.macleanuprc
@@ -3899,9 +3795,7 @@ both --yes and --i-understand-deep .
 
 ```
 macleanup --all # safe batch, batch mode
-
 macleanup --all --yes # unattended safe batch
-
 macleanup --all --dry-run # preview it
 ```
 
@@ -3916,9 +3810,7 @@ Run only the listed sections. L is a comma-separated list of numbers
 
 ```
 macleanup --only 5 # one section
-
 macleanup --only "1,2,3,4" # the dev-cache quartet
-
 macleanup --only 23 --stale-build-days 90 --dry-run
 ```
 
@@ -3929,7 +3821,6 @@ Skip the listed sections. Applied on top of --all , --only or
 
 ```
 macleanup --profile deep --exclude 14 # deep preset, minus the reboot one
-
 macleanup --all --exclude "10,11"
 ```
 
@@ -3940,7 +3831,6 @@ with --exclude to subtract. Full detail: Profiles .
 
 ```
 macleanup --profile dev --dry-run
-
 macleanup --profile deep --exclude 14,17 --yes
 ```
 
@@ -3957,9 +3847,7 @@ in batch mode; the tool warns and skips.
 
 ```
 macleanup --all --yes # unattended safe batch
-
 macleanup --only 21 --yes --dry-run # preview only
-
 macleanup --only 21 --yes --i-understand-deep # actually uninstalls idle apps
 ```
 
@@ -3980,7 +3868,6 @@ its stale launch-item candidates unattended, supply both --yes and
 
 ```
 macleanup --only 14 --yes --i-understand-deep
-
 macleanup --profile deep --yes --i-understand-deep
 ```
 
@@ -4001,7 +3888,6 @@ prompt for a password.
 
 ```
 macleanup --dry-run --all
-
 macleanup --only 23 --dry-run
 ```
 
@@ -4032,25 +3918,15 @@ object. Implies --quiet .
 
 ```
 {
-
 "tool": "macleanup",
-
 "version": "5.0.0",
-
 "dry_run": false,
-
 "freed_kb": 1048576,
-
 "disk_free_delta_kb": 1310720,
-
 "elapsed_s": 42,
-
 "sections_done": [3, 5, 7],
-
 "reports": ["/Users/you/.macleanup/reports/orphans-2026-06-08.txt"],
-
 "log_file": "/Users/you/.macleanup/logs/macleanup-2026-06-08.log"
-
 }
 ```
 
@@ -4122,7 +3998,6 @@ the filter — a full wipe.
 
 ```
 macleanup --only 3 --cache-age-days 30
-
 macleanup --only 3 --cache-age-days 0 # full wipe
 ```
 
@@ -4183,9 +4058,7 @@ protection.
 
 ```
 macleanup --only 23 \
-
 --exclude-path "$HOME/Code/active-project" \
-
 --exclude-path "$HOME/Code/client-work" --dry-run
 ```
 
@@ -4200,7 +4073,6 @@ what it would archive. Since 5.1.0.
 
 ```
 macleanup --only 12 \
-
 --archive-path "$HOME/Library/Application Support/SomeApp" --dry-run
 ```
 
@@ -4269,7 +4141,6 @@ Delete logs and reports older than N days from both subdirectories of
 
 ```
 macleanup --prune-history 30 --dry-run
-
 macleanup --prune-history
 ```
 
@@ -4337,15 +4208,11 @@ Default location ~/.macleanuprc , or wherever $MACLEANUP_RC points.
 
 ```
 # ~/.macleanuprc
-
 # Lines starting with # are comments. Blank lines are ignored.
 
 cache-age-days = 60
-
 idle-days = 120
-
 large-file-size-gb = 2
-
 notify = true
 ```
 
@@ -4380,7 +4247,6 @@ Variable Equivalent flag MACLEANUP_LOGS_DIR --logs-dir MACLEANUP_REPORTS_DIR --r
 
 ```
 export MACLEANUP_LOGS_DIR=/var/log/macleanup
-
 export MACLEANUP_REPORTS_DIR=/var/log/macleanup/reports
 ```
 
@@ -4395,13 +4261,9 @@ project tree out of the scanning sections:
 
 ```
 # ~/.macleanuprc
-
 cache-age-days = 180
-
 idle-days = 365
-
 large-file-size-gb = 5
-
 scan-roots = /Users/you/Code:/Users/you/Projects
 ```
 
@@ -4411,13 +4273,9 @@ If you sweep weekly, the 100-day defaults rarely match anything:
 
 ```
 # ~/.macleanuprc
-
 cache-age-days = 30
-
 idle-days = 60
-
 stale-build-days = 45
-
 notify = true
 ```
 
@@ -4470,7 +4328,6 @@ too. Schema version 1 , since macleanup 5.1.0.
 
 ```
 npx macleanup --dry-run --all --json-events
-
 npx macleanup --only 3,5,23 --yes --json-events 2>/dev/null | jq -c 'select(.type=="section_result")'
 ```
 
@@ -4504,17 +4361,11 @@ illustrative, not a measurement; each real event is one line.
 
 ```
 {"v":1,"type":"plan","ts":1793318400000,"version":"5.1.0","dry_run":true,"profile":null,"sections":[{"id":3,"title":"Package-manager caches","stamp":"routine","sudo":false,"deep":false}]}
-
 {"v":1,"type":"disk","ts":1793318400100,"phase":"before","total_kb":0,"free_kb":0,"purgeable_kb":null,"snapshots":0,"snapshot_note":false}
-
 {"v":1,"type":"section_start","ts":1793318400200,"id":3,"title":"Package-manager caches","stamp":"routine"}
-
 {"v":1,"type":"item","ts":1793318400300,"id":3,"path":"/Users/you/Library/Caches/Yarn","kb":0,"action":"delete","unique":false}
-
 {"v":1,"type":"section_result","ts":1793318400400,"id":3,"status":"completed","freed_kb":0,"items":1,"reason":null}
-
 {"v":1,"type":"disk","ts":1793318400500,"phase":"after","total_kb":0,"free_kb":0,"purgeable_kb":null,"snapshots":0,"snapshot_note":false}
-
 {"v":1,"type":"summary","ts":1793318400600,"attempted":[3],"completed":[3],"skipped":[],"failed":[],"freed_kb":0,"disk_free_before_kb":0,"disk_free_after_kb":0,"elapsed_s":1,"reports":[],"log":"/Users/you/.macleanup/logs/macleanup-2026-10-30.log","dry_run":true}
 ```
 
@@ -4579,7 +4430,6 @@ from it.
 
 ```
 macleanup --profile dev --dry-run
-
 macleanup --profile deep --exclude 14,17 --yes
 ```
 
@@ -4633,7 +4483,6 @@ threshold and protected paths:
 
 ```
 macleanup --profile dev --stale-build-days 120 \
-
 --exclude-path "$HOME/Code/active-client" --dry-run
 ```
 
@@ -4704,19 +4553,15 @@ or by --only , and needs a typed yes .
 
 ```
 # Subtract sections
-
 macleanup --profile deep --exclude 14,17
 
 # Tune a threshold for the sections in the profile
-
 macleanup --profile dev --cache-age-days 60 --yes
 
 # Unattended, including deep-gated members
-
 macleanup --profile deep --yes --i-understand-deep
 
 # Skip everything that needs sudo
-
 macleanup --profile cache-only --no-sudo --yes
 ```
 
@@ -4751,29 +4596,17 @@ that follows it.
 
 ```
 ~/.macleanup/
-
 ├── archives/ (5.1.0+, only with --archive-path)
-
 │ └── - .tar.gz
-
 ├── logs/
-
 │ └── macleanup-YYYY-MM-DD.log
-
 └── reports/
-
 ├── orphans-YYYY-MM-DD.txt
-
 ├── unused-apps-YYYY-MM-DD.txt
-
 ├── large-files-YYYY-MM-DD.txt
-
 ├── stale-build-YYYY-MM-DD.txt
-
 ├── large-stale-YYYY-MM-DD.txt
-
 ├── launch-audit-YYYY-MM-DD.txt
-
 └── disk-usage-YYYY-MM-DD.txt
 ```
 
@@ -4791,7 +4624,6 @@ back through a terminal:
 
 ```
 macleanup --only 23 --stale-build-days 90 --dry-run
-
 open ~/.macleanup/reports/
 ```
 
@@ -4838,7 +4670,6 @@ Default behaviour How to change it Logs kept forever, one per day --cleanup-logs
 
 ```
 macleanup --only 18 --cleanup-logs-on-finish # one-shot scan, nothing left behind
-
 macleanup --all --yes --no-reports # cron run, log only
 ```
 
@@ -4857,9 +4688,7 @@ log, .txt count and total size, and the eight most recent files.
 
 ```
 macleanup --prune-history 30 --dry-run # preview a 30-day prune
-
 macleanup --prune-history 30 # actually prune
-
 macleanup --prune-history # default: older than 90 days
 ```
 
@@ -4871,7 +4700,6 @@ or runs a cleanup section.
 
 ```
 macleanup --uninstall-data --dry-run # see what would go
-
 macleanup --uninstall-data # remove it, after a typed confirmation
 ```
 
@@ -5242,7 +5070,6 @@ volumes.
 
 ```
 chmod +x macleanup.sh
-
 ./macleanup.sh
 ```
 
@@ -5252,7 +5079,6 @@ Your shell's PATH does not include npm's global bin directory.
 
 ```
 npm config get prefix # e.g. /usr/local
-
 echo $PATH | tr ':' '\n' # is /bin in there?
 ```
 
@@ -5270,9 +5096,7 @@ The npm package is corrupt or was partially extracted.
 
 ```
 npm uninstall -g macleanup
-
 npm cache clean --force
-
 npm install -g macleanup
 ```
 
@@ -5291,7 +5115,6 @@ An unusually old bash is being used. Run it through the system bash:
 
 ```
 /bin/bash --version
-
 /bin/bash macleanup.sh
 ```
 
@@ -5302,7 +5125,6 @@ upgrade, or use the space-separated form:
 
 ```
 macleanup --cache-age-days 30 # always works
-
 macleanup --cache-age-days=30 # 4.5.1 and later
 ```
 
@@ -5316,7 +5138,6 @@ not flagged. That is the safety rule working, not a bug.
 
 ```
 macleanup --only 24 --large-file-days 30 --dry-run # narrower window
-
 macleanup --only 18 # by size only, no age filter
 ```
 
@@ -5391,11 +5212,8 @@ A file in it is locked, in use by a running app, or owned by another user.
 
 ```
 ls -la ~/.Trash/ # what is still there
-
 ls -laO ~/.Trash/ # a 'uchg' flag means user-immutable
-
 chflags -R nouchg ~/.Trash/
-
 macleanup --only 10
 ```
 
@@ -5422,9 +5240,7 @@ in addition to --yes to run unattended:
 
 ```
 macleanup --only 21 --yes # refused, warns and skips
-
 macleanup --only 21 --yes --i-understand-deep # runs
-
 macleanup --only 21 --yes --dry-run # preview always allowed
 ```
 
@@ -5461,9 +5277,7 @@ you cannot write.
 
 ```
 echo "$MACLEANUP_REPORTS_DIR"
-
 macleanup --reports-dir ~/.macleanup/reports --only 23 --dry-run
-
 ls -la ~/.macleanup/reports/
 ```
 
@@ -5474,9 +5288,7 @@ up:
 
 ```
 macleanup --prune-history 90 # built-in prune
-
 macleanup --cleanup-logs-on-finish # per-run: delete this run's log
-
 macleanup --uninstall-data # remove ~/.macleanup entirely
 ```
 
@@ -5517,9 +5329,7 @@ largest and least interesting for build artefacts.
 
 ```
 macleanup --stats # what has run, and where the logs are
-
 macleanup --check-update # is a newer version published?
-
 macleanup --report-issue # pre-filled GitHub issue, locally gathered info
 ```
 

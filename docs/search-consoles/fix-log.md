@@ -3,6 +3,14 @@
 Fixed path in every repo (`aoneahsan-cccs-search-issue-remediation`). Newest first. Not published: excluded in
 `docusaurus.config.ts`. The audit session retests with the commands under **Retest**.
 
+## Page speed: a lighter start · 2026-12-23
+
+Status: live since 2026-12-23. The live speed check follows on a quiet machine.
+
+React has a file of its own, the code highlighter and its languages come only with a code block, links on screen are
+fetched one at a time, and a long page's lower blocks and the footer are laid out as they come near. Start-up script:
+539,728 to 446,216 bytes. Section links land where they did at 1440 and 390, and code keeps its colours.
+
 ## 2026-12-20 — projects-finalization-record#2: the home-page check
 
 Status: live since 2026-12-20, commit `3bc9713`, gh-pages `dc2f4c0b`. Seen at 1440 and 390; live pages match the build; IndexNow 200.

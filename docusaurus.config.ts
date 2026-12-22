@@ -3,6 +3,8 @@ import { fileURLToPath } from 'node:url';
 import { themes as prismThemes } from 'prism-react-renderer';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import noGlobalHighlighter from './plugins/no-global-highlighter';
+import reactApart from './plugins/react-apart';
 import { createSitemapItems } from './plugins/site-pages';
 import faqSchema from './plugins/faq-schema';
 import { seoRedirects } from './plugins/seo-redirects.mts';
@@ -188,12 +190,13 @@ const config: Config = {
       innerHTML: JSON.stringify(siteGraph(SITE_URL, PKG_VERSION)),
     },
     // Microsoft Clarity — emitted ONLY when the project id is configured.
+    // The tag comes with the reader's first touch, key or scroll, never with the page (owner, 2026-12-21).
     ...(CLARITY_PROJECT_ID
       ? [
           {
             tagName: 'script',
             attributes: { type: 'text/javascript' },
-            innerHTML: `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", ${JSON.stringify(
+            innerHTML: `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};var e=["pointerdown","keydown","wheel","touchstart"];y=function(){e.forEach(function(n){c.removeEventListener(n,y,true)});t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;l.head.appendChild(t)};e.forEach(function(n){c.addEventListener(n,y,{capture:true,passive:true})})})(window, document, "clarity", "script", ${JSON.stringify(
               CLARITY_PROJECT_ID,
             )});`,
           },
@@ -279,13 +282,15 @@ const config: Config = {
 
   // /sitemap, /feed, /feed.xml and the 404 head fix.
   plugins: [
+    reactApart,
+    noGlobalHighlighter,
     './plugins/site-pages.ts',
     // FAQPage JSON-LD read off the built /faq/ page, so the markup is the page (SA-P30).
     faqSchema,
     // The retired /tags/* pages lead to real pages; plugins/seo-contract.ts re-checks every one after the build.
     ['@docusaurus/plugin-client-redirects', {redirects: seoRedirects(fileURLToPath(new URL('.', import.meta.url)))}],
   ],
-  clientModules: ['./src/clientModules/releaseGate.ts'],
+  clientModules: ['./src/clientModules/quietPrefetch.ts', './src/clientModules/releaseGate.ts'],
 
   themes: [
     '@docusaurus/theme-mermaid',

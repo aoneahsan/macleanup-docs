@@ -161,5 +161,5 @@
 
 /* A page here is long, and a phone laid all of it out before showing the top. What starts below the first screens is
    laid out as it comes near. Headings are not held back: links and the contents list aim at them. */
-.markdown > :nth-child(n + 14):not(h2, h3, h4) { content-visibility: auto; contain-intrinsic-size: auto 6rem; }
-.theme-layout-footer { content-visibility: auto; contain-intrinsic-size: auto 24rem; }
+html:not([data-laid-out], :has(:target)) .markdown > :nth-child(n + 14):not(h2, h3, h4) { content-visibility: auto; contain-intrinsic-size: auto 6rem; }
+html:not([data-laid-out], :has(:target)) .theme-layout-footer { content-visibility: auto; contain-intrinsic-size: auto 24rem; }

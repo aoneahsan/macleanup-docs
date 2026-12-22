@@ -290,7 +290,7 @@ const config: Config = {
     // The retired /tags/* pages lead to real pages; plugins/seo-contract.ts re-checks every one after the build.
     ['@docusaurus/plugin-client-redirects', {redirects: seoRedirects(fileURLToPath(new URL('.', import.meta.url)))}],
   ],
-  clientModules: ['./src/clientModules/quietPrefetch.ts', './src/clientModules/releaseGate.ts'],
+  clientModules: ['./src/clientModules/quietPrefetch.ts', './src/clientModules/wholePageForLinks.ts', './src/clientModules/releaseGate.ts'],
 
   themes: [
     '@docusaurus/theme-mermaid',

@@ -14,6 +14,10 @@ fetched one at a time, and a long page's lower blocks and the footer are laid ou
 The first release of this (`f1d7d2d`) put the code blocks of 30 pages at the end of the served HTML, where a script moved
 them into place. The code block now loads without waiting, so all 55 pages are served with their code where it is read.
 
+Section links on a phone: a link past the held-back blocks could land about 100 px low, because those blocks still had
+guessed heights. The whole page is now laid out the moment a section link is followed (`wholePageForLinks.ts`).
+30 links on the longest pages were clicked at 390 px before the fix and 25 after: none is off now.
+
 ## 2026-12-20 — projects-finalization-record#2: the home-page check
 
 Status: live since 2026-12-20, commit `3bc9713`, gh-pages `dc2f4c0b`. Seen at 1440 and 390; live pages match the build; IndexNow 200.

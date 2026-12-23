@@ -3,6 +3,12 @@
 Fixed path in every repo (`aoneahsan-cccs-search-issue-remediation`). Newest first. Not published: excluded in
 `docusaurus.config.ts`. The audit session retests with the commands under **Retest**.
 
+## Lighter first load · 2026-12-23
+
+Status: pending deploy.
+
+SEO-33, the accessibility score. The footer is laid out with the page again: held back, the checker saw its links on white.
+
 ## Page speed: a lighter start · 2026-12-23
 
 Status: live since 2026-12-23. The live speed check follows on a quiet machine.

@@ -5,7 +5,7 @@ Fixed path in every repo (`aoneahsan-cccs-search-issue-remediation`). Newest fir
 
 ## Lighter first load · 2026-12-23
 
-Status: pending deploy.
+Status: live, gh-pages b0b7c06c (main d222e95); 16 files on the live site equal the build.
 
 SEO-33, the accessibility score. The footer is laid out with the page again: held back, the checker saw its links on white.
 

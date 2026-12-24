@@ -21,13 +21,13 @@ Docusaurus or the `eval` package stops copying globals, then drop the flag). Upg
 | `prism-react-renderer` | ^2.4.1 | runtime |
 | `react` | ^19.3.1 | runtime |
 | `react-dom` | ^19.3.1 | runtime |
-| `strata-storage` | ^3.1.4 | runtime |
+| `strata-storage` | ^5.0.0 | runtime |
 | `@docusaurus/module-type-aliases` | ^3.10.2 | dev |
 | `@docusaurus/plugin-content-docs` | ^3.10.2 | dev |
 | `@docusaurus/types` | ^3.10.2 | dev |
 | `@types/react` | ^19 | dev |
 | `github-slugger` | ^2.0.0 | dev |
-| `typescript` | ~7.0.2 | dev |
+| `typescript` | ~7.1.2 | dev |
 
 2026-11-02: `github-slugger` 1 → 2 (ships its own types; the local declaration was removed) and
 `@easyops-cn/docusaurus-search-local` 0.55.3 (adds a search icon to the navbar field). Yarn reports unmet peers
@@ -37,3 +37,5 @@ inside Docusaurus's own Algolia and bundler packages; this site declares neither
 `baseUrl`, which `@docusaurus/tsconfig` still sets (TS5102), so the package and the `extends` are gone; `tsconfig.json`
 carries the same options without `baseUrl` or `ignoreDeprecations` (relative `paths` still resolve). A planted type
 error in `sidebars.ts` fails `yarn typecheck`; the build is clean.
+
+2026-12-24: strata-storage 5, TypeScript 7.1.2, realtime-js 2.121.0.

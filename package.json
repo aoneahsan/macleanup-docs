@@ -41,12 +41,12 @@
     "@docusaurus/theme-mermaid": "^3.10.2",
     "@easyops-cn/docusaurus-search-local": "^0.55.3",
     "@mdx-js/react": "^3.1.1",
-    "@supabase/realtime-js": "^2.119.0",
+    "@supabase/realtime-js": "^2.121.0",
     "clsx": "^2.1.1",
     "prism-react-renderer": "^2.4.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "strata-storage": "^3.1.4"
+    "strata-storage": "^5.0.0"
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "^3.10.2",
@@ -54,7 +54,7 @@
     "@docusaurus/types": "^3.10.2",
     "@types/react": "^19",
     "github-slugger": "^2.0.0",
-    "typescript": "~7.0.2"
+    "typescript": "~7.1.2"
   },
   "browserslist": {
     "production": [

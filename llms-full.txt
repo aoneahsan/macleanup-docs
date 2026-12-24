@@ -2295,8 +2295,8 @@ File paths never leave your Mac. The app reads folders on your Mac to
 measure them, shows you the result, and sends that information nowhere. It
 counts which screens open and which actions run, with Google Analytics and
 Amplitude; a count never carries a path, a file name or your email. It does not
-record your screen. There is no advertising. The
-command line counts nothing.
+record your screen. The only promotion here is for other products by the maker of
+macleanup. No ad network is used. The command line counts nothing.
 
 ## On your Mac
 
@@ -2374,7 +2374,7 @@ Privacy Policy .
 - FAQ — privacy questions about the command line.
 
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
@@ -2382,183 +2382,729 @@ Last updated on Dec 21, 2026
 
 Source: https://macleanup-docs.aoneahsan.com/ecosystem/
 
-Zaions macleanup is written by Ahsan Mahmood , who publishes his products under Zaions . If you read these docs to clean a Mac, the first two below do the same job on Linux and Windows, with the same dry run before anything is removed. The others solve unrelated problems; each line says what the app does, and its links open the app's own site and documentation.
-
-## The same preview-first cleanup, on other systems
+Zaions macleanup is written by Ahsan Mahmood , who publishes his products under Zaions . If you read these docs to clean a Mac, linux-cleanup and windowsweep do the same job on Linux and Windows, with the same dry run before anything is removed. The others solve unrelated problems; each line says how that app does its work.
 
 -
 
-### windowsweep
-
-Each of its 33 sections lists the Windows paths it would clear before anything runs, and the cleanup itself sends nothing over the network. Windows
-Visit windowsweep ↗ Documentation ↗
-
--
-
-### linux-cleanup
-
-Lists named Linux cache paths in a dry run that deletes nothing, removes them only on a real run, then writes a receipt. MIT CLI over npx. Linux
-Visit linux-cleanup ↗ Documentation ↗
-
-## For people who build software on their Mac
-
--
-
-### Native Update
-
-Pulls a new web bundle from the hosted service, or from your server speaking its documented HTTP contract, and swaps it into the app. Android, iOS, Web
-Visit Native Update ↗ Documentation ↗
-
--
-
-### Ahsan Mahmood
-
-Scopes a job on a call, quotes it, then hands over the repository with its history and a README a second developer can start from. Web, Android
-Visit aoneahsan.com ↗ Documentation ↗
-
--
-
-### Video Controls Plus
-
-Works on the page's HTML5 video: playback rate from 0.1x to 16x, A-B loop, frame-step, audio gain up to 400%, filters and colour. Chrome
-Visit Video Controls Plus ↗ Documentation ↗
-
--
-
-### ZTools
-
-Some tools compute entirely in your browser and others post the file or text to a server; every tool page states which path it takes. Web, Android, Chrome
-Visit ZTools ↗ Documentation ↗
-
--
-
-### Empora
-
-Each WooCommerce module ships inside the one plugin but stays dormant until the merchant flips its switch; licences live in a separate dashboard. WordPress
-Visit Empora ↗ Documentation ↗
-
--
-
-### Trizlink
-
-Each short link is a fixed slug pointing at an editable destination, so a printed QR code keeps working; clicks are counted best-effort. Web, Android
-Visit Trizlink ↗ Documentation ↗
-
--
-
-### Capacitor Auth Manager
-
-Under one call sits Google sign-in for the web, Android and iOS builds; 4.x ships no other provider and needs no Firebase. Web, Android, iOS
-Visit Capacitor Auth Manager ↗ Documentation ↗
-
--
-
-### Strata Storage
-
-Routes each value through one interface to the right storage layer; secrets go to the iOS Keychain or Android encrypted preferences. Web, Android, iOS
-Visit Strata Storage ↗ Documentation ↗
-
-## Apps for the rest of the day
-
--
-
-### Rent Party
+## Rent Party
 
 The bank and deed ownership are saved game state, so a paused match resumes with every property in place, on one shared phone or online. Web, Android
-Visit Rent Party ↗ Documentation ↗
-
+Visit Rent Party (opens in a new tab) Details : Rent Party
 -
 
-### LifeWell
+## LifeWell
 
 Each person record holds what they said and what they like and links into the family tree; a photo attaches to a person and a date. Web, Android
-Visit LifeWell ↗ Documentation ↗
-
+Visit LifeWell (opens in a new tab) Details : LifeWell
 -
 
-### LabFlow
+## Native Update
+
+Pulls a new web bundle from the hosted service, or from your server speaking its documented HTTP contract, and swaps it into the app. Android, iOS, Web
+Visit Native Update (opens in a new tab) Details : Native Update
+-
+
+## Ahsan Mahmood
+
+Scopes a job on a call, quotes it, then hands over the repository with its history and a README a second developer can start from. Web, Android
+Visit aoneahsan.com (opens in a new tab) Details : Ahsan Mahmood
+-
+
+## LabFlow
 
 Every result carries a status that moves from draft through validation to released, next to billing, inventory and QC records. Web, Android
-Visit LabFlow ↗ Documentation ↗
-
+Visit LabFlow (opens in a new tab) Details : LabFlow
 -
 
-### AchatAI
+## Video Controls Plus
+
+Works on the page's HTML5 video: playback rate from 0.1x to 16x, A-B loop, frame-step, audio gain up to 400%, filters and colour. Chrome
+Visit Video Controls Plus (opens in a new tab) Details : Video Controls Plus
+-
+
+## ZTools
+
+Some tools compute entirely in your browser and others post the file or text to a server; every tool page states which path it takes. Web, Android, Chrome
+Visit ZTools (opens in a new tab) Details : ZTools
+-
+
+## windowsweep
+
+Each of its 33 sections lists the Windows paths it would clear before anything runs, and the cleanup itself sends nothing over the network. Windows
+Visit windowsweep (opens in a new tab) Details : windowsweep
+-
+
+## AchatAI
 
 A contact is resolved from a username, an invite link or a scanned QR code, never a phone number; anonymous rooms skip account creation. Web, Android
-Visit AchatAI ↗ Documentation ↗
-
+Visit AchatAI (opens in a new tab) Details : AchatAI
 -
 
-### ClearHire
+## ClearHire
 
 A work-history line is sent to the named company to confirm; nothing is public until you publish a profile or a resume link. Web, Android
-Visit ClearHire ↗ Documentation ↗
-
+Visit ClearHire (opens in a new tab) Details : ClearHire
 -
 
-### NetCage
+## NetCage
 
 Each per-app rule names an app and a connection type, Wi-Fi or mobile data; profiles schedule sets of rules by day and hour. Android
-Visit NetCage ↗ Documentation ↗
-
+Visit NetCage (opens in a new tab) Details : NetCage
 -
 
-### HabitForge
+## HabitForge
 
 Each check-in adds thickness to a drawn rope and each missed day shows as fraying; one account keeps web and Android in step. Web, Android
-Visit HabitForge ↗ Documentation ↗
-
+Visit HabitForge (opens in a new tab) Details : HabitForge
 -
 
-### CallVault
+## Empora
+
+Each WooCommerce module ships inside the one plugin but stays dormant until the merchant flips its switch; licences live in a separate dashboard. WordPress
+Visit Empora (opens in a new tab) Details : Empora
+-
+
+## Trizlink
+
+Each short link is a fixed slug pointing at an editable destination, so a printed QR code keeps working; clicks are counted best-effort. Web, Android
+Visit Trizlink (opens in a new tab) Details : Trizlink
+-
+
+## CallVault
 
 Records from whichever call-audio source the phone exposes and stores files locally; private cloud backup stays off until enabled. Android
-Visit CallVault ↗ Documentation ↗
-
+Visit CallVault (opens in a new tab) Details : CallVault
 -
 
-### PregnancyPal
+## PregnancyPal
 
 Entries are tied to your pregnancy week; the Plus and Family plans compile them into a doctor-visit page and a PDF record. Web, Android
-Visit PregnancyPal ↗ Documentation ↗
-
+Visit PregnancyPal (opens in a new tab) Details : PregnancyPal
 -
 
-### Tilawah
+## Tilawah
 
 Each self-paced lesson records how far the learner got; a live session is held as a booking and displayed in the learner's local time. Web
-Visit Tilawah ↗
-
+Visit Tilawah (opens in a new tab) Details : Tilawah
 -
 
-### Waylock
+## linux-cleanup
+
+Lists named Linux cache paths in a dry run that deletes nothing, removes them only on a real run, then writes a receipt. MIT CLI over npx. Linux
+Visit linux-cleanup (opens in a new tab) Details : linux-cleanup
+-
+
+## Waylock
 
 Orders the stops into one route and hands it to Google Maps; holding a stop in place is planned. Internal testing, no public install. Android
-Visit Waylock ↗ Documentation ↗
-
+Visit Waylock (opens in a new tab) Details : Waylock
 -
 
-### Eat This
+## Capacitor Auth Manager
+
+Under one call sits Google sign-in for the web, Android and iOS builds; 4.x ships no other provider and needs no Firebase. Web, Android, iOS
+Visit Capacitor Auth Manager (opens in a new tab) Details : Capacitor Auth Manager
+-
+
+## Eat This
 
 Foods are indexed by nutrient, feeling and time of day, and each nutrient figure is worked out for a single serving. Android
-Visit Eat This ↗ Documentation ↗
-
+Visit Eat This (opens in a new tab) Details : Eat This
 -
 
-### SlackVault
+## SlackVault
 
 Reads Slack through read-only permissions, writes to your Firebase project, and catches up on the next run after a missed sync. Web
-Visit SlackVault ↗ Documentation ↗
-
+Visit SlackVault (opens in a new tab) Details : SlackVault
 -
 
-### SMS App
+## SMS App
 
 A send job built from contacts, a CSV or typed numbers waits unsent until released, then the phone sends with gaps and can pause. Android
-Visit SMS App ↗ Documentation ↗
+Visit SMS App (opens in a new tab) Details : SMS App
+-
 
+## Strata Storage
+
+Routes each value through one interface to the right storage layer; secrets go to the iOS Keychain or Android encrypted preferences. Web, Android, iOS
+Visit Strata Storage (opens in a new tab) Details : Strata Storage
 Back to the manual: preview a run with --dry-run , or the documentation home .
+
+---
+
+# How a contact is found without a number
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/achat/
+
+← All products from Zaions AchatAI
+
+AchatAI has no phone-number field to fill in. A contact is looked up by name, opened from a link or scanned.
+
+## What does an anonymous room skip?
+
+Account creation. You open the room and write.
+
+## What happens without a connection?
+
+Your messages are held and go out when the connection returns.
+
+## What sizes of conversation are there?
+
+One to one, groups, and communities, in a browser or on Android.
+
+Runs on: Web, Android. Visit AchatAI (opens in a new tab) Read its documentation (opens in a new tab)
+
+---
+
+# Who maintains this manual, and how to hire him
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/aoneahsan-portfolio/
+
+← All products from Zaions Ahsan Mahmood
+
+Ahsan Mahmood maintains macleanup and these docs from Lahore. The same person takes on web, Android and browser-extension projects for clients.
+
+## What is the order of a project?
+
+A call to settle the scope, a quote, the build, then the handover.
+
+## What is in the handover?
+
+The code repository with every commit in it, and a README meant for whoever works on it next.
+
+## What if a bug appears afterwards?
+
+In the first thirty days he fixes it without charge.
+
+Runs on: Web, Android. Visit aoneahsan.com (opens in a new tab) Read his documentation (opens in a new tab)
+
+---
+
+# Where a call recording is stored
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/callvault/
+
+← All products from Zaions CallVault
+
+CallVault writes each recording of your own calls to the phone’s storage and lists it in a library.
+
+## What decides whether a call can be recorded?
+
+The call-audio source that phone exposes. Models differ, so test one call first.
+
+## When does a file leave the phone?
+
+When you export it, or after you have enabled the private cloud backup.
+
+## How do I check a download?
+
+Compare it with the checksum published beside that release. In the library you can search and write notes.
+
+Runs on: Android. Visit CallVault (opens in a new tab) Read its documentation (opens in a new tab)
+
+---
+
+# What the 4.x line includes
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/capacitor-auth-manager/
+
+← All products from Zaions Capacitor Auth Manager
+
+Check the scope before you install it: the 4.x line of capacitor-auth-manager signs people in with Google and nothing else.
+
+## What do the three platforms share?
+
+The call in your code. Web, Android and iOS each complete the sign-in their own way behind it.
+
+## What does it leave out?
+
+Firebase, which it never pulls in, and every other provider.
+
+## How is it installed?
+
+As an npm package in a Capacitor project.
+
+Runs on: Web, Android, iOS. Visit Capacitor Auth Manager (opens in a new tab) Read its documentation (opens in a new tab)
+
+---
+
+# How a job entry gets confirmed
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/clearhire/
+
+← All products from Zaions ClearHire
+
+ClearHire treats each job in a work history as a claim that somebody else can check.
+
+## What is the employer asked?
+
+Three things: the company, the title, and the dates. Their reply is shown next to the entry.
+
+## When does anything become public?
+
+When you publish it, as a profile or a resume link. Before that it is private.
+
+## What comes out?
+
+DOCX or PDF. The site also has a salary calculator and some fifty other career tools at no cost.
+
+Runs on: Web, Android. Visit ClearHire (opens in a new tab) Read its documentation (opens in a new tab)
+
+---
+
+# An index of foods with three ways in
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/eatthis/
+
+← All products from Zaions Eat This
+
+Eat This is an index. The same foods can be reached from three sides: what they contain, how you feel, and what time it is.
+
+## What is the unit for amounts?
+
+One serving. Every nutrient figure is given for that.
+
+## How is cost handled?
+
+A budget choice is marked among the results.
+
+## When does it decline to answer?
+
+When the question is one for a doctor. It says so and does not suggest food instead.
+
+Runs on: Android. Visit Eat This (opens in a new tab) Read its documentation (opens in a new tab)
+
+---
+
+# One plugin, modules off by default
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/empora/
+
+← All products from Zaions Empora
+
+Installing Empora adds one plugin to WordPress and changes nothing in the shop yet. Each module waits for its own switch.
+
+## Why are modules off at first?
+
+So that a shop runs only the code it asked for.
+
+## Which work without a licence?
+
+The free ones, wishlist, comparison and filters among them, and they do not stop later.
+
+## What is the web dashboard for?
+
+Managing licences and seeing which shops they are connected to.
+
+Runs on: WordPress. Visit Empora (opens in a new tab) Read its documentation (opens in a new tab)
+
+---
+
+# What a check-in does to the rope
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/habitforge/
+
+← All products from Zaions HabitForge
+
+HabitForge keeps a record of check-ins and draws it. A day you check in adds a strand; a day you do not leaves loose ends.
+
+## What is reset after a gap?
+
+Nothing. The strands from before the gap stay in the drawing.
+
+## What is shared with friends?
+
+Challenges that you join together, and a leaderboard you can leave.
+
+## Is the record tied to one device?
+
+No, it belongs to the account, so the browser and the Android app show the same rope.
+
+Runs on: Web, Android. Visit HabitForge (opens in a new tab) Read its documentation (opens in a new tab)
+
+---
+
+# The states a lab result passes through
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/labflow/
+
+← All products from Zaions LabFlow
+
+In LabFlow a result is never simply “entered”. It carries a status, and each status limits what may happen next.
+
+## What are the steps?
+
+Draft, validation, released. The person who approves is not the person who entered it.
+
+## What blocks a release?
+
+A critical value with no escalation on record.
+
+## How are corrections stored?
+
+As a further version beside the first. A report shared outside is a fixed copy with an expiry date, and the lab can withdraw it early.
+
+Runs on: Web, Android. Visit LabFlow (opens in a new tab) Read its documentation (opens in a new tab)
+
+---
+
+# One record per person, linked to a tree
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/lifewell/
+
+← All products from Zaions LifeWell
+
+The unit in LifeWell is a person. Notes, likes and photos hang off that record, and records link to one another as a family tree.
+
+## How is a photo filed?
+
+Against a person and a date, so it turns up under both.
+
+## Which parts are optional?
+
+The health, mind and life-stage areas. Leave them off and the person records work the same.
+
+## Can the data leave the app?
+
+Yes, there is an export. The records are available on the web and in the Android app.
+
+Runs on: Web, Android. Visit LifeWell (opens in a new tab) Read its documentation (opens in a new tab)
+
+---
+
+# Scan, dry run, run, receipt
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/linux-cleanup/
+
+← All products from Zaions linux-cleanup
+
+linux-cleanup has the same order of steps as this manual, applied to cache paths on Linux.
+
+## Which steps are read-only?
+
+Two of them, the scan and the dry run. They list paths and stop there.
+
+## What changes things?
+
+A real run. The desktop version then writes down what was removed.
+
+## Which formats is it published in?
+
+A .deb and an AppImage for x86_64, and an npx command under the MIT licence. Paths stay on the machine.
+
+Runs on: Linux. Visit linux-cleanup (opens in a new tab) Read its documentation (opens in a new tab)
+
+---
+
+# What an over-the-air update replaces
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/native-update/
+
+← All products from Zaions Native Update
+
+Native Update replaces the part of an installed app that is not native code. What that part is depends on the framework.
+
+## What is swapped in each framework?
+
+Capacitor: the web bundle. React Native: the JavaScript bundle. Flutter on Android: images and configuration. The package the device receives is signed.
+
+## How is a release staged?
+
+By percentage. Start low, watch it, then widen it or roll back.
+
+## Where does the server run?
+
+With the hosted service, or on your own machine if it answers the HTTP contract in the documentation. The Free plan includes every feature.
+
+Runs on: Android, iOS, Web. Visit Native Update (opens in a new tab) Read its documentation (opens in a new tab)
+
+---
+
+# How a per-app network rule is built
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/netcage/
+
+← All products from Zaions NetCage
+
+A NetCage rule has two parts, an app and a connection. The rule denies that app that connection, and nothing else on the phone changes.
+
+## Which connections can a rule name?
+
+Wi-Fi, mobile data, or the two together.
+
+## How are rules scheduled?
+
+Through a profile: a group of apps with rules, and the days and hours it is active.
+
+## What does the filter see?
+
+Where a connection is going: address and port. It does not open the contents, and it is not an ad blocker.
+
+Runs on: Android. Visit NetCage (opens in a new tab) Read its documentation (opens in a new tab)
+
+---
+
+# Entries that follow the pregnancy week
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/pregnancypal/
+
+← All products from Zaions PregnancyPal
+
+In PregnancyPal an entry belongs to a week. Symptoms, blood pressure, kicks and medication line up along the same calendar as the visits.
+
+## What continues after the birth?
+
+The record does, with feeds.
+
+## Who else can read it?
+
+A partner, limited to the parts you share.
+
+## What goes to the doctor?
+
+Your list of questions, and on the paid plans a single page that sums up the entries. The app offers suggestions; medical advice is the doctor’s job.
+
+Runs on: Web, Android. Visit PregnancyPal (opens in a new tab) Read its documentation (opens in a new tab)
+
+---
+
+# A match is a saved file you can close
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/rentparty/
+
+← All products from Zaions Rent Party
+
+Rent Party stores a match as state: who holds which deed, and what the bank has. Close the browser and that state stays put.
+
+## Which ways can a match run?
+
+On one phone that goes round the table, against CPU characters, or in an online room that others enter with a code.
+
+## What does the game calculate?
+
+Rent, auction results, building costs and mortgages. Players decide; the arithmetic is not theirs to get wrong.
+
+## What does a first match need?
+
+A browser. An account is optional at that point.
+
+Runs on: Web, Android. Visit Rent Party (opens in a new tab) Read its documentation (opens in a new tab)
+
+---
+
+# What a sync copies, and how often
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/slackvault/
+
+← All products from Zaions SlackVault
+
+A SlackVault sync asks Slack for whatever the plan still exposes and writes the answer to Firebase, in a project under your team’s own account.
+
+## When does a sync run?
+
+On a 15-minute interval, provided a browser is open. A missed interval is made up by the one after it.
+
+## What can the scopes do?
+
+Read. None of them allows a change in Slack.
+
+## What can be exported?
+
+A single channel or everything, in four formats: JSON, CSV, HTML and Markdown. The price is $0.
+
+Runs on: Web. Visit SlackVault (opens in a new tab) Read its documentation (opens in a new tab)
+
+---
+
+# A send job waits until it is released
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/smsapp/
+
+← All products from Zaions SMS App
+
+In SMS App a text to many people is a job, and a new job does nothing. You look it over, then release it.
+
+## How is the list built?
+
+By hand, from a CSV, or from the phone’s contacts. It is for ordinary mobile numbers in Pakistan.
+
+## What happens after the release?
+
+The Android phone sends one message, waits, and sends the next.
+
+## What can be stopped?
+
+Whatever has not been sent. Hold the job and continue it later, or end it. A browser dashboard shows the same jobs.
+
+Runs on: Android. Visit SMS App (opens in a new tab) Read its documentation (opens in a new tab)
+
+---
+
+# Which layer a value ends up in
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/strata-storage/
+
+← All products from Zaions Strata Storage
+
+When you close an update notice in these docs, strata-storage is what remembers it. You write a value once; the package decides which layer holds it.
+
+## Which layers does it cover?
+
+In a browser: cookies, localStorage and IndexedDB. In an app: the storage of the phone.
+
+## Where is a secret written?
+
+To the Keychain on iOS, and to encrypted preferences on Android.
+
+## What does it bring along?
+
+Nothing. It has no dependencies.
+
+Runs on: Web, Android, iOS. Visit Strata Storage (opens in a new tab) Read its documentation (opens in a new tab)
+
+---
+
+# Lessons that remember how far you got
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/tilawah/
+
+← All products from Zaions Tilawah
+
+Every recorded lesson in Tilawah stores the point you reached. Open the course again and it continues there.
+
+## What is recorded and what is live?
+
+The Tajweed and Tafseer courses are recorded. Recitation to a teacher is live, for one learner at a time, by booking.
+
+## How are times displayed?
+
+In the learner’s local time.
+
+## Who runs a child’s account?
+
+A parent, through a profile they control.
+
+Runs on: Web. Visit Tilawah (opens in a new tab)
+
+---
+
+# A fixed slug with a movable destination
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/trizlink/
+
+← All products from Zaions Trizlink
+
+A Trizlink link is a pair: a slug and a destination. The slug is what you print. The destination is what you edit.
+
+## What survives an edit?
+
+The short address and its QR code, so anything already on paper still works.
+
+## How exact are the clicks?
+
+Read them as an estimate. Counting is best effort.
+
+## What else can it publish?
+
+A bio page that lists your links. It costs nothing, in the browser and on Android.
+
+Runs on: Web, Android. Visit Trizlink (opens in a new tab) Read its documentation (opens in a new tab)
+
+---
+
+# What it changes on an HTML5 video
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/video-controls-plus/
+
+← All products from Zaions Video Controls Plus
+
+Video Controls Plus is a Chrome extension that works on the HTML5 video element already in the page.
+
+## What are the limits?
+
+Playback rate: 0.1x to 16x. Audio gain: up to 400%. The A-B loop repeats whatever lies between the two marks.
+
+## What else can it adjust?
+
+It steps frame by frame, and has filters for the picture and its colour.
+
+## Where do notes attach?
+
+To a timestamp. The keyboard covers more than 40 actions.
+
+Runs on: Chrome. Visit Video Controls Plus (opens in a new tab) Read its documentation (opens in a new tab)
+
+---
+
+# What works today, and what is planned
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/waylock/
+
+← All products from Zaions Waylock
+
+Read this entry as a status note. Waylock is an Android app that testers use and the public cannot install.
+
+## What does it do now?
+
+It takes a list of stops, arranges them into one route, and passes the route to Google Maps for the driving.
+
+## What is not there yet?
+
+Pinning a stop so that the others are arranged around it. That is planned work.
+
+## Is anything public?
+
+The guides are.
+
+Runs on: Android. Visit Waylock (opens in a new tab) Read its documentation (opens in a new tab)
+
+---
+
+# The same method, on Windows paths
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/windowsweep/
+
+← All products from Zaions windowsweep
+
+If you know this manual, you know how windowsweep is used: pick sections, run it dry, read the paths, run it for real.
+
+## What is different from macleanup?
+
+The section numbers do not match. There are 33 there and 28 here, because Windows keeps its leftovers in other places: temp folders, update files, package and browser caches.
+
+## How is it started?
+
+With npx windowsweep , or from its Windows app.
+
+## What will it refuse?
+
+Browser profiles, documents and credentials. Large and old files are listed, and choosing among them is left to you.
+
+Runs on: Windows. Visit windowsweep (opens in a new tab) Read its documentation (opens in a new tab)
+
+---
+
+# Which tools run locally, and which upload
+
+Source: https://macleanup-docs.aoneahsan.com/ecosystem/ztools/
+
+← All products from Zaions ZTools
+
+ZTools has over 500 single-purpose pages. For a reader of a cleanup manual the useful question is where the input goes, and each page answers it.
+
+## How do I know what happens to my file?
+
+Read the note on that tool’s page. It says whether the work is done in the browser or on a server.
+
+## What kinds of tools are there?
+
+Conversion, formatting, encoding, generating, and a fair random picker.
+
+## Is there anything to install?
+
+No, the site is enough. An Android app and a Chrome extension exist too.
+
+Runs on: Web, Android, Chrome. Visit ZTools (opens in a new tab) Read its documentation (opens in a new tab)
 
 ---
 

@@ -54,4 +54,4 @@ licensed and has no run limits.
 - [Install and first launch](/desktop-app/install) — Gatekeeper, Full Disk Access, updates.
 - [Plans and allowance](/desktop-app/plans) — what Free, Pro and Team include.
 - [Privacy in the app](/desktop-app/privacy) — what stays on your Mac and what syncs.
-- [Keyboard shortcuts](/desktop-app/keyboard-shortcuts) — the defaults, all rebindable.
+- [Keyboard shortcuts](/desktop-app/keyboard-shortcuts) — the six you can rebind, and the Mac menu's own.

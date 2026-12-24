@@ -50,7 +50,7 @@ it shows when it will be back; previews and runs are never affected. See
 
 On Pro (up to 100) and Team (up to 500) you can back up a receipt's summary to
 your account: **Back up this receipt** on a receipt, or turn on **Back up each
-receipt after a run** in Settings › Backups. On another Mac, sign in and choose
+receipt after a run** on the Backups screen. On another Mac, sign in and choose
 **Restore to this Mac**.
 
 A backup holds the receipt's date, macOS and app version, totals and, for each

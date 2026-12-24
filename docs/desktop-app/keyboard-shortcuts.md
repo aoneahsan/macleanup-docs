@@ -1,6 +1,6 @@
 ---
 title: Desktop app keyboard shortcuts
-description: "The macleanup Mac app's default shortcuts: ⌘K command palette, ⌘N new preview, ⌘Y history, ⌘, settings. Every one can be rebound, and a clash is refused."
+description: "The macleanup Mac app's shortcuts: six you can rebind, such as ⌘K to search and ⌘P to preview, and the Mac menu's own, such as ⌘N, ⌘Y and ⌘, which stay as they are."
 topics: [desktop-app, keyboard, shortcuts]
 sidebar_position: 6
 sidebar_label: Keyboard shortcuts
@@ -9,17 +9,33 @@ keywords: [macleanup shortcuts, macleanup keyboard, macleanup command palette, r
 
 # Keyboard shortcuts
 
-**Every shortcut in the macleanup desktop app can be rebound.** These are the
-defaults.
+**Six shortcuts in the macleanup desktop app can be rebound, in Settings › Keyboard
+shortcuts.** These are their defaults.
 
 | Shortcut | Action |
 |---|---|
-| <kbd>⌘</kbd> <kbd>K</kbd> | Open the command palette |
-| <kbd>⌘</kbd> <kbd>N</kbd> | Start a new preview |
-| <kbd>⌘</kbd> <kbd>Y</kbd> | Open run history |
-| <kbd>⌘</kbd> <kbd>,</kbd> | Open settings |
+| <kbd>⌘</kbd> <kbd>K</kbd> | Search sections and actions |
+| <kbd>⌘</kbd> <kbd>P</kbd> | Preview the safe batch |
+| <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>A</kbd> | Open appearance |
+| <kbd>⌘</kbd> <kbd>2</kbd> | Go to Sections |
+| <kbd>⌘</kbd> <kbd>3</kbd> | Go to Receipts |
+| <kbd>⌘</kbd> <kbd>.</kbd> | Cancel a running section |
 
-<kbd>⌘</kbd> <kbd>N</kbd> starts a preview, which changes no files.
+<kbd>⌘</kbd> <kbd>P</kbd> and <kbd>⌘</kbd> <kbd>N</kbd> start a preview, which changes no files.
+
+## The Mac menu's own shortcuts {#menu-shortcuts}
+
+**These belong to the Mac menu and stay as they are.**
+
+| Shortcut | Menu item |
+|---|---|
+| <kbd>⌘</kbd> <kbd>N</kbd> | New Preview |
+| <kbd>⌘</kbd> <kbd>Y</kbd> | History |
+| <kbd>⌘</kbd> <kbd>,</kbd> | Settings |
+| <kbd>⌘</kbd> <kbd>Q</kbd> | Quit |
+| <kbd>⌘</kbd> <kbd>W</kbd> | Close Window |
+| <kbd>⌘</kbd> <kbd>H</kbd> | Hide |
+| <kbd>⌘</kbd> <kbd>M</kbd> | Minimize |
 
 ## Rebinding {#rebinding}
 

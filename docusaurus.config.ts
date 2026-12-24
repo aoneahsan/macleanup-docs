@@ -286,6 +286,7 @@ const config: Config = {
   plugins: [
     reactApart,
     noGlobalHighlighter,
+    './plugins/ecosystem-pages.ts',
     './plugins/site-pages.ts',
     // FAQPage JSON-LD read off the built /faq/ page, so the markup is the page (SA-P30).
     faqSchema,

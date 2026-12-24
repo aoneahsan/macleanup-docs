@@ -5,6 +5,7 @@ import GithubSlugger from 'github-slugger';
 import type { BlogContent } from '@docusaurus/plugin-content-blog';
 import type { LoadContext, Plugin, RouteConfig } from '@docusaurus/types';
 import sidebars from '../sidebars';
+import { productPages } from './ecosystem-pages';
 
 /**
  * Docusaurus writes every route module's path into the client bundle, so the absolute path createData returns
@@ -227,7 +228,7 @@ const compareData = JSON.parse(readFileSync(path.join(SITE_DIR, 'src/data/compet
   competitors: { slug: string; lastChecked: string }[];
 };
 
-/** Our other products (the "More apps" block before every footer): ours, so followed. */
+/** Our other products (the "More from Zaions" carousel before every footer): ours, so followed. */
 const ecosystemUrls = (JSON.parse(readFileSync(path.join(SITE_DIR, 'src/data/ecosystem.json'), 'utf8')) as { products: { url: string; docs: string | null }[] }).products
   .flatMap((p) => [p.url, p.docs].filter((u): u is string => Boolean(u)));
 
@@ -299,6 +300,14 @@ export default function sitePages(context: LoadContext): Plugin<Release[]> {
           ],
         });
       }
+      groups.push({
+        key: 'ecosystem',
+        label: 'More from Zaions',
+        cards: [
+          { title: 'All products from Zaions', description: 'Every other app and package by the maker of macleanup.', permalink: '/ecosystem', tags: ['zaions'], keywords: ['ahsan mahmood', 'apps'] },
+          ...productPages().map(({ id, name, os, words }) => ({ title: name, description: words.title, permalink: `/ecosystem/${id}`, tags: ['zaions'], keywords: [os] })),
+        ],
+      });
       groups.push({
         key: 'site',
         label: 'Site',
@@ -422,6 +431,7 @@ export async function createSitemapItems<T extends SitemapItem>(params: {
   byPath.set('/compare', compareData.lastChecked);
   for (const c of compareData.competitors) byPath.set(`/compare/${c.slug}`, c.lastChecked);
   byPath.set('/feed', fileDate(CHANGELOG));
+  for (const { id, date } of productPages()) byPath.set(`/ecosystem/${id}`, date);
   // The home's words live in src/data/docs-home.ts as much as in the page file; the newer of the two dates it.
   byPath.set('/', newest([byPath.get('/'), fileDate('src/data/docs-home.ts')]) ?? TODAY);
   // The blog's own page lists its posts, so it takes the newest of their dates (each post is dated by its file).

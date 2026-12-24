@@ -1,0 +1,458 @@
+{
+  "rentparty": {
+    "title": "A match is a saved file you can close",
+    "description": "How Rent Party keeps a property-trading match: what is saved when you stop, how remote players get in, and which sums it does itself.",
+    "intro": "Rent Party stores a match as state: who holds which deed, and what the bank has. Close the browser and that state stays put.",
+    "sections": [
+      {
+        "q": "Which ways can a match run?",
+        "a": "On one phone that goes round the table, against CPU characters, or in an online room that others enter with a code."
+      },
+      {
+        "q": "What does the game calculate?",
+        "a": "Rent, auction results, building costs and mortgages. Players decide; the arithmetic is not theirs to get wrong."
+      },
+      {
+        "q": "What does a first match need?",
+        "a": "A browser. An account is optional at that point."
+      }
+    ]
+  },
+  "lifewell": {
+    "title": "One record per person, linked to a tree",
+    "description": "How LifeWell files things: a record for each person, links between generations, photos tied to a name and a date, and an export.",
+    "intro": "The unit in LifeWell is a person. Notes, likes and photos hang off that record, and records link to one another as a family tree.",
+    "sections": [
+      {
+        "q": "How is a photo filed?",
+        "a": "Against a person and a date, so it turns up under both."
+      },
+      {
+        "q": "Which parts are optional?",
+        "a": "The health, mind and life-stage areas. Leave them off and the person records work the same."
+      },
+      {
+        "q": "Can the data leave the app?",
+        "a": "Yes, there is an export. The records are available on the web and in the Android app."
+      }
+    ]
+  },
+  "native-update": {
+    "title": "What an over-the-air update replaces",
+    "description": "Which files Native Update swaps in a Capacitor, React Native or Flutter app, how a staged rollout and rollback work, and where the server runs.",
+    "intro": "Native Update replaces the part of an installed app that is not native code. What that part is depends on the framework.",
+    "sections": [
+      {
+        "q": "What is swapped in each framework?",
+        "a": "Capacitor: the web bundle. React Native: the JavaScript bundle. Flutter on Android: images and configuration. The package the device receives is signed."
+      },
+      {
+        "q": "How is a release staged?",
+        "a": "By percentage. Start low, watch it, then widen it or roll back."
+      },
+      {
+        "q": "Where does the server run?",
+        "a": "With the hosted service, or on your own machine if it answers the HTTP contract in the documentation. The Free plan includes every feature."
+      }
+    ]
+  },
+  "aoneahsan-portfolio": {
+    "title": "Who maintains this manual, and how to hire him",
+    "description": "How work with Ahsan Mahmood is arranged: the scoping call, the quote, the handover of code and history, and the thirty days of fixes that follow.",
+    "intro": "Ahsan Mahmood maintains macleanup and these docs from Lahore. The same person takes on web, Android and browser-extension projects for clients.",
+    "sections": [
+      {
+        "q": "What is the order of a project?",
+        "a": "A call to settle the scope, a quote, the build, then the handover."
+      },
+      {
+        "q": "What is in the handover?",
+        "a": "The code repository with every commit in it, and a README meant for whoever works on it next."
+      },
+      {
+        "q": "What if a bug appears afterwards?",
+        "a": "In the first thirty days he fixes it without charge."
+      }
+    ]
+  },
+  "labflow": {
+    "title": "The states a lab result passes through",
+    "description": "How LabFlow moves a diagnostic result from draft to released: the second approval, critical escalation, versioned corrections and expiring shares.",
+    "intro": "In LabFlow a result is never simply “entered”. It carries a status, and each status limits what may happen next.",
+    "sections": [
+      {
+        "q": "What are the steps?",
+        "a": "Draft, validation, released. The person who approves is not the person who entered it."
+      },
+      {
+        "q": "What blocks a release?",
+        "a": "A critical value with no escalation on record."
+      },
+      {
+        "q": "How are corrections stored?",
+        "a": "As a further version beside the first. A report shared outside is a fixed copy with an expiry date, and the lab can withdraw it early."
+      }
+    ]
+  },
+  "video-controls-plus": {
+    "title": "What it changes on an HTML5 video",
+    "description": "The controls Video Controls Plus adds to a web video: playback rate limits, the A-B loop, frame-step, audio gain, picture filters and timed notes.",
+    "intro": "Video Controls Plus is a Chrome extension that works on the HTML5 video element already in the page.",
+    "sections": [
+      {
+        "q": "What are the limits?",
+        "a": "Playback rate: 0.1x to 16x. Audio gain: up to 400%. The A-B loop repeats whatever lies between the two marks."
+      },
+      {
+        "q": "What else can it adjust?",
+        "a": "It steps frame by frame, and has filters for the picture and its colour."
+      },
+      {
+        "q": "Where do notes attach?",
+        "a": "To a timestamp. The keyboard covers more than 40 actions."
+      }
+    ]
+  },
+  "ztools": {
+    "title": "Which tools run locally, and which upload",
+    "description": "How to tell whether a ZTools page works in your browser or posts your file to a server, and what kinds of tools the site holds.",
+    "intro": "ZTools has over 500 single-purpose pages. For a reader of a cleanup manual the useful question is where the input goes, and each page answers it.",
+    "sections": [
+      {
+        "q": "How do I know what happens to my file?",
+        "a": "Read the note on that tool’s page. It says whether the work is done in the browser or on a server."
+      },
+      {
+        "q": "What kinds of tools are there?",
+        "a": "Conversion, formatting, encoding, generating, and a fair random picker."
+      },
+      {
+        "q": "Is there anything to install?",
+        "a": "No, the site is enough. An Android app and a Chrome extension exist too."
+      }
+    ]
+  },
+  "windowsweep": {
+    "title": "The same method, on Windows paths",
+    "description": "How windowsweep compares with this manual: 33 sections instead of 28, the npx command, what a dry run does, and the files it refuses.",
+    "intro": "If you know this manual, you know how windowsweep is used: pick sections, run it dry, read the paths, run it for real.",
+    "sections": [
+      {
+        "q": "What is different from macleanup?",
+        "a": "The section numbers do not match. There are 33 there and 28 here, because Windows keeps its leftovers in other places: temp folders, update files, package and browser caches."
+      },
+      {
+        "q": "How is it started?",
+        "a": "With `npx windowsweep`, or from its Windows app."
+      },
+      {
+        "q": "What will it refuse?",
+        "a": "Browser profiles, documents and credentials. Large and old files are listed, and choosing among them is left to you."
+      }
+    ]
+  },
+  "achat": {
+    "title": "How a contact is found without a number",
+    "description": "How AchatAI resolves a contact from a username, link or QR code, what an anonymous room skips, and what happens to messages sent offline.",
+    "intro": "AchatAI has no phone-number field to fill in. A contact is looked up by name, opened from a link or scanned.",
+    "sections": [
+      {
+        "q": "What does an anonymous room skip?",
+        "a": "Account creation. You open the room and write."
+      },
+      {
+        "q": "What happens without a connection?",
+        "a": "Your messages are held and go out when the connection returns."
+      },
+      {
+        "q": "What sizes of conversation are there?",
+        "a": "One to one, groups, and communities, in a browser or on Android."
+      }
+    ]
+  },
+  "clearhire": {
+    "title": "How a job entry gets confirmed",
+    "description": "What ClearHire sends to a past employer, which three details they can confirm, when a profile becomes visible, and the export formats.",
+    "intro": "ClearHire treats each job in a work history as a claim that somebody else can check.",
+    "sections": [
+      {
+        "q": "What is the employer asked?",
+        "a": "Three things: the company, the title, and the dates. Their reply is shown next to the entry."
+      },
+      {
+        "q": "When does anything become public?",
+        "a": "When you publish it, as a profile or a resume link. Before that it is private."
+      },
+      {
+        "q": "What comes out?",
+        "a": "DOCX or PDF. The site also has a salary calculator and some fifty other career tools at no cost."
+      }
+    ]
+  },
+  "netcage": {
+    "title": "How a per-app network rule is built",
+    "description": "The parts of a NetCage rule on Android: the app, the connection type and the schedule, plus what the filter reads and what it leaves out.",
+    "intro": "A NetCage rule has two parts, an app and a connection. The rule denies that app that connection, and nothing else on the phone changes.",
+    "sections": [
+      {
+        "q": "Which connections can a rule name?",
+        "a": "Wi-Fi, mobile data, or the two together."
+      },
+      {
+        "q": "How are rules scheduled?",
+        "a": "Through a profile: a group of apps with rules, and the days and hours it is active."
+      },
+      {
+        "q": "What does the filter see?",
+        "a": "Where a connection is going: address and port. It does not open the contents, and it is not an ad blocker."
+      }
+    ]
+  },
+  "habitforge": {
+    "title": "What a check-in does to the rope",
+    "description": "How HabitForge turns check-ins into a drawing: what adds thickness, what frays, why nothing resets, and how friends join in.",
+    "intro": "HabitForge keeps a record of check-ins and draws it. A day you check in adds a strand; a day you do not leaves loose ends.",
+    "sections": [
+      {
+        "q": "What is reset after a gap?",
+        "a": "Nothing. The strands from before the gap stay in the drawing."
+      },
+      {
+        "q": "What is shared with friends?",
+        "a": "Challenges that you join together, and a leaderboard you can leave."
+      },
+      {
+        "q": "Is the record tied to one device?",
+        "a": "No, it belongs to the account, so the browser and the Android app show the same rope."
+      }
+    ]
+  },
+  "empora": {
+    "title": "One plugin, modules off by default",
+    "description": "How Empora loads WooCommerce modules: why they start switched off, which free ones run without a licence, and what the web dashboard manages.",
+    "intro": "Installing Empora adds one plugin to WordPress and changes nothing in the shop yet. Each module waits for its own switch.",
+    "sections": [
+      {
+        "q": "Why are modules off at first?",
+        "a": "So that a shop runs only the code it asked for."
+      },
+      {
+        "q": "Which work without a licence?",
+        "a": "The free ones, wishlist, comparison and filters among them, and they do not stop later."
+      },
+      {
+        "q": "What is the web dashboard for?",
+        "a": "Managing licences and seeing which shops they are connected to."
+      }
+    ]
+  },
+  "trizlink": {
+    "title": "A fixed slug with a movable destination",
+    "description": "How a Trizlink link is stored: the slug that never changes, the target you can edit, the QR code, and how far to trust the click count.",
+    "intro": "A Trizlink link is a pair: a slug and a destination. The slug is what you print. The destination is what you edit.",
+    "sections": [
+      {
+        "q": "What survives an edit?",
+        "a": "The short address and its QR code, so anything already on paper still works."
+      },
+      {
+        "q": "How exact are the clicks?",
+        "a": "Read them as an estimate. Counting is best effort."
+      },
+      {
+        "q": "What else can it publish?",
+        "a": "A bio page that lists your links. It costs nothing, in the browser and on Android."
+      }
+    ]
+  },
+  "callvault": {
+    "title": "Where a call recording is stored",
+    "description": "How CallVault records on Android: the audio source it depends on, the local library, the optional private backup, and the release checksum.",
+    "intro": "CallVault writes each recording of your own calls to the phone’s storage and lists it in a library.",
+    "sections": [
+      {
+        "q": "What decides whether a call can be recorded?",
+        "a": "The call-audio source that phone exposes. Models differ, so test one call first."
+      },
+      {
+        "q": "When does a file leave the phone?",
+        "a": "When you export it, or after you have enabled the private cloud backup."
+      },
+      {
+        "q": "How do I check a download?",
+        "a": "Compare it with the checksum published beside that release. In the library you can search and write notes."
+      }
+    ]
+  },
+  "pregnancypal": {
+    "title": "Entries that follow the pregnancy week",
+    "description": "How PregnancyPal orders what you log by week, what a partner can be shown, and what the Plus and Family plans put on a doctor-visit page.",
+    "intro": "In PregnancyPal an entry belongs to a week. Symptoms, blood pressure, kicks and medication line up along the same calendar as the visits.",
+    "sections": [
+      {
+        "q": "What continues after the birth?",
+        "a": "The record does, with feeds."
+      },
+      {
+        "q": "Who else can read it?",
+        "a": "A partner, limited to the parts you share."
+      },
+      {
+        "q": "What goes to the doctor?",
+        "a": "Your list of questions, and on the paid plans a single page that sums up the entries. The app offers suggestions; medical advice is the doctor’s job."
+      }
+    ]
+  },
+  "tilawah": {
+    "title": "Lessons that remember how far you got",
+    "description": "How Tilawah tracks a recorded Tajweed or Tafseer lesson, how a live session with a teacher is booked, and how a child’s profile is handled.",
+    "intro": "Every recorded lesson in Tilawah stores the point you reached. Open the course again and it continues there.",
+    "sections": [
+      {
+        "q": "What is recorded and what is live?",
+        "a": "The Tajweed and Tafseer courses are recorded. Recitation to a teacher is live, for one learner at a time, by booking."
+      },
+      {
+        "q": "How are times displayed?",
+        "a": "In the learner’s local time."
+      },
+      {
+        "q": "Who runs a child’s account?",
+        "a": "A parent, through a profile they control."
+      }
+    ]
+  },
+  "linux-cleanup": {
+    "title": "Scan, dry run, run, receipt",
+    "description": "How linux-cleanup differs from macleanup on a Linux machine: the two steps that never delete, the install formats, and the licence.",
+    "intro": "linux-cleanup has the same order of steps as this manual, applied to cache paths on Linux.",
+    "sections": [
+      {
+        "q": "Which steps are read-only?",
+        "a": "Two of them, the scan and the dry run. They list paths and stop there."
+      },
+      {
+        "q": "What changes things?",
+        "a": "A real run. The desktop version then writes down what was removed."
+      },
+      {
+        "q": "Which formats is it published in?",
+        "a": "A .deb and an AppImage for x86_64, and an npx command under the MIT licence. Paths stay on the machine."
+      }
+    ]
+  },
+  "waylock": {
+    "title": "What works today, and what is planned",
+    "description": "The state of Waylock: an Android route planner in internal testing, what it does with a list of stops, and the feature that is not built yet.",
+    "intro": "Read this entry as a status note. Waylock is an Android app that testers use and the public cannot install.",
+    "sections": [
+      {
+        "q": "What does it do now?",
+        "a": "It takes a list of stops, arranges them into one route, and passes the route to Google Maps for the driving."
+      },
+      {
+        "q": "What is not there yet?",
+        "a": "Pinning a stop so that the others are arranged around it. That is planned work."
+      },
+      {
+        "q": "Is anything public?",
+        "a": "The guides are."
+      }
+    ]
+  },
+  "capacitor-auth-manager": {
+    "title": "What the 4.x line includes",
+    "description": "The scope of capacitor-auth-manager 4.x: Google as the only provider, the same call on web, Android and iOS, and no Firebase to install.",
+    "intro": "Check the scope before you install it: the 4.x line of capacitor-auth-manager signs people in with Google and nothing else.",
+    "sections": [
+      {
+        "q": "What do the three platforms share?",
+        "a": "The call in your code. Web, Android and iOS each complete the sign-in their own way behind it."
+      },
+      {
+        "q": "What does it leave out?",
+        "a": "Firebase, which it never pulls in, and every other provider."
+      },
+      {
+        "q": "How is it installed?",
+        "a": "As an npm package in a Capacitor project."
+      }
+    ]
+  },
+  "eatthis": {
+    "title": "An index of foods with three ways in",
+    "description": "How Eat This looks up food: by nutrient, by feeling or by hour, with amounts per serving, a cheaper pick and a flag for medical questions.",
+    "intro": "Eat This is an index. The same foods can be reached from three sides: what they contain, how you feel, and what time it is.",
+    "sections": [
+      {
+        "q": "What is the unit for amounts?",
+        "a": "One serving. Every nutrient figure is given for that."
+      },
+      {
+        "q": "How is cost handled?",
+        "a": "A budget choice is marked among the results."
+      },
+      {
+        "q": "When does it decline to answer?",
+        "a": "When the question is one for a doctor. It says so and does not suggest food instead."
+      }
+    ]
+  },
+  "slackvault": {
+    "title": "What a sync copies, and how often",
+    "description": "How SlackVault archives a Slack workspace: the read-only scopes, the 15-minute interval, where the copy is stored and the four export formats.",
+    "intro": "A SlackVault sync asks Slack for whatever the plan still exposes and writes the answer to Firebase, in a project under your team’s own account.",
+    "sections": [
+      {
+        "q": "When does a sync run?",
+        "a": "On a 15-minute interval, provided a browser is open. A missed interval is made up by the one after it."
+      },
+      {
+        "q": "What can the scopes do?",
+        "a": "Read. None of them allows a change in Slack."
+      },
+      {
+        "q": "What can be exported?",
+        "a": "A single channel or everything, in four formats: JSON, CSV, HTML and Markdown. The price is $0."
+      }
+    ]
+  },
+  "smsapp": {
+    "title": "A send job waits until it is released",
+    "description": "The life of a job in SMS App: building the list, the release, the gaps between messages, and pausing or cancelling while it runs.",
+    "intro": "In SMS App a text to many people is a job, and a new job does nothing. You look it over, then release it.",
+    "sections": [
+      {
+        "q": "How is the list built?",
+        "a": "By hand, from a CSV, or from the phone’s contacts. It is for ordinary mobile numbers in Pakistan."
+      },
+      {
+        "q": "What happens after the release?",
+        "a": "The Android phone sends one message, waits, and sends the next."
+      },
+      {
+        "q": "What can be stopped?",
+        "a": "Whatever has not been sent. Hold the job and continue it later, or end it. A browser dashboard shows the same jobs."
+      }
+    ]
+  },
+  "strata-storage": {
+    "title": "Which layer a value ends up in",
+    "description": "How strata-storage routes a value to localStorage, IndexedDB, cookies or native storage, where secrets are kept, and what the package brings with it.",
+    "intro": "When you close an update notice in these docs, strata-storage is what remembers it. You write a value once; the package decides which layer holds it.",
+    "sections": [
+      {
+        "q": "Which layers does it cover?",
+        "a": "In a browser: cookies, localStorage and IndexedDB. In an app: the storage of the phone."
+      },
+      {
+        "q": "Where is a secret written?",
+        "a": "To the Keychain on iOS, and to encrypted preferences on Android."
+      },
+      {
+        "q": "What does it bring along?",
+        "a": "Nothing. It has no dependencies."
+      }
+    ]
+  }
+}

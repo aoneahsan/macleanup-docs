@@ -1,91 +1,32 @@
-/* "More apps by Ahsan Mahmood": a quiet jade-tinted band that sits on the dark footer,
-   in the docs' own Infima tokens. */
-.band {
-  padding: 3rem 0 2.5rem;
-  background: var(--ifm-color-primary-contrast-background, var(--ifm-color-emphasis-100));
-  border-top: 1px solid var(--ifm-color-emphasis-200);
-}
-
-.head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-  gap: 1rem 3rem;
-  align-items: end;
-  margin-bottom: 1.75rem;
-}
-
-.kicker {
-  margin: 0 0 0.35rem;
-  font-family: var(--ifm-font-family-monospace);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ifm-color-primary-darker);
-}
-
-.title {
-  margin: 0;
-  font-size: clamp(1.5rem, 3vw, 2rem);
-}
-
-.lead {
-  margin: 0;
-  color: var(--ifm-color-emphasis-800);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 1.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px dashed var(--ifm-color-emphasis-400);
-}
-
-.card {
-  display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr);
-  gap: 0.8rem;
-  align-items: start;
-  padding: 1rem 0;
-  border-bottom: 1px dashed var(--ifm-color-emphasis-400);
-}
-
-.card img {
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: 0.25rem;
-  border-radius: 0.6rem;
-  background: var(--ifm-background-color);
-  border: 1px solid var(--ifm-color-emphasis-200);
-}
-
-.name {
-  margin: 0 0 0.2rem;
-  font-size: 1rem;
-}
-
-.card p {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--ifm-color-emphasis-700);
-}
-
-[data-theme='dark'] .kicker {
-  color: var(--ifm-color-primary-lighter);
-}
-
+/* "More from Zaions": the inverse of the docs page around it, in the docs' own jade. */
+.band { --band: #0c1a16; --band-line: rgb(255 255 255 / 0.22); --band-ink: #f4f6ef; --band-quiet: #b7c4bc; padding: 3.5rem 0; background: var(--band); color: var(--band-ink); }
+[data-theme='dark'] .band { --band: #050a08; }
+.band a { color: var(--band-ink); text-decoration: underline; text-decoration-color: var(--band-line); text-underline-offset: 0.3em; }
+.band a:hover { text-decoration-color: currentColor; }
+.head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1rem 3rem; align-items: end; }
+.title { margin: 0; color: var(--band-ink); font-size: clamp(1.75rem, 3vw, 2.4rem); }
+.lead { margin: 0; color: var(--band-quiet); }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-block: 1.75rem 1rem; }
+.tools button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid var(--band-line); border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.tools button:hover { border-color: currentColor; }
+.tools button:focus-visible, .track:focus-visible, .band a:focus-visible { outline: 2px solid var(--band-ink); outline-offset: 3px; }
+.band .all { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; margin-inline-start: auto; font-weight: 700; }
+.track { position: relative; display: flex; gap: 1rem; margin: 0; padding: 0 0 0.75rem; overflow-x: auto; list-style: none; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--band-line) transparent; }
+.slide { flex: 0 0 calc((100% - 2rem) / 3); display: flex; flex-direction: column; gap: 0.9rem; margin: 0; padding: 1.4rem; border: 1px solid var(--band-line); border-radius: 0.9rem; scroll-snap-align: start; }
+.slide p { flex: 1; margin: 0; color: var(--band-quiet); font-size: 0.95rem; }
+.who { display: flex; align-items: center; gap: 0.8rem; }
+.who img { flex: none; width: 2.75rem; height: 2.75rem; padding: 0.3rem; border-radius: 0.7rem; background: #fafaf5; }
+.who span { color: var(--band-quiet); font-size: 0.8rem; }
+.name { margin: 0; color: var(--band-ink); font-size: 1.05rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0 1.2rem; font-weight: 700; font-size: 0.95rem; }
+.links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.spoken { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[dir='rtl'] .arrow { transform: scaleX(-1); }
 @media (max-width: 996px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .head { grid-template-columns: 1fr; }
+  .slide { flex-basis: calc((100% - 1rem) / 2); }
 }
-
 @media (max-width: 640px) {
-  .head,
-  .grid {
-    grid-template-columns: 1fr;
-  }
+  .slide { flex-basis: 88%; }
+  .band .all { margin-inline-start: 0; width: 100%; }
 }

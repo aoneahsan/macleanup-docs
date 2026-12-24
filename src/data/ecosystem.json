@@ -1,7 +1,7 @@
 {
   "source": "the Zaions product roster, rows with showcase: true, minus macleanup",
-  "sourceCommit": "18807c9",
-  "vendored": "2026-12-19",
+  "sourceCommit": "0cf2eb0",
+  "vendored": "2026-12-24",
   "note": "Each line says how that product works under the hood, written from its roster facts only (cross-host family: mechanism).",
   "groups": [
     {

@@ -13,8 +13,8 @@ keywords: [macleanup privacy, macleanup telemetry, macleanup sync, macleanup dat
 measure them, shows you the result, and sends that information nowhere. It
 counts which screens open and which actions run, with Google Analytics and
 Amplitude; a count never carries a path, a file name or your email. It does not
-record your screen. There is no advertising. The
-command line counts nothing.
+record your screen. The only promotion here is for other products by the maker of
+macleanup. No ad network is used. The command line counts nothing.
 
 ## On your Mac {#on-your-mac}
 

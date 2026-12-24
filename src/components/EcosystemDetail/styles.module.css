@@ -1,0 +1,18 @@
+.back { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; font-weight: 600; }
+.head { display: flex; align-items: center; gap: 1.4rem; margin-block: 1.2rem 1.4rem; }
+.head img { flex: none; width: 4.5rem; height: 4.5rem; padding: 0.5rem; border: 1px solid var(--ifm-color-emphasis-300); border-radius: 1.1rem; background: #fafaf5; }
+.head h1 { margin: 0; }
+.name { margin: 0 0 0.2rem; color: var(--ifm-color-primary); font-weight: 700; }
+.intro { max-width: 66ch; font-size: 1.2rem; }
+.answers { margin-top: 2rem; border-top: 1px solid var(--ifm-color-emphasis-300); }
+.answers section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 0.5rem 3rem; padding-block: 1.5rem; border-bottom: 1px solid var(--ifm-color-emphasis-300); }
+.answers h2 { margin: 0; font-size: 1.25rem; }
+.answers p { max-width: 62ch; margin: 0; }
+.runs { margin-top: 1.4rem; color: var(--ifm-color-emphasis-700); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
+.manual { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+@media (max-width: 640px) {
+  .head { align-items: flex-start; flex-direction: column; gap: 1rem; }
+  .answers section { grid-template-columns: 1fr; }
+}
+.actions :global(.button) { max-width: 100%; white-space: normal; }

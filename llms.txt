@@ -77,7 +77,7 @@ Three equivalent ways to run it; the flags are identical in all three.
 - [Install and first launch](https://macleanup-docs.aoneahsan.com/desktop-app/install): macOS 11+, Apple silicon and Intel, the one-time Gatekeeper "Open Anyway" step, Full Disk Access before a scan, Finder access before Trash-moving runs, in-app updates.
 - [Plans and allowance](https://macleanup-docs.aoneahsan.com/desktop-app/plans): Free, Pro and Team; previews are unlimited on every plan; prices as of 2026-10-30.
 - [Privacy in the app](https://macleanup-docs.aoneahsan.com/desktop-app/privacy): usage counts without paths; file paths never leave the Mac; what a signed-in sync carries.
-- [Keyboard shortcuts](https://macleanup-docs.aoneahsan.com/desktop-app/keyboard-shortcuts): the defaults, every one rebindable.
+- [Keyboard shortcuts](https://macleanup-docs.aoneahsan.com/desktop-app/keyboard-shortcuts): the six you can rebind, and the Mac menu's own.
 
 ## More
 

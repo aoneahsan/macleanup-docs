@@ -1274,7 +1274,7 @@ loss arising from its use.
 - Recovery — the 4.3.0 incident in full.
 
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
@@ -2015,7 +2015,7 @@ What the macleanup Mac app keeps on your Mac and what it syncs: file paths never
 
 ## 📄️Keyboard shortcuts
 
-The macleanup Mac app's default shortcuts: ⌘K command palette, ⌘N new preview, ⌘Y history, ⌘, settings. Every one can be rebound, and a clash is refused.
+The macleanup Mac app's shortcuts: six you can rebind, such as ⌘K to search and ⌘P to preview, and the Mac menu's own, such as ⌘N, ⌘Y and ⌘, which stay as they are.
 
 ---
 
@@ -2058,7 +2058,7 @@ Plans and allowance .
 
 On Pro (up to 100) and Team (up to 500) you can back up a receipt's summary to
 your account: Back up this receipt on a receipt, or turn on Back up each
-receipt after a run in Settings › Backups. On another Mac, sign in and choose
+receipt after a run on the Backups screen. On another Mac, sign in and choose
 Restore to this Mac .
 
 A backup holds the receipt's date, macOS and app version, totals and, for each
@@ -2160,12 +2160,18 @@ Last updated on Dec 21, 2026
 
 Source: https://macleanup-docs.aoneahsan.com/desktop-app/keyboard-shortcuts/
 
-Every shortcut in the macleanup desktop app can be rebound. These are the
-defaults.
+Six shortcuts in the macleanup desktop app can be rebound, in Settings › Keyboard
+shortcuts. These are their defaults.
 
-Shortcut Action ⌘ K Open the command palette ⌘ N Start a new preview ⌘ Y Open run history ⌘ , Open settings
+Shortcut Action ⌘ K Search sections and actions ⌘ P Preview the safe batch ⌥ ⌘ A Open appearance ⌘ 2 Go to Sections ⌘ 3 Go to Receipts ⌘ . Cancel a running section
 
-⌘ N starts a preview, which changes no files.
+⌘ P and ⌘ N start a preview, which changes no files.
+
+## The Mac menu's own shortcuts
+
+These belong to the Mac menu and stay as they are.
+
+Shortcut Menu item ⌘ N New Preview ⌘ Y History ⌘ , Settings ⌘ Q Quit ⌘ W Close Window ⌘ H Hide ⌘ M Minimize
 
 ## Rebinding
 
@@ -2234,7 +2240,7 @@ licensed and has no run limits.
 
 - Privacy in the app — what stays on your Mac and what syncs.
 
-- Keyboard shortcuts — the defaults, all rebindable.
+- Keyboard shortcuts — the six you can rebind, and the Mac menu's own.
 
 Edit this page
 Last updated on Dec 21, 2026
@@ -3903,7 +3909,7 @@ You want to Read Know exactly what disappears What gets deleted Preview a run sa
 Package macleanup on npm — current documented version 5.3.2 Command installed macleanup Source github.com/aoneahsan/macleanup Requirements macOS 11+, bash 3.2+; Node only if you use npx or a global npm install Licence MIT — use, modify, redistribute, sell; no warranty, no liability Maintained by The macleanup team
 
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 

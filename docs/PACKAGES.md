@@ -21,6 +21,7 @@ Docusaurus or the `eval` package stops copying globals, then drop the flag). Upg
 | `prism-react-renderer` | ^2.4.1 | runtime |
 | `react` | ^19.3.1 | runtime |
 | `react-dom` | ^19.3.1 | runtime |
+| `@supabase/realtime-js` | ^2.121.0 | runtime |
 | `strata-storage` | ^5.0.0 | runtime |
 | `@docusaurus/module-type-aliases` | ^3.10.2 | dev |
 | `@docusaurus/plugin-content-docs` | ^3.10.2 | dev |

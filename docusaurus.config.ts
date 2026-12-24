@@ -43,6 +43,13 @@ const RELEASE = {
   key: 'sb_publishable_WGrkaVhhrzJE8_8XcF_svQ_KCm3XNLM',
 };
 
+// Build values come from a git-ignored `.env`; without one nothing is counted.
+try {
+  process.loadEnvFile('.env');
+} catch {
+  // no .env
+}
+
 // Optional analytics. Absent ⇒ provider skipped entirely (no tag, no init).
 const GA_MEASUREMENT_ID = process.env.GA_MEASUREMENT_ID || '';
 const CLARITY_PROJECT_ID = process.env.CLARITY_PROJECT_ID || '';
@@ -126,7 +133,7 @@ function readable(theme: PrismTheme): PrismTheme {
 }
 
 const config: Config = {
-  customFields: { release: RELEASE },
+  customFields: { pageCount: { id: GA_MEASUREMENT_ID }, release: RELEASE },
   title: 'macleanup',
   tagline:
     'A safe-by-default macOS cleanup CLI with 28 targeted sections, confirmation by default, and a dry run that deletes no files.',
@@ -271,11 +278,6 @@ const config: Config = {
           ignorePatterns: ['/tags/**', '/search', '/blog/tags/**', '/blog/authors/**', '/blog/archive', '/blog/page/**'],
           createSitemapItems,
         },
-        // GA4 — the key is spread in only when it exists, so an unset env var
-        // means the plugin is never registered at all.
-        ...(GA_MEASUREMENT_ID
-          ? { gtag: { trackingID: GA_MEASUREMENT_ID, anonymizeIP: true } }
-          : {}),
       } satisfies Preset.Options,
     ],
   ],
@@ -290,7 +292,7 @@ const config: Config = {
     // The retired /tags/* pages lead to real pages; plugins/seo-contract.ts re-checks every one after the build.
     ['@docusaurus/plugin-client-redirects', {redirects: seoRedirects(fileURLToPath(new URL('.', import.meta.url)))}],
   ],
-  clientModules: ['./src/clientModules/quietPrefetch.ts', './src/clientModules/wholePageForLinks.ts', './src/clientModules/releaseGate.ts'],
+  clientModules: ['./src/clientModules/pageCount.ts', './src/clientModules/quietPrefetch.ts', './src/clientModules/wholePageForLinks.ts', './src/clientModules/releaseGate.ts'],
 
   themes: [
     '@docusaurus/theme-mermaid',

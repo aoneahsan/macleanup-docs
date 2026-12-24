@@ -35,3 +35,10 @@ The owner wrote: “please get everything fully on 1 name please, macleanup”, 
 ## 2026-11-22 — Recovery policy corrected
 
 The production Supabase project is on the Free plan and its backup list was empty. Supabase's Free-plan guidance says automatic backups are unavailable, so the seven-day daily-backup claim above was based on a mistaken assumption. The owner chose “Correct the policy to say no restorable database backup is available (Recommended).” The database note now records that choice; the public Privacy Policy awaits its content-map and publication approvals. The historical 30 October decision remains above to show why the old claim existed.
+
+## 2026-12-24 — Privacy, Terms, Settings and the 5.3.13 note approved
+
+- **GATE 2:** the owner chose "Approve all five" for the Privacy backup and usage rows, the Terms analytics notice, the desktop Settings text and the AI-provider row.
+- **GATE 4:** the owner approved the backup text, all four usage texts, the OpenAI sentence and the 5.3.13 release note, each as written in `drafts/privacy-usage-2026-12-24.md`. The home page sentence and the docs privacy page carry the same facts.
+- **OpenAI sentence:** the paid-plan fallback exists in the code, but production has no OpenAI key, so it cannot run today. The owner chose to publish the sentence now, worded as "may".
+- **Docs counting:** the documentation counts page visits with Google Analytics, without search words. The policy now says so.

@@ -50,3 +50,5 @@ The script fonts are `@fontsource-variable/*`, self-hosted, loaded only by the l
 2026-12-25: strata-storage 5.0.1, Yarn 4.19.0.
 
 2026-12-25, security pass: every advisory with a fix inside the current ranges is applied (cross-spawn, mermaid, dompurify, katex, es-toolkit, ws, terser, semver, tar 8 through node-gyp 13.2.0). What `yarn npm audit --all --recursive` still lists sits inside Docusaurus 3.10.2 (tinypool 1, sockjs with websocket-driver 0.7, copy-webpack-plugin with serialize-javascript 6, express with qs, cheerio 1.2). It runs only on the machine that builds the site, on our own pages, and none of it reaches a reader. Re-check at the next Docusaurus release.
+
+2026-12-25, evening: the five Noto script faces 6.0.0, released the same day. Their letter maps were split again, so every letter used on our pages was checked against the new maps, and the pages were compared with the old ones.

@@ -2892,38 +2892,38 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource-variable/noto-nastaliq-urdu@npm:^5.3.1":
-  version: 5.3.1
-  resolution: "@fontsource-variable/noto-nastaliq-urdu@npm:5.3.1"
-  checksum: 10c0/eedb2fa57c7225a30c3495540fbe0474f5557ee1b79616f7c1af9cea0766d79ac004c6bbb62c4153d87032833921ca3f46f94f646d527358ffe2462587ead16c
+"@fontsource-variable/noto-nastaliq-urdu@npm:^6.0.0":
+  version: 6.0.0
+  resolution: "@fontsource-variable/noto-nastaliq-urdu@npm:6.0.0"
+  checksum: 10c0/b933a9a635400147ead71462a036b2b5c68f383ad52e4230de8c281fc12341cf8be3f360f5cf67bc0620723628348d4c3158cc29ca6a0dbf57d4d86cd3b6dbb6
   languageName: node
   linkType: hard
 
-"@fontsource-variable/noto-sans-arabic@npm:^5.3.1":
-  version: 5.3.1
-  resolution: "@fontsource-variable/noto-sans-arabic@npm:5.3.1"
-  checksum: 10c0/53ad80d26b517ff66e03bcca2e3bfea7537899bda05b118e2e211b4f72d8c5c80ef7afd9bd6855c6bbf98ebf7427feecc850a6188bf2c9d07132b8eb49b4197e
+"@fontsource-variable/noto-sans-arabic@npm:^6.0.0":
+  version: 6.0.0
+  resolution: "@fontsource-variable/noto-sans-arabic@npm:6.0.0"
+  checksum: 10c0/615dff267a96fd732a66eff1ba3ed496e1586e6a65d8cf2d5d269bfb1a98f60208e3b19519cda3cea1f56aa98a4d879ad8d12457dab37844f7c36020ae677336
   languageName: node
   linkType: hard
 
-"@fontsource-variable/noto-sans-devanagari@npm:^5.3.2":
-  version: 5.3.2
-  resolution: "@fontsource-variable/noto-sans-devanagari@npm:5.3.2"
-  checksum: 10c0/b122580d8699e2473973bc3c658d3c77e5ca4083f738cccd7164d562e044267db962427295906f781fde9d733f05bfc78fce19a8a239e5514b22c12a41133a28
+"@fontsource-variable/noto-sans-devanagari@npm:^6.0.0":
+  version: 6.0.0
+  resolution: "@fontsource-variable/noto-sans-devanagari@npm:6.0.0"
+  checksum: 10c0/51880d69a1d066e02718821d4920d5a29577abe5e6c10c7ac34ca34f0cfb5ddde59d92ab937bc5d025e366f0366692aa55df316f81e4f5d30e008934610a5c33
   languageName: node
   linkType: hard
 
-"@fontsource-variable/noto-sans-jp@npm:^5.3.2":
-  version: 5.3.2
-  resolution: "@fontsource-variable/noto-sans-jp@npm:5.3.2"
-  checksum: 10c0/2e0f29d9ef63f44e23cf74bae2fd478b7a8cb3f3143568c269ac9fc58587dbfc9a18b8b1870f68d8ad8233bf903ea6d7acc58efe8b274e9794eb3c315ae68500
+"@fontsource-variable/noto-sans-jp@npm:^6.0.0":
+  version: 6.0.0
+  resolution: "@fontsource-variable/noto-sans-jp@npm:6.0.0"
+  checksum: 10c0/bcefa22d0b5739a3560b67b06271e804e98d585b70d4185257dd6d5b4ca5d79f1397ce42f16a9c660d8830d26431fa4bfebcd91bac8addf8606da9d7171be51b
   languageName: node
   linkType: hard
 
-"@fontsource-variable/noto-sans-sc@npm:^5.3.2":
-  version: 5.3.2
-  resolution: "@fontsource-variable/noto-sans-sc@npm:5.3.2"
-  checksum: 10c0/8d98156af2bc86d8f20680a97d37d6c4dbc879a558b6b03e497d92fd6d1e219bb57dbb71a6ecdd4b2607f8d7ec99b0f2cb9c0af1e79e252d1ea6f18cc3c76711
+"@fontsource-variable/noto-sans-sc@npm:^6.0.0":
+  version: 6.0.0
+  resolution: "@fontsource-variable/noto-sans-sc@npm:6.0.0"
+  checksum: 10c0/31d974bb8c26b904317968f6106e4dc9aa858015008434b258b1c07ef3c9ac2ee968965d537765e1bb218902d9405e9aec3cde531f1de5612863b9d4f9d171d8
   languageName: node
   linkType: hard
 
@@ -9418,11 +9418,11 @@ __metadata:
     "@docusaurus/theme-mermaid": "npm:^3.10.2"
     "@docusaurus/types": "npm:^3.10.2"
     "@easyops-cn/docusaurus-search-local": "npm:^0.55.3"
-    "@fontsource-variable/noto-nastaliq-urdu": "npm:^5.3.1"
-    "@fontsource-variable/noto-sans-arabic": "npm:^5.3.1"
-    "@fontsource-variable/noto-sans-devanagari": "npm:^5.3.2"
-    "@fontsource-variable/noto-sans-jp": "npm:^5.3.2"
-    "@fontsource-variable/noto-sans-sc": "npm:^5.3.2"
+    "@fontsource-variable/noto-nastaliq-urdu": "npm:^6.0.0"
+    "@fontsource-variable/noto-sans-arabic": "npm:^6.0.0"
+    "@fontsource-variable/noto-sans-devanagari": "npm:^6.0.0"
+    "@fontsource-variable/noto-sans-jp": "npm:^6.0.0"
+    "@fontsource-variable/noto-sans-sc": "npm:^6.0.0"
     "@mdx-js/react": "npm:^3.1.1"
     "@supabase/realtime-js": "npm:^2.121.0"
     "@types/react": "npm:^19"

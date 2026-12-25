@@ -29,11 +29,11 @@ const WORD: Record<Status, string> = {
 const rivals = hub.competitors as unknown as Rival[];
 const ours = hub.ours.features as unknown as Record<string, Cell>;
 
-/** Whole dollars without cents, in the way this language writes USD; English keeps the plain `$4`. */
+/** Whole dollars without cents, in the way this language writes USD; English keeps the plain `$4`. The closing mark keeps the sign beside US in Arabic. */
 function dollars(amount: number): string {
   const digits = Number.isInteger(amount) ? 0 : 2;
   if (LANGUAGE.code === 'en') return `$${amount.toFixed(digits)}`;
-  return new Intl.NumberFormat(LANGUAGE.format, { style: 'currency', currency: 'USD', minimumFractionDigits: digits, maximumFractionDigits: digits }).format(amount).replace(/[\u200e\u200f]/g, '');
+  return new Intl.NumberFormat(LANGUAGE.format, { style: 'currency', currency: 'USD', minimumFractionDigits: digits, maximumFractionDigits: digits }).format(amount).replace(/[\u200e\u200f]/g, '').replace(/US\$$/, '$&\u200e');
 }
 
 /** A link to someone else's site: new tab, and it passes no ranking credit. */

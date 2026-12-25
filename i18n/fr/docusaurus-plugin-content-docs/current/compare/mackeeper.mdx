@@ -1,0 +1,53 @@
+---
+title: "De MacKeeper à macleanup"
+description: "Les sections de macleanup pour le nettoyage et le désinstalleur de MacKeeper, ce qu’il faudrait trouver ailleurs, comme l’antivirus et le VPN, et un tableau daté."
+topics: [compare, migration]
+keywords: [mackeeper alternative, mackeeper vs macleanup, mac cleanup without subscription]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Passer de MacKeeper à macleanup
+
+MacKeeper est un abonnement avec antivirus, VPN, blocage des logiciels publicitaires et surveillance des fuites autour du nettoyage. macleanup n’est que le nettoyage. Si vous comptez sur l’un des autres, prévoyez un remplaçant avant de toucher à votre abonnement ; rien ici ne les remplace.
+
+## La partie de l’abonnement couverte ici {/* #which-part-of-the-subscription-this-covers */}
+
+| Dans MacKeeper | Dans macleanup |
+|---|---|
+| Fichiers inutiles et apps inutilisées | [`--profile minimal`](/reference/profiles) et [section 21](/reference/sections#section-21) |
+| Désinstalleur avec suppression des restes | Sections [21](/reference/sections#section-21) et [12](/reference/sections#section-12--orphaned-app-data) |
+| Antivirus, VPN, blocage des logiciels publicitaires, surveillance de l’identité | Rien |
+| Assistance par chat 24/7 | [Issues GitHub](https://github.com/aoneahsan/macleanup/issues) |
+
+## Essayer avant de résilier quoi que ce soit {/* #trying-it-before-you-cancel-anything */}
+
+1. Faites l’aperçu du lot sûr. La ligne de commande ne demande aucun compte.
+
+   ```bash
+   npx macleanup --dry-run --all
+   ```
+
+2. Écrivez cet aperçu dans un fichier sur votre Bureau et lisez-le à votre rythme.
+
+   ```bash
+   npx macleanup --dry-run --all --no-color > ~/Desktop/macleanup-preview.txt
+   ```
+
+3. Voyez quelles apps vous n’avez pas ouvertes depuis 100 jours, le seuil par défaut.
+
+   ```bash
+   npx macleanup --only 21 --dry-run
+   ```
+
+4. Pour la première exécution réelle, prenez une seule petite section, pas le lot.
+
+   ```bash
+   npx macleanup --only 8
+   ```
+
+La section 8 ne retire que vos propres fichiers temporaires du premier niveau vieux d’au moins deux jours, et les supprime directement. Seule une sauvegarde les ramène.
+
+## Les plans et les lignes de MacKeeper, avec la date {/* #mackeepers-plans-and-rows-dated */}
+
+<RivalFacts slug="mackeeper" />

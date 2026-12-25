@@ -1,0 +1,56 @@
+---
+title: "De CleanMyMac à macleanup"
+description: "Les sections de macleanup qui couvrent ce que nettoie CleanMyMac, les aperçus à lancer d’abord, ce que macleanup ne fait pas, et un tableau de faits daté."
+topics: [compare, migration]
+keywords: [cleanmymac alternative, move from cleanmymac, cleanmymac free alternative]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Passer de CleanMyMac à macleanup
+
+CleanMyMac décide pour vous dans une seule fenêtre, et il cherche aussi les logiciels malveillants, met vos logiciels à jour et règle les performances. Si vous utilisez cela, restez avec lui. macleanup ne fait que nettoyer : il liste les chemins et vous demande, section par section.
+
+Vous n’avez pas à choisir aujourd’hui. Gardez CleanMyMac installé pendant que vous essayez ; rien ci-dessous n’y touche.
+
+## Les modules de CleanMyMac, par numéro de section {/* #cleanmymacs-modules-by-section-number */}
+
+| Dans CleanMyMac | Dans macleanup |
+|---|---|
+| Vieux caches et journaux | [Sections 5 et 7](/reference/sections#section-5--user-caches), ou `--profile minimal` |
+| Fichiers inutiles de Xcode | [Section 1](/reference/sections#section-1--xcode-caches-deriveddata-simulators) |
+| Désinstaller une app avec ses restes | [Section 21](/reference/sections#section-21) pour les apps inutilisées |
+| Restes d’apps déjà parties | [Section 12](/reference/sections#section-12--orphaned-app-data) |
+| Recherche de logiciels malveillants, mises à jour de logiciels, outils de performance | Rien. macleanup ne fait que nettoyer |
+
+## Une première semaine avec les deux installés {/* #a-first-week-with-both-installed */}
+
+1. Affichez la liste des sections. À partir de là, vous choisissez par numéro.
+
+   ```bash
+   npx macleanup --list
+   ```
+
+2. Faites l’aperçu du balayage hebdomadaire, le profil indiqué à la ligne des caches et des journaux. Il ne touche pas à la Corbeille.
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+3. Une fois ces chemins lus, demandez ce que les apps supprimées ont laissé.
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+4. Avant la première exécution réelle, lisez [les limites d’un aperçu](/before-you-run/dry-run#the-honest-limits-of-a-preview). La section 5 balaie `~/Library/Caches`, que macOS et vos apps remplissent de nouveau. Exécutez-la ensuite seule ; le rapport arrive dans `~/.macleanup/reports/`.
+
+   ```bash
+   npx macleanup --only 5
+   ```
+
+5. Une fenêtre vous manque ? [L’app de bureau](/desktop-app/overview) exécute le même script. Ses [plans](/desktop-app/plans) ne comptent que les exécutions réelles ; les aperçus restent gratuits.
+
+## Les prix et les lignes de CleanMyMac, tels que nous les avons trouvés {/* #cleanmymacs-prices-and-rows-as-we-found-them */}
+
+<RivalFacts slug="cleanmymac" />

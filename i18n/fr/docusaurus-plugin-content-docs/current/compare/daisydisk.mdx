@@ -1,0 +1,48 @@
+---
+title: "De DaisyDisk à macleanup"
+description: "Comment les rapports de macleanup disent en texte où est passé votre disque, ce que vous perdez sans la carte de DaisyDisk, et un tableau de faits daté."
+topics: [compare, migration]
+keywords: [daisydisk alternative, mac disk usage report, daisydisk vs macleanup]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Passer de DaisyDisk à macleanup
+
+Si vous pensez en images, gardez DaisyDisk. macleanup n’a pas de carte, et ses rapports sont du texte simple. Ce qu’il a, ce sont des sections de nettoyage qui savent déjà où se trouvent les caches, les journaux et les restes d’apps ; vous n’avez donc pas à les chercher à l’œil. Les deux font un travail différent et cohabitent très bien sur un même Mac.
+
+## Le diagramme en rayons, dit en texte {/* #the-sunburst-said-in-text */}
+
+| Dans DaisyDisk | Dans macleanup |
+|---|---|
+| La carte du disque en rayons | [Section 26](/reference/sections#section-26--disk-usage-report), tailles des dossiers en texte |
+| Repérer les plus gros fichiers | [Section 18](/reference/sections#section-18--large-files-report), tout ce qui fait 500 Mo ou plus dans `$HOME` |
+| Supprimer un gros fichier que vous avez choisi | [Section 24](/reference/sections#section-24--large-stale-files), volumineux et non touché, placé dans la Corbeille |
+
+## Demander où est passé l’espace {/* #asking-where-the-space-went */}
+
+1. Exécutez les deux sections de rapport. Aucune ne supprime quoi que ce soit.
+
+   ```bash
+   npx macleanup --only "18,26"
+   ```
+
+2. Ouvrez les fichiers `.txt` datés dans `~/.macleanup/reports/`. C’est votre carte, par écrit.
+
+3. Faites l’aperçu des gros fichiers que vous n’avez pas touchés depuis six mois. Un fichier ne compte que si ses dates d’accès et de modification sont toutes les deux anciennes ; quelque chose de gros ouvert la semaine dernière n’est donc pas sur cette liste, c’est la section 18 qui le montre.
+
+   ```bash
+   npx macleanup --only 24 --large-file-size-gb 2 --large-file-days 180 --dry-run
+   ```
+
+4. Faites ensuite l’aperçu de l’espace qu’une carte ne nomme jamais : caches, journaux et fichiers temporaires.
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+## Le prix et les lignes de DaisyDisk, avec la date {/* #daisydisks-price-and-rows-dated */}
+
+Les pages de DaisyDisk parlent de la carte. Elles ne disaient pas s’il vide les caches ou les journaux, trouve les données d’apps supprimées, désinstalle des apps ou publie son code ; ces lignes ne sont donc pas dans le tableau. C’est un silence de leurs pages, pas un « non ».
+
+<RivalFacts slug="daisydisk" hideNotStated />

@@ -1,0 +1,49 @@
+---
+title: "De BuhoCleaner à macleanup"
+description: "Ce qui remplace Flash Clean de BuhoCleaner dans macleanup, les sections pour son désinstalleur et le DNS, ce que vous perdez, et un tableau de faits daté."
+topics: [compare, migration]
+keywords: [buhocleaner alternative, buhocleaner vs macleanup, flush dns mac command]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Passer de BuhoCleaner à macleanup
+
+Si vous avez acheté BuhoCleaner pour tout faire en un clic, ceci paraîtra plus lent, et c’est voulu. À la place de Flash Clean, il y a un aperçu que vous lisez et une confirmation que vous donnez ; vous savez donc ce qui va partir avant que cela parte. Le moniteur de RAM, de processeur et de ventilateurs dans la barre des menus n’a pas d’équivalent ; gardez BuhoCleaner si vous le regardez.
+
+## Flash Clean et le reste, traduits {/* #flash-clean-and-the-rest-translated */}
+
+| Dans BuhoCleaner | Dans macleanup |
+|---|---|
+| Flash Clean | `--all`, le lot sûr des sections 0, 3, 5, 7, 8, 9, 15, 18, 22, 26 |
+| Nettoyage du cache Xcode | [Section 1](/reference/sections#section-1--xcode-caches-deriveddata-simulators) |
+| Vider le cache DNS | [Section 20](/reference/sections#section-20--dns--mdns-reset), qui renouvelle aussi le DHCP sur `en0` |
+| Désinstaller avec les restes | Sections [21](/reference/sections#section-21) et [12](/reference/sections#section-12--orphaned-app-data) |
+| Analyseur d’espace disque | [Section 26](/reference/sections#section-26--disk-usage-report), en texte |
+| Moniteur de RAM, processeur et ventilateurs dans la barre des menus | Rien |
+
+## Votre premier lot, sans vous presser {/* #your-first-batch-slowly */}
+
+1. Voyez ce que ferait le lot qui remplace Flash Clean.
+
+   ```bash
+   npx macleanup --dry-run --all
+   ```
+
+2. Apprenez ce qu’un aperçu ne peut pas promettre : [les limites réelles d’un aperçu](/before-you-run/dry-run#the-honest-limits-of-a-preview).
+
+3. Exécutez le lot pour de vrai et répondez à chaque question quand elle vient.
+
+   ```bash
+   npx macleanup --all
+   ```
+
+4. Vous utilisiez le nettoyage Xcode de BuhoCleaner ? La section 1 est hors de `--all` ; faites-en l’aperçu à part.
+
+   ```bash
+   npx macleanup --only 1 --dry-run
+   ```
+
+## Les prix et les lignes de BuhoCleaner, avec la date {/* #buhocleaners-prices-and-rows-dated */}
+
+<RivalFacts slug="buhocleaner" />

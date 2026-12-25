@@ -1,0 +1,47 @@
+---
+title: "De GrandPerspective à macleanup"
+description: "Ce que donnent les rapports de macleanup à la place de la carte de GrandPerspective, comment nettoyer ce que la carte ne fait que montrer, et un tableau daté."
+topics: [compare, migration]
+keywords: [grandperspective alternative, mac disk tree map, mac large files report]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Passer de GrandPerspective à macleanup
+
+Si vous aimez lire votre disque comme une carte en rectangles, vous n’avez pas besoin de changer. GrandPerspective est gratuit, et macleanup ne dessine rien de tel. Les deux se rejoignent juste après l’analyse : GrandPerspective vous montre un gros bloc et vous laisse juger s’il peut partir sans risque. Une section numérotée sait déjà ce qu’est ce bloc et ce que coûte sa suppression.
+
+## D’un bloc de couleur à un numéro de section {/* #from-a-coloured-block-to-a-section-number */}
+
+| Dans GrandPerspective | Dans macleanup |
+|---|---|
+| Carte en rectangles de l’utilisation du disque | [Section 26](/reference/sections#section-26--disk-usage-report), en texte seulement |
+| Trouver les gros fichiers | [Section 18](/reference/sections#section-18--large-files-report), sans filtre d’âge |
+| Supprimer depuis la vue | [Section 24](/reference/sections#section-24--large-stale-files), vers la Corbeille, avec confirmation |
+| Cet énorme bloc `node_modules` | [Section 23](/reference/sections#section-23), supprimé définitivement |
+
+## Utiliser la carte et le script ensemble {/* #using-the-map-and-the-script-together */}
+
+1. Lancez une analyse dans GrandPerspective et notez les trois plus gros blocs. Confiez ensuite la question au profil audit.
+
+   ```bash
+   npx macleanup --profile audit --dry-run
+   ```
+
+2. L’un d’eux est un dossier de compilation ? Faites l’aperçu de la section 23 avec votre propre seuil.
+
+   ```bash
+   npx macleanup --only 23 --stale-build-days 90 --dry-run
+   ```
+
+3. Il se trouve dans `~/Library/Caches` ? Ce sont les caches de l’utilisateur.
+
+   ```bash
+   npx macleanup --only 5 --dry-run
+   ```
+
+4. Avant d’exécuter la section 23 pour de vrai, protégez avec `--exclude-path` tout projet que vous n’auriez pas envie de reconstruire ; voir [Anciens fichiers de compilation](/reference/sections#section-23).
+
+## Les prix et les lignes de GrandPerspective, avec la date {/* #grandperspectives-prices-and-rows-dated */}
+
+<RivalFacts slug="grandperspective" />

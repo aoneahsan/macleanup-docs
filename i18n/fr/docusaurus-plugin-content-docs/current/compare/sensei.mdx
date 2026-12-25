@@ -1,0 +1,50 @@
+---
+title: "De Sensei à macleanup"
+description: "Ce qui remplace dans macleanup le nettoyage et le désinstalleur de Sensei, pourquoi la surveillance reste à Sensei, et un tableau daté de ses prix et fonctions."
+topics: [compare, migration]
+keywords: [sensei mac alternative, sensei vs macleanup, mac cache and log cleaner]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Passer de Sensei à macleanup
+
+Vous avez acheté Sensei pour les jauges de la barre des menus, la santé du disque ou les tests de performance ? Alors gardez-le ; macleanup n’a ni moniteurs, ni relevés S.M.A.R.T., ni tests de performance. Ce qu’il peut reprendre, c’est l’onglet de nettoyage de Sensei et son désinstalleur, et après chaque exécution il vous dit ce qu’il a déplacé ou supprimé.
+
+## L’onglet de nettoyage, section par section {/* #the-cleaning-tab-section-by-section */}
+
+| Dans Sensei | Dans macleanup |
+|---|---|
+| Vieux caches et journaux du système | Sections [5](/reference/sections#section-5--user-caches), [6](/reference/sections#section-6) et [7](/reference/sections#section-7--logs) |
+| Gros téléchargements | [Section 18](/reference/sections#section-18--large-files-report), sous forme de rapport |
+| Restes de fichiers d’installation | [Section 15](/reference/sections#section-15--installer-leftovers-report), sous forme de rapport |
+| Désinstalleur | [Section 21](/reference/sections#section-21) |
+| Moniteurs de processeur, GPU, batterie et température | La [section 0](/reference/sections#section-0--system-health-and-process-monitor) est une photo en texte, prise une fois, pas un moniteur |
+
+## Confier le nettoyage, garder les jauges {/* #handing-over-the-cleaning-keeping-the-gauges */}
+
+1. Commencez par les trois rapports. Ils écrivent des fichiers et ne suppriment rien.
+
+   ```bash
+   npx macleanup --only "0,15,18"
+   ```
+
+2. Faites l’aperçu du lot sûr. Il ne choisit jamais de section profonde.
+
+   ```bash
+   npx macleanup --dry-run --all
+   ```
+
+3. Nettoyez les journaux à part. La moitié système demande sudo ; avec `--no-sudo`, cette moitié est entièrement ignorée au lieu d’être exécutée à moitié.
+
+   ```bash
+   npx macleanup --only 7 --no-sudo
+   ```
+
+4. Ouvrez le résumé de session. Tentées, terminées, ignorées et en échec sont comptées à part : [Rapports et journaux](/reference/reports-and-logs).
+
+## Les prix et les lignes de Sensei, avec la date {/* #senseis-prices-and-rows-dated */}
+
+Les pages de Sensei ne parlaient ni des données d’apps supprimées, ni d’une carte du disque, ni d’un moyen gratuit de l’utiliser, ni de la notarisation ou du Mac App Store, ni de son code. Nous avons retiré ces lignes au lieu de deviner ; leur absence ci-dessous n’est pas un « non ».
+
+<RivalFacts slug="sensei" hideNotStated />

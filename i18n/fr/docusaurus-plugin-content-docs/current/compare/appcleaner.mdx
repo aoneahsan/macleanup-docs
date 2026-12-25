@@ -1,0 +1,48 @@
+---
+title: "D’AppCleaner à macleanup"
+description: "Comment les sections 12 et 21 de macleanup désinstallent les apps et leurs restes, ce qu’ajoute la fenêtre d’AppCleaner, et un tableau de faits daté."
+topics: [compare, migration]
+keywords: [appcleaner alternative, orphaned app data mac, remove app leftovers mac]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Passer d’AppCleaner à macleanup
+
+Si retirer une app veut dire la déposer sur une petite fenêtre, AppCleaner le fait déjà bien, et vous pouvez le garder. macleanup sert à l’autre cas : l’app est partie dans la Corbeille il y a des mois et ses données sont encore sur votre Mac. La section 12 cherche ces données, et la section 21 trouve les apps que vous n’avez pas ouvertes depuis un moment. Ni l’un ni l’autre ne se dépose sur une fenêtre, car vous ne savez plus quoi y déposer.
+
+## Déposer une app ou chercher des restes {/* #dropping-an-app-versus-searching-for-leftovers */}
+
+| Dans AppCleaner | Dans macleanup |
+|---|---|
+| Déposer une app sur la fenêtre | Pas d’équivalent en ligne de commande. L’[app de bureau](/desktop-app/overview#what-it-adds) a une vue des apps |
+| Supprimer une app avec ses fichiers liés | [Section 21](/reference/sections#section-21), qui prend aussi ses conteneurs et fichiers de support |
+| Fichiers d’une app mise à la Corbeille à la main | [Section 12](/reference/sections#section-12--orphaned-app-data) |
+
+## Débarrasser ce qui est déjà parti {/* #clearing-out-what-is-already-gone */}
+
+1. Listez ce que la section 12 appelle des restes. Le mot est une heuristique ; lisez donc chaque ligne avant de lui faire confiance.
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+2. Demandez quelles apps n’ont pas été ouvertes depuis 60 jours. Les apps qui ne donnent aucun signe exploitable sont ignorées exprès ; une liste courte ne veut pas dire que les autres servent.
+
+   ```bash
+   npx macleanup --only 21 --threshold 60 --dry-run
+   ```
+
+3. Exportez du conteneur d’une app ce dont vous avez besoin, puis lancez la section 21 et choisissez les apps par numéro. La désinstallation emporte les données locales de l’app.
+
+   ```bash
+   npx macleanup --only 21
+   ```
+
+Les deux sections placent les éléments dans la Corbeille, et si le Finder n’arrive pas à en déplacer un, il reste où il était. Videz la Corbeille et ils sont partis pour de bon.
+
+## La fiche d’AppCleaner, avec la date {/* #appcleaners-listing-dated */}
+
+Les pages d’AppCleaner ne disaient rien des caches, des journaux, d’une carte du disque, de sa gratuité, de la notarisation ou du Mac App Store, ni de la licence de son code. Ces lignes ne figurent pas ci-dessous, ce qui ne veut pas dire que ces choses lui manquent.
+
+<RivalFacts slug="appcleaner" hideNotStated />

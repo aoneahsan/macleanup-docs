@@ -26,7 +26,7 @@ La cuenta es opcional. Con la sesión iniciada con Google, de cada resumen de ej
 | Estados: completado, omitido, con error | Informes, registros y recibos |
 | Versión de macOS | Archivos guardados |
 
-La cuenta guarda tu dirección de correo y tu nombre de Google, tu plan, tu número de ejecuciones del mes y tus atajos guardados. Se almacena en Supabase, el proveedor del servidor. Los pagos pasan por Polar, que comunica a la app tu plan y el estado del pago; el número de tarjeta nunca llega a macleanup.
+La cuenta guarda tu dirección de correo y tu nombre de Google, tu idioma, tu plan, tu número de ejecuciones del mes y tus atajos guardados. Se almacena en Supabase, el proveedor del servidor. Los pagos pasan por Polar, que comunica a la app tu plan y el estado del pago; el número de tarjeta nunca llega a macleanup.
 
 La misma regla es una garantía del [flujo de eventos JSON](/reference/json-events#guarantees): `path` solo aparece en el flujo, el registro y el informe locales.
 

@@ -26,7 +26,7 @@ Un compte est facultatif. Avec une connexion Google, chaque résumé d’exécut
 | États — terminée, ignorée, en échec | Rapports, journaux et reçus |
 | Version de macOS | Archives |
 
-Le compte lui-même contient votre adresse e-mail et votre nom de Google, votre plan, le nombre de vos exécutions du mois et vos raccourcis enregistrés. Il est stocké chez Supabase, le fournisseur du backend. Les paiements passent par Polar, qui indique à l’app votre plan et l’état du paiement ; le numéro de carte n’arrive jamais à macleanup.
+Le compte lui-même contient votre adresse e-mail et votre nom de Google, votre langue, votre plan, le nombre de vos exécutions du mois et vos raccourcis enregistrés. Il est stocké chez Supabase, le fournisseur du backend. Les paiements passent par Polar, qui indique à l’app votre plan et l’état du paiement ; le numéro de carte n’arrive jamais à macleanup.
 
 La même règle est une garantie du [flux d’événements JSON](/reference/json-events#guarantees) : `path` n’apparaît que dans le flux, le journal et le rapport locaux.
 

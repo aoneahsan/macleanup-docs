@@ -26,7 +26,7 @@ A conta é opcional. Com o Google conectado, o resumo de cada execução sincron
 | Estados — concluída, pulada, com falha | Relatórios, registros e recibos |
 | Versão do macOS | Arquivos compactados |
 
-A conta em si guarda seu e-mail e seu nome do Google, seu plano, sua contagem mensal de execuções e seus atalhos salvos. Ela fica armazenada no Supabase, o provedor de backend. Os pagamentos passam pela Polar, que informa ao app o seu plano e a situação do pagamento; o número do cartão nunca chega ao macleanup.
+A conta em si guarda seu e-mail e seu nome do Google, seu idioma, seu plano, sua contagem mensal de execuções e seus atalhos salvos. Ela fica armazenada no Supabase, o provedor de backend. Os pagamentos passam pela Polar, que informa ao app o seu plano e a situação do pagamento; o número do cartão nunca chega ao macleanup.
 
 A mesma regra é uma garantia do [fluxo de eventos JSON](/reference/json-events#guarantees): `path` só aparece no fluxo, no registro e no relatório locais.
 

@@ -26,7 +26,7 @@ keywords: [macleanup privacy, macleanup telemetry, macleanup sync, macleanup dat
 | 状态：完成、跳过、失败 | 报告、日志和回执 |
 | macOS 版本 | 归档 |
 
-账户本身保存来自 Google 的邮箱地址和姓名、你的套餐、每月运行次数和你保存的快捷键，存放在后端服务商 Supabase。付款由 Polar 处理，它会把你的套餐和付款状态告诉 App；卡号从不到达 macleanup。
+账户本身保存来自 Google 的邮箱地址和姓名、你的语言、套餐、每月运行次数和你保存的快捷键，存放在后端服务商 Supabase。付款由 Polar 处理，它会把你的套餐和付款状态告诉 App；卡号从不到达 macleanup。
 
 同一条规则也是 [JSON 事件流](/reference/json-events#guarantees)的保证：`path` 只出现在本地的事件流、日志和报告里。
 

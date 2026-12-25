@@ -26,7 +26,7 @@ keywords: [macleanup privacy, macleanup telemetry, macleanup sync, macleanup dat
 | 状態（完了、スキップ、失敗） | レポート、ログ、実行記録 |
 | macOSのバージョン | アーカイブ |
 
-アカウント自体には、Googleから受け取ったメールアドレスと名前、プラン、1か月の実行回数、保存したショートカットが入ります。バックエンドの提供元であるSupabaseに保存されます。支払いはPolarを通して行われ、Polarはプランと支払いの状態をアプリに伝えます。カード番号がmacleanupに届くことはありません。
+アカウント自体には、Googleから受け取ったメールアドレスと名前、言語、プラン、1か月の実行回数、保存したショートカットが入ります。バックエンドの提供元であるSupabaseに保存されます。支払いはPolarを通して行われ、Polarはプランと支払いの状態をアプリに伝えます。カード番号がmacleanupに届くことはありません。
 
 同じルールは、[JSONイベントストリーム](/reference/json-events#guarantees)の保証でもあります。`path`が現れるのは、ローカルのストリーム、ログ、レポートの中だけです。
 

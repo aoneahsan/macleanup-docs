@@ -33,8 +33,8 @@ An account is optional. Signed in with Google, each run summary syncs **only**:
 | Statuses — completed, skipped, failed | Reports, logs and receipts |
 | macOS version | Archives |
 
-The account itself holds your email address and name from Google, your plan,
-your monthly run count and your saved shortcuts. It is stored with Supabase,
+The account itself holds your email address and name from Google, your
+language, your plan, your monthly run count and your saved shortcuts. It is stored with Supabase,
 the backend provider. Payments go through Polar, which tells the app your plan
 and payment status; the card number never reaches macleanup.
 

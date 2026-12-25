@@ -1,0 +1,16 @@
+/* The language list and its two openers, as approved in the click dummy on 24 December 2026. */
+.globe { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; color: var(--ifm-font-color-base); }
+.globe:hover { background: var(--ifm-color-emphasis-200); }
+.list { width: min(30rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); margin: auto; padding: 1.4rem; border: 1px solid var(--ifm-color-emphasis-300); border-radius: 1rem; background: var(--ifm-background-surface-color); color: var(--ifm-font-color-base); overflow: auto; text-align: start; }
+.list::backdrop { background: rgb(8 24 18 / 0.5); }
+.list header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.title { margin: 0; font-size: 1.5rem; font-weight: 700; }
+.close { width: 2.75rem; height: 2.75rem; border: 1px solid var(--ifm-color-emphasis-300); border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.list ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.list a { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 0.9rem; border: 1px solid var(--ifm-color-emphasis-300); border-radius: 0.6rem; color: inherit; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; line-height: 1.6; text-decoration: none; }
+.list a:hover, .named:hover { background: var(--ml-surface-brand); }
+.list a[aria-current] { border-color: var(--ifm-color-primary); background: var(--ml-surface-brand); font-weight: 700; }
+.list a[aria-current]::after { content: '✓'; }
+.foot { padding: 0 var(--ifm-footer-padding-horizontal) 2rem; background: var(--ifm-footer-background-color); text-align: center; }
+.named { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem; border: 1px solid var(--ifm-footer-link-color); border-radius: 999px; background: transparent; color: var(--ifm-footer-link-color); font: inherit; cursor: pointer; }
+@media (max-width: 380px) { .list ul { grid-template-columns: minmax(0, 1fr); } }

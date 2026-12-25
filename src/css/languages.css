@@ -1,0 +1,29 @@
+/* What each script needs of the page. Latin and Cyrillic keep the manual's own faces; the rest load their own letters. */
+:root:lang(zh-Hans) { --script: 'Noto Sans SC Variable'; }
+:root:lang(ja) { --script: 'Noto Sans JP Variable'; }
+:root:lang(hi) { --script: 'Noto Sans Devanagari Variable'; }
+:root:lang(ar) { --script: 'Noto Sans Arabic Variable'; }
+:root:lang(ur) { --script: 'Noto Nastaliq Urdu Variable'; }
+:root:is(:lang(zh-Hans), :lang(ja), :lang(hi)) { --ifm-font-family-base: 'Inter', system-ui, -apple-system, 'Segoe UI', var(--script), sans-serif; }
+:root:is(:lang(ar), :lang(ur)) { --ifm-font-family-base: 'Names', var(--script), system-ui, -apple-system, 'Segoe UI', sans-serif; }
+
+/* Product names and commands inside Arabic and Urdu keep a plain sans face; the Urdu font's own Latin is a serif. */
+@font-face { font-family: 'Names'; font-weight: 100 599; src: local('Helvetica Neue'), local('Segoe UI'), local('Roboto'), local('Arial'); unicode-range: U+0041-005A, U+0061-007A, U+00C0-024F; }
+@font-face { font-family: 'Names'; font-weight: 600 900; src: local('Helvetica Neue Bold'), local('Segoe UI Bold'), local('Roboto Bold'), local('Arial Bold'); unicode-range: U+0041-005A, U+0061-007A, U+00C0-024F; }
+
+/* Joined and stacked scripts, and scripts without capitals: no letter spacing, no capitals, taller lines. */
+:root:is(:lang(zh-Hans), :lang(ja), :lang(hi), :lang(ar), :lang(ur)) body * { letter-spacing: 0; text-transform: none; }
+:root:is(:lang(hi), :lang(ar)) { --ifm-line-height-base: 1.8; --ifm-heading-line-height: 1.45; }
+:root:lang(ur) { --ifm-line-height-base: 2.2; --ifm-heading-line-height: 1.9; }
+
+/* Commands, paths, keys and the name read left to right in every language. */
+/* The build mirrors left and right for Arabic and Urdu; these two stay as they are. */
+code, kbd, pre, samp, .navbar__title { /*rtl:ignore*/ direction: ltr; unicode-bidi: isolate; }
+[dir='rtl'] :is(pre, .prism-code, .token-line) { /*rtl:ignore*/ text-align: left; }
+/* A sidebar label is cut to its line's height, which stacked letters pass. */
+:root:is(:lang(hi), :lang(ar)) :is(.menu__link, .table-of-contents) { line-height: 1.6; }
+:root:lang(ur) :is(.menu__link, .table-of-contents) { line-height: 2.1; }
+
+/* The globe sits beside the search at every width. */
+.navbar-tools { display: inline-flex; align-items: center; gap: 0.25rem; }
+[dir='rtl'] .navbar__items--right > :last-child { padding-inline-end: 0; }

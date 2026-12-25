@@ -1,0 +1,54 @@
+---
+title: "CCleaner for Mac से macleanup पर आना"
+description: "CCleaner for Mac की कैश और ब्राउज़र सफ़ाई की जगह macleanup के कौन-से सेक्शन लेते हैं, क्या नहीं मिलेगा, जैसे एक जैसी तस्वीरें हटाना, और तारीख वाली तथ्य सूची।"
+topics: [compare, migration]
+keywords: [ccleaner mac alternative, clear browser cache mac command line, ccleaner vs macleanup]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# CCleaner for Mac से आना
+
+CCleaner ब्राउज़िंग इतिहास मिटाने के लिए इस्तेमाल होता हो, तो सबसे पहले यह पढ़ें: macleanup यह नहीं करेगा। उसका ब्राउज़र सेक्शन हर प्रोफ़ाइल के HTTP और कोड कैश साफ़ करता है और इतिहास, लॉगिन, बुकमार्क और एक्सटेंशन को वहीं रहने देता है। एक जैसी तस्वीरें हटाने के बराबर भी यहाँ कुछ नहीं है। जिन्हें ज़्यादातर कैश, अस्थायी फ़ाइलें और अनछुए ऐप हटाने हों, उन्हें हर एक किसी नंबर पर मिलेगा।
+
+## CCleaner के चेकबॉक्स कहाँ गए {/* #where-ccleaners-checkboxes-went */}
+
+| CCleaner for Mac में | macleanup में |
+|---|---|
+| कैश और अस्थायी फ़ाइलें | सेक्शन [5](/reference/sections#section-5--user-caches) और [8](/reference/sections#section-8--temp-files) |
+| ब्राउज़र की सफ़ाई | [सेक्शन 19](/reference/sections#section-19--browser-caches)। Safari के लिए सिर्फ़ सलाह |
+| बड़े या अनछुए ऐप हटाना | [सेक्शन 21](/reference/sections#section-21) |
+| एक जैसी तस्वीरें हटाना | कुछ नहीं |
+| शेड्यूल | [डेस्कटॉप ऐप](/desktop-app/plans) में Pro और Team प्रीव्यू और सुरक्षित सेट के रन शेड्यूल करते हैं |
+
+## सफ़ाई यहाँ लाना {/* #switching-your-cleaning-over */}
+
+1. ब्राउज़र से शुरू करें, क्योंकि यही हिस्सा अलग चलता है। इसके बाद कुछ समय तक पेज धीरे खुलेंगे, और कुछ साइटों से साइन आउट हो सकता है।
+
+   ```bash
+   npx macleanup --only 19 --dry-run
+   ```
+
+2. अब CCleaner की सफ़ाई का बाकी हिस्सा: कैश, लॉग, अस्थायी फ़ाइलें और अपडेट कैश। रद्दी नहीं छुई जाती।
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+3. सॉफ़्टवेयर लिखना आपका काम हो, तो डेवलपर प्रोफ़ाइल का प्रीव्यू भी देखें। सेक्शन 23 उसका हिस्सा है, और वह स्थायी रूप से मिटाता है।
+
+   ```bash
+   npx macleanup --profile dev --dry-run
+   ```
+
+4. ब्राउज़र सेक्शन का असली रन चलाएँ, फिर उसकी रिपोर्ट खोलें।
+
+   ```bash
+   npx macleanup --only 19
+   ```
+
+## CCleaner के प्लान और तथ्य, तारीख के साथ {/* #ccleaners-plans-and-rows-dated */}
+
+CCleaner के Mac वाले पेजों पर लॉग, हटाए गए ऐप के डेटा, डिस्क के नक्शे, नोटराइज़ेशन या Mac App Store, या सोर्स कोड का ज़िक्र नहीं था। वे लाइनें सूची से हटा दी गई हैं; हटाने का मतलब है “लिखा नहीं मिला”, “है नहीं” नहीं।
+
+<RivalFacts slug="ccleaner-mac" hideNotStated />

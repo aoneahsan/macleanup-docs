@@ -1,0 +1,48 @@
+---
+title: "DaisyDisk سے macleanup پر آنا"
+description: "ڈسک کی جگہ کہاں گئی، macleanup کے رپورٹ سیکشن اس کا جواب متن میں کیسے دیتے ہیں، DaisyDisk کے نقشے کے بغیر کیا کمی رہے گی، اور تاریخ والی جدول۔"
+topics: [compare, migration]
+keywords: [daisydisk alternative, mac disk usage report, daisydisk vs macleanup]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# DaisyDisk سے آنا
+
+جو لوگ تصویر دیکھ کر سمجھتے ہیں وہ DaisyDisk رکھیں۔ macleanup میں کوئی نقشہ نہیں، اور اس کی رپورٹیں سادہ متن ہیں۔ اس کے پاس صفائی کے ایسے سیکشن ہیں جنہیں پہلے سے معلوم ہے کہ کیش، لاگ اور ایپس کا بچا ہوا ڈیٹا کہاں ہوتا ہے، اس لیے انہیں آنکھ سے ڈھونڈنا نہیں پڑتا۔ دونوں کے کام الگ ہیں اور دونوں ایک ہی Mac پر آرام سے رہتے ہیں۔
+
+## گول نقشہ (sunburst)، متن میں {/* #the-sunburst-said-in-text */}
+
+| DaisyDisk میں | macleanup میں |
+|---|---|
+| ڈسک کا گول نقشہ (sunburst) | [سیکشن 26](/reference/sections#section-26--disk-usage-report)، فولڈرز کے سائز متن میں |
+| سب سے بڑی فائلیں ڈھونڈنا | [سیکشن 18](/reference/sections#section-18--large-files-report)، `$HOME` میں 500 MB اور اس سے بڑی ہر فائل |
+| اپنی چنی ہوئی بڑی فائل حذف کرنا | [سیکشن 24](/reference/sections#section-24--large-stale-files)، بڑی اور مدت سے نہ چھوئی گئی، Trash میں بھیجی جاتی ہے |
+
+## پوچھیں کہ جگہ کہاں گئی {/* #asking-where-the-space-went */}
+
+1. رپورٹ والے دونوں سیکشن چلائیں۔ ان میں سے کوئی کچھ حذف نہیں کرتا۔
+
+   ```bash
+   npx macleanup --only "18,26"
+   ```
+
+2. `~/.macleanup/reports/` میں تاریخ والی `.txt` فائلیں کھولیں۔ یہی آپ کا نقشہ ہے، لکھا ہوا۔
+
+3. ان بڑی فائلوں کا پری ویو دیکھیں جنہیں چھ مہینے سے نہیں چھوا گیا۔ فائل تبھی گنی جاتی ہے جب اس کی رسائی اور تبدیلی دونوں کی تاریخیں پرانی ہوں، اس لیے جو بڑی فائل پچھلے ہفتے کھولی گئی وہ اس فہرست میں نہیں آتی؛ وہ سیکشن 18 میں نظر آتی ہے۔
+
+   ```bash
+   npx macleanup --only 24 --large-file-size-gb 2 --large-file-days 180 --dry-run
+   ```
+
+4. پھر اس جگہ کا پری ویو دیکھیں جس کا نام نقشہ کبھی نہیں بتاتا: کیش، لاگ اور عارضی فائلیں۔
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+## DaisyDisk کی قیمت اور قطاریں، تاریخ کے ساتھ {/* #daisydisks-price-and-rows-dated */}
+
+DaisyDisk کے صفحے نقشے کے بارے میں ہیں۔ ان پر یہ نہیں لکھا تھا کہ وہ کیش یا لاگ صاف کرتا ہے، ہٹائی گئی ایپس کا ڈیٹا ڈھونڈتا ہے، ایپس ہٹاتا ہے، یا اپنا سورس شائع کرتا ہے، اس لیے یہ قطاریں جدول میں نہیں ہیں۔ یہ ان کے صفحوں کی خاموشی ہے، “نہیں” نہیں۔
+
+<RivalFacts slug="daisydisk" hideNotStated />

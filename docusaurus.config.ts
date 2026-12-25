@@ -4,6 +4,8 @@ import { themes as prismThemes } from 'prism-react-renderer';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import noGlobalHighlighter from './plugins/no-global-highlighter';
+import words, { LOCALE, productLinks, speakerFor } from './plugins/words';
+import { LANGUAGES, languageOf } from './src/words/languages';
 import reactApart from './plugins/react-apart';
 import { createSitemapItems } from './plugins/site-pages';
 import faqSchema from './plugins/faq-schema';
@@ -21,6 +23,14 @@ import { siteGraph } from './src/data/structured-data';
 // This repo is PUBLIC and holds no secrets — every analytics provider below is
 // gated on its own env var, so an absent key skips it and the build still runs.
 // ---------------------------------------------------------------------------
+
+/** This configuration is read once per language; `say` gives its English sentences in that language. */
+const say = speakerFor('config');
+const LANGUAGE = languageOf(LOCALE);
+/** The website's page in this language. */
+const product = (page: string): string => `https://macleanup.aoneahsan.com${LOCALE === 'en' ? page : `/${LOCALE}${page === '/' ? '' : page}`}`;
+/** A place macleanup is released, by its name in this language; the website opens in this language too. */
+const released = (platform: (typeof OTHER_PLATFORMS)[number]) => ({ label: say(platform.name), href: platform.id === 'web' ? product('/') : platform.href });
 
 const SITE_URL = 'https://macleanup-docs.aoneahsan.com';
 
@@ -135,8 +145,7 @@ function readable(theme: PrismTheme): PrismTheme {
 const config: Config = {
   customFields: { pageCount: { id: GA_MEASUREMENT_ID }, release: RELEASE },
   title: 'macleanup',
-  tagline:
-    'A safe-by-default macOS cleanup CLI with 28 targeted sections, confirmation by default, and a dry run that deletes no files.',
+  tagline: say('A safe-by-default macOS cleanup CLI with 28 targeted sections, confirmation by default, and a dry run that deletes no files.'),
   favicon: 'img/favicon.svg',
 
   // Production URL — GitHub Pages on the custom domain macleanup-docs.aoneahsan.com.
@@ -156,7 +165,9 @@ const config: Config = {
 
   i18n: {
     defaultLocale: 'en',
-    locales: ['en'],
+    locales: LANGUAGES.map(({ code }) => code),
+    // Each language is built by itself, and Docusaurus then leaves the prefix out unless the path is given here.
+    localeConfigs: Object.fromEntries(LANGUAGES.map(({ code, name, dir }) => [code, { label: name, direction: dir, htmlLang: code, calendar: 'gregory', baseUrl: code === 'en' ? '/' : `/${code}/` }])),
   },
 
   // Every page is `<route>/index.html`: GitHub Pages then 301s `/x` to `/x/`. With `false` it served `x.html` and
@@ -181,7 +192,7 @@ const config: Config = {
   headTags: [
     {
       tagName: 'meta',
-      attributes: { name: 'application-name', content: 'macleanup Docs' },
+      attributes: { name: 'application-name', content: say('macleanup Docs') },
     },
     {
       tagName: 'meta',
@@ -194,7 +205,7 @@ const config: Config = {
     {
       tagName: 'script',
       attributes: { type: 'application/ld+json' },
-      innerHTML: JSON.stringify(siteGraph(SITE_URL, PKG_VERSION)),
+      innerHTML: JSON.stringify(siteGraph(SITE_URL, PKG_VERSION, LOCALE, say('The manual for macleanup, a macOS cleanup tool with 28 numbered sections, per-section confirmation and a dry run that previews deletion without deleting files.'))),
     },
     // Microsoft Clarity — emitted ONLY when the project id is configured.
     // The tag comes with the reader's first touch, key or scroll, never with the page (owner, 2026-12-21).
@@ -219,6 +230,8 @@ const config: Config = {
           sidebarPath: './sidebars.ts',
           routeBasePath: '/',
           editUrl: 'https://github.com/aoneahsan/macleanup-docs/edit/main/',
+          editLocalizedFiles: true,
+          remarkPlugins: [productLinks],
           showLastUpdateTime: true,
           breadcrumbs: true,
           rehypePlugins: [focusableTables],
@@ -265,7 +278,8 @@ const config: Config = {
           },
         },
         theme: {
-          customCss: './src/css/custom.css',
+          // The letters Latin and Cyrillic faces cannot write are self-hosted, and only that language's pages load them.
+          customCss: ['./src/css/custom.css', './src/css/languages.css', ...(LANGUAGE.face ? [`./node_modules/@fontsource-variable/${LANGUAGE.face}/wght.css`] : [])],
         },
         // Google ignores changefreq and priority, so neither is emitted.
         // lastmod is the day each page's words last changed, and /search stays
@@ -284,6 +298,7 @@ const config: Config = {
 
   // /sitemap, /feed, /feed.xml and the 404 head fix.
   plugins: [
+    words,
     reactApart,
     noGlobalHighlighter,
     './plugins/ecosystem-pages.ts',
@@ -308,7 +323,7 @@ const config: Config = {
         blogRouteBasePath: BLOG_PATH,
         indexPages: true,
         docsRouteBasePath: '/',
-        language: ['en'],
+        language: [...LANGUAGE.search],
         highlightSearchTermsOnTargetPage: true,
         searchResultLimits: 12,
         searchResultContextMaxLength: 60,
@@ -323,8 +338,7 @@ const config: Config = {
       { name: 'yandex-verification', content: 'bfb02722189028cf' },
       {
         name: 'description',
-        content:
-          'Documentation for macleanup — a safe-by-default macOS cleanup CLI with 28 targeted sections, per-section confirmation, and a real --dry-run. Learn exactly what it deletes before you run it.',
+        content: say('Documentation for macleanup — a safe-by-default macOS cleanup CLI with 28 targeted sections, per-section confirmation, and a real --dry-run. Learn exactly what it deletes before you run it.'),
       },
       {
         name: 'keywords',
@@ -341,8 +355,7 @@ const config: Config = {
       { name: 'twitter:creator', content: '@aoneahsan' },
       { name: 'twitter:site', content: '@aoneahsan' },
       { property: 'og:type', content: 'website' },
-      { property: 'og:site_name', content: 'macleanup Docs' },
-      { property: 'og:locale', content: 'en_US' },
+      { property: 'og:site_name', content: say('macleanup Docs') },
       { property: 'og:image:width', content: '1200' },
       { property: 'og:image:height', content: '630' },
       { property: 'article:author', content: 'Ahsan Mahmood' },
@@ -361,7 +374,7 @@ const config: Config = {
     navbar: {
       title: 'macleanup',
       logo: {
-        alt: 'macleanup logo',
+        alt: say('macleanup logo'),
         src: 'img/logo.svg',
         srcDark: 'img/logo.svg',
         width: 32,
@@ -372,23 +385,23 @@ const config: Config = {
           type: 'docSidebar',
           sidebarId: 'mainSidebar',
           position: 'left',
-          label: 'Docs',
+          label: say('Docs'),
         },
         {
           to: '/before-you-run/what-gets-deleted',
-          label: 'What it deletes',
+          label: say('What it deletes'),
           position: 'left',
         },
-        { to: '/reference/cli', label: 'CLI', position: 'left' },
-        { to: '/faq', label: 'FAQ', position: 'left' },
-        ...(HAS_POSTS ? [{ to: BLOG_PATH, label: 'Blog', position: 'left' as const }] : []),
+        { to: '/reference/cli', label: say('CLI'), position: 'left' },
+        { to: '/faq', label: say('FAQ'), position: 'left' },
+        ...(HAS_POSTS ? [{ to: BLOG_PATH, label: say('Blog'), position: 'left' as const }] : []),
         {
           type: 'dropdown',
-          label: 'Get macleanup',
+          label: say('Get macleanup'),
           position: 'right',
           items: [
-            ...OTHER_PLATFORMS.map((platform) => ({ label: platform.name, href: platform.href })),
-            { label: 'All apps', to: '/apps' },
+            ...OTHER_PLATFORMS.map(released),
+            { label: say('All apps'), to: '/apps' },
           ],
         },
         {
@@ -407,68 +420,68 @@ const config: Config = {
       style: 'dark',
       links: [
         {
-          title: 'Get macleanup',
+          title: say('Get macleanup'),
           items: [
-            ...OTHER_PLATFORMS.map((platform) => ({ label: platform.name, href: platform.href })),
-            { label: 'Download page', href: 'https://macleanup.aoneahsan.com/download' },
-            { label: 'Pricing', href: 'https://macleanup.aoneahsan.com/pricing' },
-            { label: 'All apps', to: '/apps' },
+            ...OTHER_PLATFORMS.map(released),
+            { label: say('Download page'), href: product('/download') },
+            { label: say('Pricing'), href: product('/pricing') },
+            { label: say('All apps'), to: '/apps' },
           ],
         },
         {
-          title: 'Before you run',
+          title: say('Before you run'),
           items: [
-            { label: 'What gets deleted', to: '/before-you-run/what-gets-deleted' },
-            { label: 'Preview with --dry-run', to: '/before-you-run/dry-run' },
-            { label: 'Safety model', to: '/before-you-run/safety-model' },
+            { label: say('What gets deleted'), to: '/before-you-run/what-gets-deleted' },
+            { label: say('Preview with --dry-run'), to: '/before-you-run/dry-run' },
+            { label: say('Safety model'), to: '/before-you-run/safety-model' },
           ],
         },
         {
-          title: 'Documentation',
+          title: say('Documentation'),
           items: [
-            { label: 'Introduction', to: '/intro' },
-            { label: 'Installation', to: '/getting-started/installation' },
-            { label: 'CLI reference', to: '/reference/cli' },
-            { label: 'The 28 sections', to: '/reference/sections' },
+            { label: say('Introduction'), to: '/intro' },
+            { label: say('Installation'), to: '/getting-started/installation' },
+            { label: say('CLI reference'), to: '/reference/cli' },
+            { label: say('The 28 sections'), to: '/reference/sections' },
           ],
         },
         {
-          title: 'Help',
+          title: say('Help'),
           items: [
-            { label: 'Recipes', to: '/recipes' },
-            { label: 'Troubleshooting', to: '/troubleshooting' },
-            { label: 'Recovery', to: '/recovery' },
-            { label: 'FAQ', to: '/faq' },
+            { label: say('Recipes'), to: '/recipes' },
+            { label: say('Troubleshooting'), to: '/troubleshooting' },
+            { label: say('Recovery'), to: '/recovery' },
+            { label: say('FAQ'), to: '/faq' },
           ],
         },
         {
-          title: 'Project',
+          title: say('Project'),
           items: [
-            { label: 'Source (GitHub)', href: 'https://github.com/aoneahsan/macleanup' },
-            { label: 'npm package', href: 'https://www.npmjs.com/package/macleanup' },
-            { label: 'Report an issue', href: 'https://github.com/aoneahsan/macleanup/issues' },
-            { label: 'About and contact', to: '/about-the-author' },
-            { label: 'About the developer', to: '/about-developer' },
-            { label: 'The macleanup project page', href: 'https://aoneahsan.com/projects/com.aoneahsan.macleanup' },
+            { label: say('Source (GitHub)'), href: 'https://github.com/aoneahsan/macleanup' },
+            { label: say('npm package'), href: 'https://www.npmjs.com/package/macleanup' },
+            { label: say('Report an issue'), href: 'https://github.com/aoneahsan/macleanup/issues' },
+            { label: say('About and contact'), to: '/about-the-author' },
+            { label: say('About the developer'), to: '/about-developer' },
+            { label: say('The macleanup project page'), href: 'https://aoneahsan.com/projects/com.aoneahsan.macleanup' },
           ],
         },
         {
-          title: 'Find everything',
+          title: say('Find everything'),
           items: [
-            ...(HAS_POSTS ? [{ label: 'Blog', to: BLOG_PATH }] : []),
-            { label: 'Sitemap', to: '/sitemap' },
-            { label: 'Moving to macleanup', to: '/compare' },
-            { label: 'Release feed', to: '/feed' },
-            { label: 'More apps by Ahsan Mahmood', to: '/ecosystem' },
+            ...(HAS_POSTS ? [{ label: say('Blog'), to: BLOG_PATH }] : []),
+            { label: say('Sitemap'), to: '/sitemap' },
+            { label: say('Moving to macleanup'), to: '/compare' },
+            { label: say('Release feed'), to: '/feed' },
+            { label: say('More apps by Ahsan Mahmood'), to: '/ecosystem' },
             // feed.xml is written after the build, where the link checker
             // cannot see it, so it is linked by its absolute URL.
-            { label: 'RSS (feed.xml)', href: `${SITE_URL}/feed.xml` },
-            { label: 'llms.txt', href: `${SITE_URL}/llms.txt` },
+            { label: say('RSS (feed.xml)'), href: `${SITE_URL}/feed.xml` },
+            { label: say('llms.txt'), href: `${SITE_URL}/llms.txt` },
           ],
         },
       ],
       // The about-developer standard: the credit line, and the copyright belongs to the product.
-      copyright: `macleanup — developed with love by the <a href="https://zaions.com/">Zaions</a> team · © ${new Date().getFullYear()} macleanup · MIT-licensed, with no warranty.`,
+      copyright: `${say('macleanup — developed with love by the <1>Zaions</1> team').replace('<1>', '<a href="https://zaions.com/">').replace('</1>', '</a>')} · © ${new Date().getFullYear()} macleanup · ${say('MIT-licensed, with no warranty.')}`,
     },
     prism: {
       theme: readable(prismThemes.github),

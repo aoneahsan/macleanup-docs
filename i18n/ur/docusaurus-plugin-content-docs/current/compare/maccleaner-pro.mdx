@@ -1,0 +1,48 @@
+---
+title: "MacCleaner Pro سے macleanup پر آنا"
+description: "MacCleaner Pro کے ٹول macleanup کے کن سیکشنز کے برابر ہیں، کس کا متبادل نہیں، جیسے ڈپلیکیٹ فائلیں اور میموری کی صفائی، اور تاریخ والی جدول۔"
+topics: [compare, migration]
+keywords: [maccleaner pro alternative, nektony alternative, mac cache log cleaner free]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# MacCleaner Pro سے آنا
+
+MacCleaner Pro ایک پیکیج میں چھ ایپس ہیں؛ macleanup‏ 28 سیکشنز والا ایک اسکرپٹ ہے۔ ڈپلیکیٹ فائلوں کی تلاش، میموری کی صفائی یا ڈسک کا نقشہ آپ کے استعمال میں ہے تو یہ MacCleaner Pro ہی میں رہیں گے۔ کیش، لاگ، ایپ ہٹانے اور بچے ہوئے ڈیٹا کی صفائی، ہر ایک کا یہاں ایک سیکشن نمبر ہے۔
+
+## چھ ایپس، سیکشن کے حساب سے {/* #the-six-apps-mapped-to-sections */}
+
+| MacCleaner Pro میں | macleanup میں |
+|---|---|
+| کیش اور لاگ صاف کرنا | `--profile cache-only` |
+| App Cleaner & Uninstaller | [سیکشن 21](/reference/sections#section-21) |
+| ایپس کا بچا ہوا ڈیٹا | [سیکشن 12](/reference/sections#section-12--orphaned-app-data) |
+| ڈسک کی جگہ کا تجزیہ | [سیکشن 26](/reference/sections#section-26--disk-usage-report)، متن میں |
+| ڈپلیکیٹ فائلوں کی تلاش، میموری کی صفائی | کچھ نہیں |
+
+## چلانے سے پہلے پڑھنا {/* #reading-before-running */}
+
+1. اسکرپٹ کو کچھ بھی حذف کرنے دینے سے پہلے اسے پڑھیں۔ وہ [سب کے لیے کھلا ہے](https://github.com/aoneahsan/macleanup)، اور [Node کے بغیر والی کاپی](/getting-started/installation#method-3--direct-git-checkout-no-node-required) اسے سیدھا کلون سے چلاتی ہے۔
+
+2. کیش والے پروفائل کا پری ویو دیکھیں، یعنی سیکشن `3, 5, 6, 7, 9, 19`۔
+
+   ```bash
+   npx macleanup --profile cache-only --dry-run
+   ```
+
+3. audit پروفائل کا پری ویو دیکھیں: بچا ہوا ڈیٹا، بے کار ایپس اور فولڈرز کے سائز ایک ہی فہرست میں۔
+
+   ```bash
+   npx macleanup --profile audit --dry-run
+   ```
+
+4. سیکشن 26 صرف رپورٹ دیتا ہے، اس لیے اس کا اصل رن فوراً چلانا محفوظ ہے۔
+
+   ```bash
+   npx macleanup --only 26
+   ```
+
+## MacCleaner Pro کی قطاریں، تاریخ کے ساتھ {/* #maccleaner-pros-rows-dated */}
+
+<RivalFacts slug="maccleaner-pro" />

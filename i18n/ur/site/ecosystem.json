@@ -1,0 +1,19 @@
+{
+  "Grid": "گرڈ",
+  "List": "فہرست",
+  "Table": "ٹیبل",
+  "Product": "پروڈکٹ",
+  "Runs on": "کہاں چلتا ہے",
+  "Links": "لنکس",
+  "More apps by Ahsan Mahmood": "Ahsan Mahmood کی دوسری ایپس",
+  "{count} other apps and packages from the maker of macleanup: linux-cleanup and windowsweep for Linux and Windows, developer packages, and Android and web apps.": "macleanup بنانے والے کی {count} دوسری ایپس اور پیکیج: Linux اور Windows کے لیے linux-cleanup اور windowsweep، ڈیولپر پیکیج، اور Android اور ویب ایپس۔",
+  "Other apps by the maker of macleanup": "macleanup بنانے والے کی دوسری ایپس",
+  "macleanup is written by <1>Ahsan Mahmood</1>, who publishes his products under <2>Zaions</2>. If you read these docs to clean a Mac, linux-cleanup and windowsweep do the same job on Linux and Windows, with the same dry run before anything is removed. The others solve unrelated problems; each line says how that app does its work.": "macleanup کو <1>Ahsan Mahmood</1> لکھتے ہیں، جو اپنی پروڈکٹس <2>Zaions</2> کے نام سے شائع کرتے ہیں۔ اگر یہ دستاویزات Mac صاف کرنے کے لیے پڑھی جا رہی ہیں، تو linux-cleanup اور windowsweep یہی کام Linux اور Windows پر کرتے ہیں، کچھ ہٹنے سے پہلے اسی ڈرائی رن کے ساتھ۔ باقی ایپس دوسرے مسئلے حل کرتی ہیں؛ ہر سطر بتاتی ہے کہ وہ ایپ اپنا کام کیسے کرتی ہے۔",
+  "Show the products as": "پروڈکٹس ایسے دکھائیں",
+  "Back to the manual: <1>preview a run with --dry-run</1>, or <2>the documentation home</2>.": "واپس گائیڈ پر: <1>‎--dry-run‎ سے رن کا پری ویو</1>، یا <2>دستاویزات کا ہوم</2>۔",
+  "All products from Zaions": "Zaions کی سبھی پروڈکٹس",
+  "Runs on: {systems}.": "کہاں چلتا ہے: {systems}۔",
+  "Visit {name}": "{name} پر جائیں",
+  "Read his documentation": "ان کی دستاویزات پڑھیں",
+  "Read its documentation": "اس کی دستاویزات پڑھیں"
+}

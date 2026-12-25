@@ -1,0 +1,50 @@
+---
+title: "Sensei سے macleanup پر آنا"
+description: "Sensei کے صفائی والے ٹیب اور اَن انسٹالر کی جگہ macleanup میں کیا استعمال کریں، نگرانی Sensei ہی میں کیوں رہے گی، اور قیمتوں کی تاریخ والی جدول۔"
+topics: [compare, migration]
+keywords: [sensei mac alternative, sensei vs macleanup, mac cache and log cleaner]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Sensei سے آنا
+
+کیا Sensei مینیو بار کے گیج، ڈرائیو کی صحت یا بینچ مارک کے لیے خریدا تھا؟ تو اسے رکھیں؛ macleanup میں نہ مانیٹر ہیں، نہ S.M.A.R.T. کی ریڈنگ، نہ بینچ مارک۔ یہ Sensei کے صفائی والے ٹیب اور اس کے اَن انسٹالر کا کام سنبھال سکتا ہے، اور ہر رن کے بعد بتاتا ہے کہ اس نے کیا بھیجا یا ہٹایا۔
+
+## صفائی والا ٹیب، سیکشن بہ سیکشن {/* #the-cleaning-tab-section-by-section */}
+
+| Sensei میں | macleanup میں |
+|---|---|
+| پرانے کیش اور سسٹم لاگ | سیکشن [5](/reference/sections#section-5--user-caches)، [6](/reference/sections#section-6) اور [7](/reference/sections#section-7--logs) |
+| بڑے ڈاؤن لوڈ | [سیکشن 18](/reference/sections#section-18--large-files-report)، رپورٹ کی شکل میں |
+| انسٹالیشن کی بچی ہوئی فائلیں | [سیکشن 15](/reference/sections#section-15--installer-leftovers-report)، رپورٹ کی شکل میں |
+| اَن انسٹالر | [سیکشن 21](/reference/sections#section-21) |
+| CPU،‏ GPU، بیٹری اور درجۂ حرارت کے مانیٹر | [سیکشن 0](/reference/sections#section-0--system-health-and-process-monitor) متن میں ایک وقت کی تصویر ہے، مانیٹر نہیں |
+
+## صفائی یہاں، گیج وہیں {/* #handing-over-the-cleaning-keeping-the-gauges */}
+
+1. تین رپورٹوں سے شروع کریں۔ وہ فائلیں لکھتی ہیں اور کچھ حذف نہیں کرتیں۔
+
+   ```bash
+   npx macleanup --only "0,15,18"
+   ```
+
+2. محفوظ سیٹ کا پری ویو دیکھیں۔ یہ کبھی کوئی گہرا سیکشن نہیں چنتا۔
+
+   ```bash
+   npx macleanup --dry-run --all
+   ```
+
+3. لاگ الگ سے صاف کریں۔ سسٹم لاگ والے آدھے حصے کو sudo چاہیے؛ `--no-sudo` لگائیں تو وہ حصہ ادھورا چلنے کے بجائے پورا چھوڑ دیا جاتا ہے۔
+
+   ```bash
+   npx macleanup --only 7 --no-sudo
+   ```
+
+4. سیشن کا خلاصہ کھولیں۔ جن کی کوشش ہوئی، جو مکمل ہوئے، چھوڑ دیے گئے اور ناکام رہے، سب کی گنتی الگ ہے: [رپورٹیں اور لاگ](/reference/reports-and-logs)۔
+
+## Sensei کی قیمتیں اور قطاریں، تاریخ کے ساتھ {/* #senseis-prices-and-rows-dated */}
+
+Sensei کے صفحوں پر ہٹائی گئی ایپس کے ڈیٹا، ڈسک کے نقشے، مفت استعمال کی صورت، نوٹرائزیشن یا Mac App Store، یا اس کے سورس کے بارے میں کچھ نہیں تھا۔ ہم نے اندازہ لگانے کے بجائے یہ قطاریں چھوڑ دیں؛ نیچے ان کا نہ ہونا “نہیں” نہیں ہے۔
+
+<RivalFacts slug="sensei" hideNotStated />

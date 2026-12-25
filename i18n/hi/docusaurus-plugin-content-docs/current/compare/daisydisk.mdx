@@ -1,0 +1,48 @@
+---
+title: "DaisyDisk से macleanup पर आना"
+description: "आपकी डिस्क कहाँ गई, इसका जवाब macleanup की रिपोर्ट टेक्स्ट में कैसे देती हैं, DaisyDisk के नक्शे के बिना क्या छूटता है, और तारीख वाली तथ्य सूची।"
+topics: [compare, migration]
+keywords: [daisydisk alternative, mac disk usage report, daisydisk vs macleanup]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# DaisyDisk से आना
+
+जिन्हें तस्वीर देखकर समझ आता है, वे DaisyDisk रखें। macleanup में कोई नक्शा नहीं है, और उसकी रिपोर्ट सादा टेक्स्ट हैं। उसमें ऐसे सफ़ाई सेक्शन हैं जिन्हें पहले से पता है कि कैश, लॉग और ऐप के अवशेष कहाँ रहते हैं, इसलिए उन्हें आँख से नहीं खोजना पड़ता। दोनों अलग काम करते हैं और एक ही Mac पर आराम से साथ रहते हैं।
+
+## गोल नक्शा, टेक्स्ट में {/* #the-sunburst-said-in-text */}
+
+| DaisyDisk में | macleanup में |
+|---|---|
+| डिस्क का गोल घेरों वाला नक्शा | [सेक्शन 26](/reference/sections#section-26--disk-usage-report), फ़ोल्डर के साइज़ टेक्स्ट में |
+| सबसे बड़ी फ़ाइलें देखना | [सेक्शन 18](/reference/sections#section-18--large-files-report), `$HOME` में 500 MB से ऊपर की हर चीज़ |
+| अपनी चुनी बड़ी फ़ाइल मिटाना | [सेक्शन 24](/reference/sections#section-24--large-stale-files), बड़ी और अनछुई, रद्दी में भेजी जाती है |
+
+## पूछें कि जगह कहाँ गई {/* #asking-where-the-space-went */}
+
+1. रिपोर्ट वाले दोनों सेक्शन चलाएँ। कोई भी कुछ नहीं मिटाता।
+
+   ```bash
+   npx macleanup --only "18,26"
+   ```
+
+2. `~/.macleanup/reports/` में तारीख वाली `.txt` फ़ाइलें खोलें। यही आपका नक्शा है, लिखा हुआ।
+
+3. उन बड़ी फ़ाइलों का प्रीव्यू देखें जो छह महीने से नहीं छुई गईं। फ़ाइल तभी गिनी जाती है जब उसके ऐक्सेस और बदलाव दोनों की तारीखें पुरानी हों, इसलिए पिछले हफ़्ते खोली गई बड़ी फ़ाइल इस सूची में नहीं आती; वह सेक्शन 18 में दिखती है।
+
+   ```bash
+   npx macleanup --only 24 --large-file-size-gb 2 --large-file-days 180 --dry-run
+   ```
+
+4. फिर उस जगह का प्रीव्यू देखें जिस पर नक्शा कभी नाम नहीं लिखता: कैश, लॉग और अस्थायी फ़ाइलें।
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+## DaisyDisk की कीमत और तथ्य, तारीख के साथ {/* #daisydisks-price-and-rows-dated */}
+
+DaisyDisk के पेज नक्शे के बारे में हैं। उन पर यह नहीं लिखा था कि वह कैश या लॉग साफ़ करता है, हटाए गए ऐप का डेटा खोजता है, ऐप अनइंस्टॉल करता है या अपना सोर्स प्रकाशित करता है, इसलिए वे लाइनें सूची में नहीं हैं। यह उनके पेजों की चुप्पी है, “नहीं” नहीं।
+
+<RivalFacts slug="daisydisk" hideNotStated />

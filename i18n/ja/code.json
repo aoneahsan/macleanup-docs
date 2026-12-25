@@ -1,0 +1,62 @@
+{
+  "releaseGate.block.title": {
+    "message": "このドキュメントには新しいバージョンが必要です"
+  },
+  "releaseGate.block.since": {
+    "message": "前回のアクセス以降、このサイトではこのバージョンが必須になりました。"
+  },
+  "releaseGate.block.versions": {
+    "message": "現在 {running} · 必要 {version}"
+  },
+  "releaseGate.update": {
+    "message": "今すぐ更新"
+  },
+  "releaseGate.block.note": {
+    "message": "ページは新しいバージョンで再読み込みされます。ここで選んだ内容は失われません。"
+  },
+  "releaseGate.notice": {
+    "message": "このドキュメントの新しいバージョン（{version}）が公開されました。次回のアクセスから必須になります。"
+  },
+  "releaseGate.later": {
+    "message": "あとで"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "「{query}」の検索結果"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "ドキュメントを検索"
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "すべて"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "{count} 件のドキュメントが見つかりました"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "ドキュメントが見つかりませんでした"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "結果なし"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "「{context}」以外の結果をすべて見る"
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "「{context}」の結果をすべて見る"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "すべての結果を見る"
+  },
+  "theme.SearchBar.label": {
+    "message": "検索"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "（新しいタブで開きます）"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "ドロップダウンを開く"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "ドロップダウンを閉じる"
+  }
+}

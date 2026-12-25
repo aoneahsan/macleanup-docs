@@ -23,8 +23,8 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start --port 5964 --host 0.0.0.0",
-    "build": "NODE_OPTIONS=--no-experimental-webstorage docusaurus build && node seo/finish.mjs build docs && yarn seo:contract",
-    "seo:contract": "node plugins/seo-contract.mts",
+    "build": "NODE_OPTIONS=--no-experimental-webstorage node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON plugins/build.mts && node seo/finish.mjs build docs && yarn seo:contract",
+    "seo:contract": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON plugins/seo-contract.mts",
     "swizzle": "docusaurus swizzle",
     "clear": "docusaurus clear",
     "serve": "docusaurus serve --port 5965",
@@ -40,6 +40,11 @@
     "@docusaurus/theme-common": "^3.10.2",
     "@docusaurus/theme-mermaid": "^3.10.2",
     "@easyops-cn/docusaurus-search-local": "^0.55.3",
+    "@fontsource-variable/noto-nastaliq-urdu": "^5.3.1",
+    "@fontsource-variable/noto-sans-arabic": "^5.3.1",
+    "@fontsource-variable/noto-sans-devanagari": "^5.3.2",
+    "@fontsource-variable/noto-sans-jp": "^5.3.2",
+    "@fontsource-variable/noto-sans-sc": "^5.3.2",
     "@mdx-js/react": "^3.1.1",
     "@supabase/realtime-js": "^2.121.0",
     "clsx": "^2.1.1",
@@ -68,5 +73,8 @@
       "last 5 safari version"
     ]
   },
-  "packageManager": "yarn@4.17.1"
+  "packageManager": "yarn@4.17.1",
+  "resolutions": {
+    "lunr-languages@npm:^1.4.0": "patch:lunr-languages@npm%3A1.20.0#~/.yarn/patches/lunr-languages-npm-1.20.0-ae51fc2aa1.patch"
+  }
 }

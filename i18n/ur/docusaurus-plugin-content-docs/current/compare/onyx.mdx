@@ -1,0 +1,52 @@
+---
+title: "OnyX سے macleanup پر آنا"
+description: "OnyX کی کیش صفائی اور دیکھ بھال macleanup کے کن سیکشنز میں ہے، کیا OnyX ہی میں رہے گا، جیسے چھپی ہوئی سیٹنگز، اور OnyX کی تاریخ والی جدول۔"
+topics: [compare, migration]
+keywords: [onyx alternative mac, onyx vs macleanup, mac maintenance command line]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# OnyX سے آنا
+
+OnyX ہر macOS ورژن کے لیے الگ بلڈ دیتا ہے۔ macleanup‏ macOS 11 اور نئے کے لیے ایک ہی اسکرپٹ ہے۔ اگر OnyX‏ Finder،‏ Dock اور Safari کی چھپی ہوئی سیٹنگز کے لیے، یا سسٹم فائلوں کی جانچ کے لیے کھولا جاتا ہے، تو اسے رکھیں: ان میں سے یہاں کچھ نہیں۔ جو حصہ منتقل ہوتا ہے وہ اس کے صفائی کے کام ہیں، اور ہر ایک کا سیکشن نمبر ہے۔
+
+## OnyX کے ٹیب، سیکشنز کی فہرست کے سامنے {/* #onyxs-tabs-against-the-section-list */}
+
+| OnyX میں | macleanup میں |
+|---|---|
+| کیش حذف کرنا | سیکشن [5](/reference/sections#section-5--user-caches)، [6](/reference/sections#section-6)، [19](/reference/sections#section-19--browser-caches) اور [27](/reference/sections#section-27--macos-ui-maintenance) |
+| ایپلیکیشنز ہٹانا | [سیکشن 21](/reference/sections#section-21)، مقررہ دنوں سے بے کار ایپس |
+| دیکھ بھال کے کام | [سیکشن 13](/reference/sections#section-13--system-maintenance-periodic)،‏ `periodic` چلاتا ہے اور اسے sudo چاہیے |
+| Finder،‏ Dock اور Safari کی چھپی ہوئی سیٹنگز | کچھ نہیں |
+| سسٹم فائلوں کی جانچ، ڈیٹابیس دوبارہ بنانا | کچھ نہیں |
+
+## OnyX والا معمول یہاں بنانا {/* #rebuilding-your-onyx-routine */}
+
+1. کیش کی ہر تہہ کا پری ویو ایک ہی پروفائل میں دیکھیں۔ لاگ بھی ساتھ آتے ہیں۔
+
+   ```bash
+   npx macleanup --profile cache-only --dry-run
+   ```
+
+2. ایڈمن پاس ورڈ پاس نہیں؟ سیکشن 6 کو sudo چاہیے، اور `--no-sudo` کے ساتھ وہ آدھا چلنے کے بجائے پورا چھوڑ دیا جاتا ہے۔
+
+   ```bash
+   npx macleanup --profile cache-only --no-sudo --dry-run
+   ```
+
+3. وہ چیز ڈھونڈیں جو OnyX کبھی نہیں دکھاتا: ہٹائی گئی ایپس کا ڈیٹا۔
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+4. جس ایک سیکشن پر سب سے زیادہ بھروسا ہو اسے چنیں، اکیلا چلائیں، اور جواب دینے سے پہلے اس کا سوال پڑھیں۔
+
+   ```bash
+   npx macleanup --only 7
+   ```
+
+## OnyX، جیسا اس کے صفحوں پر لکھا تھا {/* #onyx-as-its-pages-described-it */}
+
+<RivalFacts slug="onyx" />

@@ -16,9 +16,11 @@ const PRODUCT = 'https://macleanup.aoneahsan.com';
  *
  * @param siteUrl - this docs host, without a trailing slash
  * @param version - the documented CLI version
+ * @param language - the language of this build's pages
+ * @param description - this documentation's one-sentence description, in that language
  * @returns the JSON-LD object for a `<script type="application/ld+json">` head tag
  */
-export function siteGraph(siteUrl: string, version: string): Record<string, unknown> {
+export function siteGraph(siteUrl: string, version: string, language: string, description: string): Record<string, unknown> {
   const monthly = (price: string, unitText: string) => ({
     '@type': 'UnitPriceSpecification', price, priceCurrency: 'USD', billingDuration: 'P1M', unitText,
   });
@@ -58,9 +60,8 @@ export function siteGraph(siteUrl: string, version: string): Record<string, unkn
         '@id': `${siteUrl}/#website`,
         name: 'macleanup documentation',
         url: `${siteUrl}/`,
-        inLanguage: 'en',
-        description:
-          'The manual for macleanup, a macOS cleanup tool with 28 numbered sections, per-section confirmation and a dry run that previews deletion without deleting files.',
+        inLanguage: language,
+        description,
         author: { '@id': PERSON_ID },
         publisher: { '@id': ZAIONS_ID },
         about: { '@id': `${PRODUCT}/#app` },

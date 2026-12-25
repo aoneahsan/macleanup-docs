@@ -1,0 +1,56 @@
+---
+title: "CleanMyMac سے macleanup پر آنا"
+description: "CleanMyMac جو صاف کرتا ہے وہ macleanup کے کن سیکشنز میں ہے، پہلے چلانے والی پری ویو کمانڈز، macleanup کیا نہیں کرتا، اور تاریخ والی جدول۔"
+topics: [compare, migration]
+keywords: [cleanmymac alternative, move from cleanmymac, cleanmymac free alternative]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# CleanMyMac سے آنا
+
+CleanMyMac ایک ہی ونڈو میں آپ کی طرف سے فیصلہ کرتا ہے، اور میلویئر بھی اسکین کرتا ہے، آپ کا سافٹ ویئر اپ ڈیٹ کرتا ہے اور کارکردگی بہتر کرتا ہے۔ یہ چیزیں آپ کے استعمال میں ہیں تو اسی پر رہیں۔ macleanup صرف صفائی کرتا ہے: پاتھ کی فہرست دکھاتا ہے اور سیکشن بہ سیکشن پوچھتا ہے۔
+
+آج ہی فیصلہ کرنا ضروری نہیں۔ اسے آزماتے ہوئے CleanMyMac انسٹال رہنے دیں؛ نیچے کی کوئی چیز اسے نہیں چھوتی۔
+
+## CleanMyMac کے ماڈیول، سیکشن نمبر کے حساب سے {/* #cleanmymacs-modules-by-section-number */}
+
+| CleanMyMac میں | macleanup میں |
+|---|---|
+| پرانے کیش اور لاگ | [سیکشن 5 اور 7](/reference/sections#section-5--user-caches)، یا `--profile minimal` |
+| Xcode کی فالتو فائلیں | [سیکشن 1](/reference/sections#section-1--xcode-caches-deriveddata-simulators) |
+| بچے ہوئے ڈیٹا سمیت ایپ ہٹانا | بے کار ایپس کے لیے [سیکشن 21](/reference/sections#section-21) |
+| جا چکی ایپس کا بچا ہوا ڈیٹا | [سیکشن 12](/reference/sections#section-12--orphaned-app-data) |
+| میلویئر اسکین، سافٹ ویئر اپ ڈیٹ، کارکردگی کے ٹول | کچھ نہیں۔ macleanup صرف صفائی کرتا ہے |
+
+## پہلا ہفتہ، دونوں انسٹال رکھتے ہوئے {/* #a-first-week-with-both-installed */}
+
+1. سیکشنز کی فہرست دیکھیں۔ یہاں سے آگے انتخاب نمبر سے ہوتا ہے۔
+
+   ```bash
+   npx macleanup --list
+   ```
+
+2. ہفتے کی صفائی کا پری ویو دیکھیں؛ یہ وہی پروفائل ہے جس کا ذکر کیش اور لاگ والی قطار میں ہے۔ یہ Trash کو نہیں چھیڑتا۔
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+3. وہ پاتھ پڑھ لینے کے بعد دیکھیں کہ حذف کی گئی ایپس کیا چھوڑ گئیں۔
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+4. پہلے اصل رن سے پہلے [پری ویو کی حدیں](/before-you-run/dry-run#the-honest-limits-of-a-preview) پڑھیں۔ سیکشن 5،‏ `~/Library/Caches` صاف کرتا ہے، جسے macOS اور آپ کی ایپس پھر بھر دیتی ہیں۔ پھر اسے اکیلا چلائیں؛ رپورٹ `~/.macleanup/reports/` میں آتی ہے۔
+
+   ```bash
+   npx macleanup --only 5
+   ```
+
+5. ونڈو کی کمی محسوس ہوتی ہے؟ [ڈیسک ٹاپ ایپ](/desktop-app/overview) وہی اسکرپٹ چلاتی ہے۔ اس کے [پلان](/desktop-app/plans) صرف اصل رن گنتے ہیں؛ پری ویو مفت رہتے ہیں۔
+
+## CleanMyMac کی قیمتیں اور قطاریں، جیسی ہمیں ملیں {/* #cleanmymacs-prices-and-rows-as-we-found-them */}
+
+<RivalFacts slug="cleanmymac" />

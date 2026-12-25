@@ -1,0 +1,53 @@
+{
+  "releaseGate.block.title": {
+    "message": "ان دستاویزات کا نیا ورژن ضروری ہے"
+  },
+  "releaseGate.block.since": {
+    "message": "آپ کی پچھلی آمد کے بعد سائٹ کا یہ ورژن ضروری ہو گیا ہے۔"
+  },
+  "releaseGate.block.versions": {
+    "message": "آپ کا ورژن {running} · ضروری ورژن {version}"
+  },
+  "releaseGate.update": {
+    "message": "ابھی اپ ڈیٹ کریں"
+  },
+  "releaseGate.block.note": {
+    "message": "صفحہ نئے ورژن کے ساتھ دوبارہ لوڈ ہوتا ہے۔ یہاں آپ کا کیا ہوا کوئی انتخاب ضائع نہیں ہوتا۔"
+  },
+  "releaseGate.notice": {
+    "message": "ان دستاویزات کا نیا ورژن ({version}) آ گیا ہے۔ آپ کی اگلی آمد سے یہ ضروری ہو گا۔"
+  },
+  "releaseGate.later": {
+    "message": "بعد میں"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "”{query}“ کے لیے تلاش کے نتائج"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "دستاویزات میں تلاش کریں"
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "ہر جگہ"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "1 دستاویز ملی|{count} دستاویزات ملیں"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "کوئی دستاویز نہیں ملی"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "کوئی نتیجہ نہیں"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "”{context}“ سے باہر کے تمام نتائج دیکھیں"
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "”{context}“ کے تمام نتائج دیکھیں"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "تمام نتائج دیکھیں"
+  },
+  "theme.SearchBar.label": {
+    "message": "تلاش کریں"
+  }
+}

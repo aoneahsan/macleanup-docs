@@ -1,0 +1,53 @@
+{
+  "releaseGate.block.title": {
+    "message": "Esta documentación necesita su versión más reciente"
+  },
+  "releaseGate.block.since": {
+    "message": "Esta versión del sitio es obligatoria desde tu última visita."
+  },
+  "releaseGate.block.versions": {
+    "message": "Tienes {running} · se requiere {version}"
+  },
+  "releaseGate.update": {
+    "message": "Actualizar ahora"
+  },
+  "releaseGate.block.note": {
+    "message": "La página se vuelve a cargar con la versión nueva. Nada de lo que elegiste aquí se pierde."
+  },
+  "releaseGate.notice": {
+    "message": "Hay una versión nueva de esta documentación ({version}). Será obligatoria a partir de tu próxima visita."
+  },
+  "releaseGate.later": {
+    "message": "Más tarde"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "Resultados de búsqueda para «{query}»"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "Buscar en la documentación"
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "En todas partes"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "1 documento encontrado|{count} documentos encontrados|{count} documentos encontrados"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "No se encontraron documentos"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "Sin resultados"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "Ver todos los resultados fuera de «{context}»"
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "Ver todos los resultados en «{context}»"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "Ver todos los resultados"
+  },
+  "theme.SearchBar.label": {
+    "message": "Buscar"
+  }
+}

@@ -1,7 +1,11 @@
 import React, { type ReactNode } from 'react';
 import Link from '@docusaurus/Link';
 import hub from '@site/src/data/competitors.json';
+import words from '@words/compare.json';
+import { day, LANGUAGE, rich, speaker } from '@site/src/words';
 import styles from './styles.module.css';
+
+const say = speaker(words);
 
 type Status = 'yes' | 'no' | 'partial' | 'not-stated';
 type Cell = { status: Status; source?: string; checkedOn?: string; note?: string };
@@ -17,16 +21,20 @@ type Rival = {
 };
 
 const WORD: Record<Status, string> = {
-  yes: 'Yes',
-  no: 'No',
-  partial: 'Partial',
-  'not-stated': 'Not stated on the pages we checked',
+  yes: say('Yes'),
+  no: say('No'),
+  partial: say('Partial'),
+  'not-stated': say('Not stated on the pages we checked'),
 };
 const rivals = hub.competitors as unknown as Rival[];
 const ours = hub.ours.features as unknown as Record<string, Cell>;
 
-const longDate = (d: string) =>
-  new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+/** Whole dollars without cents, in the way this language writes USD; English keeps the plain `$4`. */
+function dollars(amount: number): string {
+  const digits = Number.isInteger(amount) ? 0 : 2;
+  if (LANGUAGE.code === 'en') return `$${amount.toFixed(digits)}`;
+  return new Intl.NumberFormat(LANGUAGE.format, { style: 'currency', currency: 'USD', minimumFractionDigits: digits, maximumFractionDigits: digits }).format(amount).replace(/[\u200e\u200f]/g, '');
+}
 
 /** A link to someone else's site: new tab, and it passes no ranking credit. */
 function Theirs({ href, children, label }: { href: string; children: ReactNode; label?: string }) {
@@ -39,9 +47,9 @@ function Theirs({ href, children, label }: { href: string; children: ReactNode; 
 
 function money(p: Price): string {
   if (p.amount === null) return WORD['not-stated'];
-  const figure = Number.isInteger(p.amount) ? String(p.amount) : p.amount.toFixed(2);
-  if (p.period === 'once') return p.amount === 0 ? `$${figure}` : `$${figure} once`;
-  return `$${figure} a ${p.period}`;
+  const price = dollars(p.amount);
+  if (p.period === 'once') return p.amount === 0 ? price : say('{price} once', { price });
+  return p.period === 'year' ? say('{price} a year', { price }) : say('{price} a month', { price });
 }
 
 /**
@@ -54,42 +62,42 @@ export default function RivalFacts({ slug, hideNotStated = false }: { slug: stri
   return (
     <div className={styles.facts}>
       <p className={styles.checked}>
-        Last checked <time dateTime={rival.lastChecked}>{longDate(rival.lastChecked)}</time>.{' '}
-        <Theirs href={rival.officialUrl}>Check {rival.name} yourself</Theirs>
+        {rich(say('Last checked <1>{date}</1>.', { date: day(rival.lastChecked) }), [(date) => <time dateTime={rival.lastChecked}>{date}</time>])}{' '}
+        <Theirs href={rival.officialUrl}>{say('Check {name} yourself', { name: rival.name })}</Theirs>
       </p>
       <table>
         <thead>
           <tr>
-            <th>{rival.name} plan</th>
-            <th>Price</th>
-            <th>Source</th>
+            <th>{say('{name} plan', { name: rival.name })}</th>
+            <th>{say('Price')}</th>
+            <th>{say('Source')}</th>
           </tr>
         </thead>
         <tbody>
           {rival.prices.map((p) => (
             <tr key={p.plan}>
               <td>
-                {p.plan}
-                {p.note ? <span className={styles.note}>{p.note}</span> : null}
+                {say(p.plan)}
+                {p.note ? <span className={styles.note}>{say(p.note)}</span> : null}
               </td>
               <td>{money(p)}</td>
               <td>
-                <Theirs href={p.source} label={`Source for ${rival.name}, ${p.plan}`}>
-                  Source
+                <Theirs href={p.source} label={say('Source for {name}: {fact}', { name: rival.name, fact: say(p.plan) })}>
+                  {say('Source')}
                 </Theirs>
-                <span className={styles.note}>{longDate(p.checkedOn)}</span>
+                <span className={styles.note}>{day(p.checkedOn)}</span>
               </td>
             </tr>
           ))}
         </tbody>
       </table>
       <p>
-        macleanup's own prices are on <Link to="/desktop-app/plans">Plans and allowance</Link>.
+        {rich(say("macleanup's own prices are on <1>Plans and allowance</1>."), [(text) => <Link to="/desktop-app/plans">{text}</Link>])}
       </p>
       <table>
         <thead>
           <tr>
-            <th>What</th>
+            <th>{say('What')}</th>
             <th>{rival.name}</th>
             <th>macleanup</th>
           </tr>
@@ -102,21 +110,21 @@ export default function RivalFacts({ slug, hideNotStated = false }: { slug: stri
               const mine = ours[f.key];
               return (
                 <tr key={f.key}>
-                  <td>{f.label}</td>
+                  <td>{say(f.label)}</td>
                   <td>
                     {WORD[theirs.status]}
-                    {theirs.note ? <span className={styles.note}>{theirs.note}</span> : null}
+                    {theirs.note ? <span className={styles.note}>{say(theirs.note)}</span> : null}
                     {theirs.source ? (
                       <span className={styles.note}>
-                        <Theirs href={theirs.source} label={`Source for ${rival.name}: ${f.label}`}>
-                          Source
+                        <Theirs href={theirs.source} label={say('Source for {name}: {fact}', { name: rival.name, fact: say(f.label) })}>
+                          {say('Source')}
                         </Theirs>
                       </span>
                     ) : null}
                   </td>
                   <td>
                     {WORD[mine.status]}
-                    {mine.note ? <span className={styles.note}>{mine.note}</span> : null}
+                    {mine.note ? <span className={styles.note}>{say(mine.note)}</span> : null}
                   </td>
                 </tr>
               );
@@ -132,12 +140,12 @@ export function RivalIndex(): ReactNode {
   return (
     <>
       <p className={styles.checked}>
-        Last checked <time dateTime={hub.lastChecked}>{longDate(hub.lastChecked)}</time>.
+        {rich(say('Last checked <1>{date}</1>.', { date: day(hub.lastChecked) }), [(date) => <time dateTime={hub.lastChecked}>{date}</time>])}
       </p>
       <ul>
         {rivals.map((r) => (
           <li key={r.slug}>
-            <Link to={`/compare/${r.slug}`}>Moving from {r.name}</Link>. {r.whatItIs}
+            {rich(say('<1>Moving from {name}</1>.', { name: r.name }), [(text) => <Link to={`/compare/${r.slug}`}>{text}</Link>])} {say(r.whatItIs)}
           </li>
         ))}
       </ul>

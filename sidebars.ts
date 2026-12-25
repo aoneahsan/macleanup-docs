@@ -1,4 +1,7 @@
 import type { SidebarsConfig } from '@docusaurus/plugin-content-docs';
+import { speakerFor } from './plugins/words';
+
+const say = speakerFor('config');
 
 /**
  * Sidebar layout for macleanup docs.
@@ -13,13 +16,12 @@ const sidebars: SidebarsConfig = {
     'intro',
     {
       type: 'category',
-      label: 'Before you run',
+      label: say('Before you run'),
       collapsed: false,
       link: {
         type: 'generated-index',
-        title: 'Before you run macleanup',
-        description:
-          'macleanup deletes files. Read these three pages first: what it removes, how to preview a run that deletes nothing, and where the safety rules stop.',
+        title: say('Before you run macleanup'),
+        description: say('macleanup deletes files. Read these three pages first: what it removes, how to preview a run that deletes nothing, and where the safety rules stop.'),
         slug: '/before-you-run',
       },
       items: [
@@ -30,26 +32,24 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
-      label: 'Getting started',
+      label: say('Getting started'),
       collapsed: false,
       link: {
         type: 'generated-index',
-        title: 'Getting started with macleanup',
-        description:
-          'Install macleanup, or run it with nothing installed, then walk through a first session: preview, audit, one real section, and the interactive menu.',
+        title: say('Getting started with macleanup'),
+        description: say('Install macleanup, or run it with nothing installed, then walk through a first session: preview, audit, one real section, and the interactive menu.'),
         slug: '/getting-started',
       },
       items: ['getting-started/installation', 'getting-started/first-run', 'getting-started/upgrading-to-5'],
     },
     {
       type: 'category',
-      label: 'Reference',
+      label: say('Reference'),
       collapsed: false,
       link: {
         type: 'generated-index',
-        title: 'macleanup reference: flags and sections',
-        description:
-          'Every flag with its default, every section and profile, the config file, where the logs and reports go, and the JSON event stream for scripts.',
+        title: say('macleanup reference: flags and sections'),
+        description: say('Every flag with its default, every section and profile, the config file, where the logs and reports go, and the JSON event stream for scripts.'),
         slug: '/reference',
       },
       items: [
@@ -63,13 +63,12 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
-      label: 'Desktop app',
+      label: say('Desktop app'),
       collapsed: false,
       link: {
         type: 'generated-index',
-        title: 'The macleanup desktop app pages',
-        description:
-          'The macleanup Mac app runs the same script in a window: installing it, what the plans include, what stays on your Mac, the assistant and shortcuts.',
+        title: say('The macleanup desktop app pages'),
+        description: say('The macleanup Mac app runs the same script in a window: installing it, what the plans include, what stays on your Mac, the assistant and shortcuts.'),
         slug: '/desktop-app',
       },
       items: [
@@ -83,20 +82,19 @@ const sidebars: SidebarsConfig = {
     'recipes',
     {
       type: 'category',
-      label: 'White-label & licensing',
+      label: say('White-label & licensing'),
       collapsed: true,
       link: {
         type: 'generated-index',
-        title: 'White-label & licensing',
-        description:
-          'macleanup under your name: what a white-label licence delivers for the Mac app and command line, updates and renewals, the buyout, and licence checks.',
+        title: say('White-label & licensing'),
+        description: say('macleanup under your name: what a white-label licence delivers for the Mac app and command line, updates and renewals, the buyout, and licence checks.'),
         slug: '/white-label',
       },
       items: ['white-label/overview', 'white-label/delivery', 'white-label/updates', 'white-label/verify', 'white-label/faq'],
     },
     {
       type: 'category',
-      label: 'Moving to macleanup',
+      label: say('Moving to macleanup'),
       collapsed: true,
       link: { type: 'doc', id: 'compare/index' },
       items: [
@@ -116,13 +114,12 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
-      label: 'When something goes wrong',
+      label: say('When something goes wrong'),
       collapsed: false,
       link: {
         type: 'generated-index',
-        title: 'When something goes wrong',
-        description:
-          'Fix a problem by its symptom, recover files after a cleanup, and restore developer tools removed by the 4.3.0 section 23 bug, with the commands.',
+        title: say('When something goes wrong'),
+        description: say('Fix a problem by its symptom, recover files after a cleanup, and restore developer tools removed by the 4.3.0 section 23 bug, with the commands.'),
         slug: '/help',
       },
       items: ['troubleshooting', 'recovery'],
@@ -131,7 +128,7 @@ const sidebars: SidebarsConfig = {
     'changelog',
     {
       type: 'category',
-      label: 'About',
+      label: say('About'),
       collapsed: true,
       items: ['about-the-author'],
     },

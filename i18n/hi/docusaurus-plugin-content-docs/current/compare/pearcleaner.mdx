@@ -1,0 +1,48 @@
+---
+title: "Pearcleaner से macleanup पर आना"
+description: "Pearcleaner के साथ macleanup की बचे हुए डेटा की खोज और अनछुए ऐप वाला सेक्शन, macleanup के जोड़े कैश और लॉग, उसमें क्या नहीं है, और तारीख वाली तथ्य सूची।"
+topics: [compare, migration]
+keywords: [pearcleaner alternative, orphaned files mac, homebrew cache cleanup mac]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Pearcleaner से आना
+
+Pearcleaner ऐप से शुरू करता है; macleanup फ़ाइल की किस्म से, और हर किस्म को एक नंबर देता है। Finder में ऐप पर राइट-क्लिक करके उन्हें हटाना हो, या Homebrew पैकेज Pearcleaner से सँभाले जाते हों, तो उसे इसके लिए रखें। उसकी लावारिस फ़ाइलों की खोज का यहाँ सीधा जोड़ है, और macleanup वे कैश, लॉग और बिल्ड फ़ोल्डर जोड़ता है जो Pearcleaner नहीं दिखाता।
+
+## Pearcleaner का साइडबार, मिलान के साथ {/* #pearcleaners-sidebar-matched-up */}
+
+| Pearcleaner में | macleanup में |
+|---|---|
+| लावारिस फ़ाइलों की खोज | [सेक्शन 12](/reference/sections#section-12--orphaned-app-data) |
+| ऐप अनइंस्टॉल | [सेक्शन 21](/reference/sections#section-21) |
+| Homebrew मैनेजर | [सेक्शन 3](/reference/sections#section-3--package-manager-caches) सिर्फ़ कैश साफ़ करता है |
+| डेवलपमेंट एनवायरनमेंट मैनेजर | सेक्शन [1](/reference/sections#section-1--xcode-caches-deriveddata-simulators), [2](/reference/sections#section-2--android--gradle-caches), [3](/reference/sections#section-3--package-manager-caches), [4](/reference/sections#section-4--docker-prune), `--profile dev` के रूप में |
+| Finder में राइट-क्लिक | कुछ नहीं |
+
+## दोनों की बचे हुए डेटा की सूचियाँ मिलाना {/* #checking-the-two-orphan-lists-against-each-other */}
+
+1. बचे हुए डेटा का प्रीव्यू चलाएँ और वही फ़ोल्डर साथ में Pearcleaner में खोलें। कोई चीज़ macleanup की सूची में तभी आती है जब कोई इंस्टॉल ऐप उसका दावेदार न हो और वह `--idle-days` से अनछुई हो।
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+2. फिर वे फ़ाइलें जो Pearcleaner नहीं दिखाता: कैश, लॉग और अस्थायी फ़ाइलें।
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+3. डेवलपमेंट वाली मशीन के लिए `--profile dev` का प्रीव्यू देखें। उसमें सेक्शन 23 बिल्ड फ़ोल्डर स्थायी रूप से हटाता है, और Docker वॉल्यूम आपके कहे बिना नहीं छुए जाते।
+
+   ```bash
+   npx macleanup --profile dev --dry-run
+   ```
+
+`--brew-autoremove` तब तक बंद रखें जब तक [यह न पढ़ लें कि वह क्या तोड़ सकता है](/reference/cli#brew-autoremove)।
+
+## Pearcleaner के तथ्य, स्रोत के साथ {/* #pearcleaners-rows-with-sources */}
+
+<RivalFacts slug="pearcleaner" />

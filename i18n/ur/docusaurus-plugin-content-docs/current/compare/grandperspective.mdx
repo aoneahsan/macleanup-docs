@@ -1,0 +1,47 @@
+---
+title: "GrandPerspective سے macleanup پر آنا"
+description: "GrandPerspective کے چوکور خانوں کے نقشے کی جگہ macleanup کی رپورٹیں کیا دیتی ہیں، نقشہ جو صرف دکھاتا ہے اسے کیسے صاف کریں، اور تاریخ والی جدول۔"
+topics: [compare, migration]
+keywords: [grandperspective alternative, mac disk tree map, mac large files report]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# GrandPerspective سے آنا
+
+اگر آپ کو ڈسک چوکور خانوں کے نقشے میں دیکھنا پسند ہے تو کہیں جانے کی ضرورت ہی نہیں۔ GrandPerspective مفت ہے، اور macleanup اس جیسا کچھ نہیں بناتا۔ دونوں اسکین کے بعد والے لمحے میں ملتے ہیں: GrandPerspective ایک بڑا خانہ دکھاتا ہے اور یہ سوال آپ پر چھوڑ دیتا ہے کہ اسے ہٹانا محفوظ ہے یا نہیں۔ نمبر والے سیکشن کو پہلے سے معلوم ہے کہ وہ خانہ کیا ہے اور اسے ہٹانے کی قیمت کیا ہے۔
+
+## رنگین خانے سے سیکشن نمبر تک {/* #from-a-coloured-block-to-a-section-number */}
+
+| GrandPerspective میں | macleanup میں |
+|---|---|
+| ڈسک کے استعمال کا چوکور خانوں والا نقشہ | [سیکشن 26](/reference/sections#section-26--disk-usage-report)، صرف متن |
+| بڑی فائلیں ڈھونڈنا | [سیکشن 18](/reference/sections#section-18--large-files-report)، مدت کے فلٹر کے بغیر |
+| نقشے ہی سے حذف کرنا | [سیکشن 24](/reference/sections#section-24--large-stale-files)، Trash میں، تصدیق کے ساتھ |
+| `node_modules` کا وہ بہت بڑا خانہ | [سیکشن 23](/reference/sections#section-23)، ہمیشہ کے لیے حذف |
+
+## نقشہ اور اسکرپٹ ساتھ ساتھ {/* #using-the-map-and-the-script-together */}
+
+1. GrandPerspective میں اسکین کریں اور تین سب سے بڑے خانے لکھ لیں۔ پھر سوال audit پروفائل کو دے دیں۔
+
+   ```bash
+   npx macleanup --profile audit --dry-run
+   ```
+
+2. ان میں کوئی بلڈ فولڈر ہے؟ اپنی چنی ہوئی حد کے ساتھ سیکشن 23 کا پری ویو دیکھیں۔
+
+   ```bash
+   npx macleanup --only 23 --stale-build-days 90 --dry-run
+   ```
+
+3. وہ `~/Library/Caches` میں ہے؟ وہ صارف کے کیش ہیں۔
+
+   ```bash
+   npx macleanup --only 5 --dry-run
+   ```
+
+4. سیکشن 23 کے اصل رن سے پہلے ہر اس پروجیکٹ کو `--exclude-path` سے بچائیں جسے دوبارہ بنانا آپ پر گراں گزرے؛ تفصیل [پرانی بلڈ فائلیں](/reference/sections#section-23) میں ہے۔
+
+## GrandPerspective کی قیمتیں اور قطاریں، تاریخ کے ساتھ {/* #grandperspectives-prices-and-rows-dated */}
+
+<RivalFacts slug="grandperspective" />

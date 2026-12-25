@@ -1,0 +1,47 @@
+---
+title: "GrandPerspective से macleanup पर आना"
+description: "GrandPerspective के चौकोर खानों वाले नक्शे की जगह macleanup की रिपोर्ट क्या देती हैं, नक्शा जो सिर्फ़ दिखाता है उसे कैसे साफ़ करें, और तारीख वाली तथ्य सूची।"
+topics: [compare, migration]
+keywords: [grandperspective alternative, mac disk tree map, mac large files report]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# GrandPerspective से आना
+
+डिस्क को चौकोर खानों के नक्शे में पढ़ना पसंद हो, तो कहीं जाने की ज़रूरत ही नहीं। GrandPerspective मुफ़्त है, और macleanup वैसा कुछ नहीं बनाता। दोनों स्कैन के ठीक बाद मिलते हैं: GrandPerspective एक बड़ा खाना दिखाता है और यह सवाल आप पर छोड़ता है कि उसे हटाना सुरक्षित है या नहीं। नंबर वाले सेक्शन को पहले से पता है कि वह खाना क्या है और उसे हटाने की कीमत क्या है।
+
+## रंगीन खाने से सेक्शन नंबर तक {/* #from-a-coloured-block-to-a-section-number */}
+
+| GrandPerspective में | macleanup में |
+|---|---|
+| डिस्क के इस्तेमाल का चौकोर खानों वाला नक्शा | [सेक्शन 26](/reference/sections#section-26--disk-usage-report), सिर्फ़ टेक्स्ट |
+| बड़ी फ़ाइलें खोजना | [सेक्शन 18](/reference/sections#section-18--large-files-report), उम्र की छँटाई के बिना |
+| वहीं से मिटाना | [सेक्शन 24](/reference/sections#section-24--large-stale-files), रद्दी में, पुष्टि के साथ |
+| वह बड़ा `node_modules` वाला खाना | [सेक्शन 23](/reference/sections#section-23), स्थायी रूप से मिटाया जाता है |
+
+## नक्शा और स्क्रिप्ट साथ-साथ {/* #using-the-map-and-the-script-together */}
+
+1. GrandPerspective में स्कैन करें और तीन सबसे बड़े खाने लिख लें। फिर सवाल audit प्रोफ़ाइल को सौंपें।
+
+   ```bash
+   npx macleanup --profile audit --dry-run
+   ```
+
+2. उनमें से कोई बिल्ड फ़ोल्डर है? अपनी सीमा के साथ सेक्शन 23 का प्रीव्यू देखें।
+
+   ```bash
+   npx macleanup --only 23 --stale-build-days 90 --dry-run
+   ```
+
+3. `~/Library/Caches` में है? वह यूज़र कैश है।
+
+   ```bash
+   npx macleanup --only 5 --dry-run
+   ```
+
+4. सेक्शन 23 का असली रन चलाने से पहले उस हर प्रोजेक्ट को `--exclude-path` से बचाएँ जिसे दोबारा बनाना भारी पड़े; इसके बारे में [पुरानी बिल्ड फ़ाइलें](/reference/sections#section-23) में पढ़ें।
+
+## GrandPerspective की कीमतें और तथ्य, तारीख के साथ {/* #grandperspectives-prices-and-rows-dated */}
+
+<RivalFacts slug="grandperspective" />

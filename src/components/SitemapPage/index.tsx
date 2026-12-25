@@ -2,8 +2,12 @@ import React, { useMemo, type ReactNode } from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import { useHistory, useLocation } from '@docusaurus/router';
+import wordsHere from '@words/site.json';
+import { rich, speaker } from '@site/src/words';
 import type { SitemapCard, SitemapGroup } from '@site/plugins/site-pages';
 import styles from './styles.module.css';
+
+const say = speaker(wordsHere);
 
 type Props = { data: { groups: SitemapGroup[] } };
 
@@ -43,7 +47,7 @@ function distance(a: string, b: string, max: number): number {
   return prev[b.length];
 }
 
-const words = (text: string) => text.toLowerCase().split(/[^a-z0-9.+-]+/).filter(Boolean);
+const words = (text: string) => text.toLowerCase().split(/[^\p{L}\p{M}\p{N}.+-]+/u).filter(Boolean);
 
 /** True when every query word is a substring of, or one or two typos from, a card word. */
 function matches(card: SitemapCard, query: string): boolean {
@@ -77,35 +81,37 @@ export default function SitemapPage({ data }: Props): ReactNode {
   };
 
   return (
-    <Layout title="Sitemap of the macleanup documentation" description="Every page of the macleanup documentation grouped by topic, from before-you-run to reference and the Mac app, with a search that tolerates typos.">
+    <Layout title={say('Sitemap of the macleanup documentation')} description={say('Every page of the macleanup documentation grouped by topic, from before-you-run to reference and the Mac app, with a search that tolerates typos.')}>
       <main className="container margin-vert--lg">
-        <h1>Sitemap</h1>
-        <p>Every page of the macleanup documentation, grouped in the order of the sidebar.</p>
+        <h1>{say('Sitemap')}</h1>
+        <p>{say('Every page of the macleanup documentation, grouped in the order of the sidebar.')}</p>
         <ul className={styles.machine}>
           <li>
-            <a href="/sitemap.xml">sitemap.xml</a> — the same pages as a file search engines read.
+            {rich(say('<1>sitemap.xml</1> — the same pages as a file search engines read.'), [(text) => <a href="/sitemap.xml">{text}</a>])}
           </li>
           <li>
-            <a href="/feed.xml">feed.xml</a> — an RSS feed of macleanup releases; the readable list is the{' '}
-            <Link to="/feed">release feed</Link>.
+            {rich(say('<1>feed.xml</1> — an RSS feed of macleanup releases; the readable list is the <2>release feed</2>.'), [
+              (text) => <a href="/feed.xml">{text}</a>,
+              (text) => <Link to="/feed">{text}</Link>,
+            ])}
           </li>
           <li>
-            <a href="/llms.txt">llms.txt</a> — a plain-text index of these docs for AI assistants.
+            {rich(say('<1>llms.txt</1> — a plain-text index of these docs for AI assistants.'), [(text) => <a href="/llms.txt">{text}</a>])}
           </li>
         </ul>
         <label className={styles.searchLabel} htmlFor="sitemap-search">
-          Search pages
+          {say('Search pages')}
         </label>
         <input
           id="sitemap-search"
           className={styles.search}
           type="search"
           value={query}
-          placeholder="Try dry run, json, gatekeeper, trash"
+          placeholder={say('Try dry run, json, gatekeeper, trash')}
           onChange={(e) => onChange(e.target.value)}
         />
         <p className={styles.count} role="status">
-          {query.trim() ? `${total} ${total === 1 ? 'page matches' : 'pages match'} “${query}”.` : `${total} pages.`}
+          {query.trim() ? say('Pages that match “{query}”: {total}', { query, total }) : say('Pages: {total}', { total })}
         </p>
         {groups.map((group) => (
           <section key={group.key} className={styles.group} aria-labelledby={`group-${group.key}`}>
@@ -121,7 +127,7 @@ export default function SitemapPage({ data }: Props): ReactNode {
                   </Link>
                   <p className={styles.description}>{card.description}</p>
                   {card.tags.length > 0 && (
-                    <ul className={styles.tags} aria-label="Tags">
+                    <ul className={styles.tags} aria-label={say('Tags')}>
                       {card.tags.map((tag) => (
                         <li key={tag} className={styles.tag}>
                           {tag}
@@ -136,7 +142,7 @@ export default function SitemapPage({ data }: Props): ReactNode {
         ))}
         {total === 0 && (
           <p>
-            No page matches “{query}”. Clear the search, or use the site search in the navigation bar for words inside a page.
+            {say('No page matches “{query}”. Clear the search, or use the site search in the navigation bar for words inside a page.', { query })}
           </p>
         )}
       </main>

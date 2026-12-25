@@ -1,0 +1,54 @@
+---
+title: "CCleaner for Mac سے macleanup پر آنا"
+description: "CCleaner for Mac کی کیش اور براؤزر صفائی کی جگہ macleanup کے کون سے سیکشن ہیں، کیا نہیں ملے گا، جیسے ڈپلیکیٹ تصویریں، اور تاریخ والی جدول۔"
+topics: [compare, migration]
+keywords: [ccleaner mac alternative, clear browser cache mac command line, ccleaner vs macleanup]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# CCleaner for Mac سے آنا
+
+اگر CCleaner براؤزنگ ہسٹری مٹانے کے لیے استعمال ہوتا ہے تو سب سے پہلے یہ پڑھیں: macleanup ہسٹری نہیں مٹائے گا۔ اس کا براؤزر سیکشن ہر پروفائل میں HTTP اور کوڈ کیش صاف کرتا ہے اور ہسٹری، لاگ اِن، بک مارک اور ایکسٹینشن اپنی جگہ رہنے دیتا ہے۔ ڈپلیکیٹ تصویروں کی صفائی کا بھی یہاں کوئی متبادل نہیں۔ جنہیں زیادہ تر کیش، عارضی فائلیں اور بے کار ایپس ہٹانی ہیں، انہیں ہر کام ایک نمبر کے تحت ملے گا۔
+
+## CCleaner کے چیک باکس کہاں گئے {/* #where-ccleaners-checkboxes-went */}
+
+| CCleaner for Mac میں | macleanup میں |
+|---|---|
+| کیش اور عارضی فائلیں | سیکشن [5](/reference/sections#section-5--user-caches) اور [8](/reference/sections#section-8--temp-files) |
+| براؤزر کی صفائی | [سیکشن 19](/reference/sections#section-19--browser-caches)۔ Safari کے لیے صرف مشورہ ہے |
+| بڑی یا بے کار ایپس ہٹانا | [سیکشن 21](/reference/sections#section-21) |
+| ڈپلیکیٹ تصویروں کی صفائی | کچھ نہیں |
+| شیڈول | [ڈیسک ٹاپ ایپ](/desktop-app/plans) میں Pro اور Team پری ویو اور محفوظ سیٹ کے رن شیڈول کرتے ہیں |
+
+## اپنی صفائی یہاں منتقل کرنا {/* #switching-your-cleaning-over */}
+
+1. براؤزر سے شروع کریں، کیونکہ فرق اسی حصے میں ہے۔ اس کے بعد کچھ دیر صفحے آہستہ کھلتے ہیں، اور کچھ سائٹس سے لاگ آؤٹ ہو سکتا ہے۔
+
+   ```bash
+   npx macleanup --only 19 --dry-run
+   ```
+
+2. اب CCleaner کی باقی صفائی: کیش، لاگ، عارضی فائلیں اور اپ ڈیٹ کیش۔ Trash کو نہیں چھوا جاتا۔
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+3. آپ سافٹ ویئر لکھتے ہیں تو dev پروفائل کا بھی پری ویو دیکھیں۔ سیکشن 23 اس کا حصہ ہے، اور وہ ہمیشہ کے لیے حذف کرتا ہے۔
+
+   ```bash
+   npx macleanup --profile dev --dry-run
+   ```
+
+4. براؤزر سیکشن کا اصل رن چلائیں، پھر اس کی رپورٹ کھولیں۔
+
+   ```bash
+   npx macleanup --only 19
+   ```
+
+## CCleaner کے پلان اور قطاریں، تاریخ کے ساتھ {/* #ccleaners-plans-and-rows-dated */}
+
+CCleaner کے Mac والے صفحوں پر لاگ، ہٹائی گئی ایپس کے ڈیٹا، ڈسک کے نقشے، نوٹرائزیشن یا Mac App Store، یا سورس کوڈ کا ذکر نہیں تھا۔ یہ قطاریں جدول سے نکال دی گئی ہیں؛ نکالنے کا مطلب ہے کہ بات لکھی نہیں گئی، یہ نہیں کہ وہ چیز موجود نہیں۔
+
+<RivalFacts slug="ccleaner-mac" hideNotStated />

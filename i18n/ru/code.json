@@ -1,0 +1,98 @@
+{
+  "releaseGate.block.title": {
+    "message": "Этой документации нужна новая версия"
+  },
+  "releaseGate.block.since": {
+    "message": "Эта версия сайта стала обязательной после вашего последнего визита."
+  },
+  "releaseGate.block.versions": {
+    "message": "У вас {running} · нужна {version}"
+  },
+  "releaseGate.update": {
+    "message": "Обновить сейчас"
+  },
+  "releaseGate.block.note": {
+    "message": "Страница перезагрузится с новой версией. Всё, что вы здесь выбрали, сохранится."
+  },
+  "releaseGate.notice": {
+    "message": "Вышла новая версия этой документации ({version}). Со следующего визита она станет обязательной."
+  },
+  "releaseGate.later": {
+    "message": "Позже"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "Результаты поиска по запросу «{query}»"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "Поиск по документации"
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "Везде"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "Найден {count} документ|Найдено {count} документа|Найдено {count} документов|Найдено {count} документа"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "Документы не найдены"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "Ничего не найдено"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "Показать все результаты вне раздела «{context}»"
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "Показать все результаты в разделе «{context}»"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "Показать все результаты"
+  },
+  "theme.SearchBar.label": {
+    "message": "Поиск"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(откроется в новой вкладке)"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "Развернуть меню"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "Свернуть меню"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "системная тема"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "Развернуть категорию «{label}» на боковой панели"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "Свернуть категорию «{label}» на боковой панели"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "Основная навигация"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "Боковая панель документации"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "Авторы"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "У этого автора пока нет записей."
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "Страница не в списке"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "Этой страницы нет в списке. Поисковые системы её не индексируют, открыть её можно только по прямой ссылке."
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "Черновик"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "Эта страница — черновик. Она видна только при разработке и не попадёт в рабочую сборку."
+  },
+  "theme.admonition.warning": {
+    "message": "предупреждение"
+  }
+}

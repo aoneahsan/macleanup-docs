@@ -1,0 +1,49 @@
+---
+title: "BuhoCleaner से macleanup पर आना"
+description: "macleanup में BuhoCleaner के Flash Clean की जगह क्या है, उसके अनइंस्टॉलर और DNS सफ़ाई से कौन-से सेक्शन मेल खाते हैं, क्या छूटता है, और तारीख वाली तथ्य सूची।"
+topics: [compare, migration]
+keywords: [buhocleaner alternative, buhocleaner vs macleanup, flush dns mac command]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# BuhoCleaner से आना
+
+BuhoCleaner एक टैप की वजह से खरीदा गया हो, तो यह धीमा लगेगा, और ऐसा जान-बूझकर है। Flash Clean की जगह एक प्रीव्यू है जिसे पढ़ना है और एक पुष्टि जो देनी है, ताकि जाने से पहले पता हो कि क्या जा रहा है। मेन्यू बार में RAM, CPU और पंखे के मॉनिटर के बराबर यहाँ कुछ नहीं; वह देखना हो, तो BuhoCleaner रखें।
+
+## Flash Clean और बाकी, यहाँ की भाषा में {/* #flash-clean-and-the-rest-translated */}
+
+| BuhoCleaner में | macleanup में |
+|---|---|
+| Flash Clean | `--all`, सेक्शन 0, 3, 5, 7, 8, 9, 15, 18, 22, 26 का सुरक्षित सेट |
+| Xcode कैश की सफ़ाई | [सेक्शन 1](/reference/sections#section-1--xcode-caches-deriveddata-simulators) |
+| DNS कैश खाली करना | [सेक्शन 20](/reference/sections#section-20--dns--mdns-reset), जो `en0` पर DHCP भी नवीनीकृत करता है |
+| अवशेषों समेत अनइंस्टॉल | सेक्शन [21](/reference/sections#section-21) और [12](/reference/sections#section-12--orphaned-app-data) |
+| डिस्क की जगह का विश्लेषण | [सेक्शन 26](/reference/sections#section-26--disk-usage-report), टेक्स्ट में |
+| मेन्यू बार में RAM, CPU और पंखे का मॉनिटर | कुछ नहीं |
+
+## पहला सेट, इत्मीनान से {/* #your-first-batch-slowly */}
+
+1. देखें कि Flash Clean की जगह लेने वाला सेट क्या करेगा।
+
+   ```bash
+   npx macleanup --dry-run --all
+   ```
+
+2. जानें कि प्रीव्यू किसका वादा नहीं कर सकता: [प्रीव्यू की असली सीमाएँ](/before-you-run/dry-run#the-honest-limits-of-a-preview)।
+
+3. सेट का असली रन चलाएँ और हर सवाल का जवाब उसके आने पर दें।
+
+   ```bash
+   npx macleanup --all
+   ```
+
+4. BuhoCleaner की Xcode सफ़ाई इस्तेमाल होती थी? सेक्शन 1 `--all` से बाहर है, इसलिए उसका प्रीव्यू अलग से देखें।
+
+   ```bash
+   npx macleanup --only 1 --dry-run
+   ```
+
+## BuhoCleaner की कीमतें और तथ्य, तारीख के साथ {/* #buhocleaners-prices-and-rows-dated */}
+
+<RivalFacts slug="buhocleaner" />

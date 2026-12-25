@@ -10,8 +10,10 @@
     "module": "esnext",
     "noEmit": true,
     "paths": {
-      "@site/*": ["./*"]
+      "@site/*": ["./*"],
+      "@words/*": ["./src/words/en/*"]
     },
+    "resolveJsonModule": true,
     "skipLibCheck": true
   },
   "include": ["src/", "plugins/", "docusaurus.config.ts", "sidebars.ts"],

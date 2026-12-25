@@ -6,6 +6,9 @@ import type { BlogContent } from '@docusaurus/plugin-content-blog';
 import type { LoadContext, Plugin, RouteConfig } from '@docusaurus/types';
 import sidebars from '../sidebars';
 import { productPages } from './ecosystem-pages';
+import { LOCALE, speakerFor } from './words';
+
+const say = speakerFor('site');
 
 /**
  * Docusaurus writes every route module's path into the client bundle, so the absolute path createData returns
@@ -63,6 +66,9 @@ function blogPosts(blog: BlogContent | undefined): FeedPost[] {
 
 const SITE_DIR = path.resolve(__dirname, '..');
 const CHANGELOG = 'docs/changelog.md';
+const TRANSLATED_CHANGELOG = `i18n/${LOCALE}/docusaurus-plugin-content-docs/current/changelog.md`;
+/** The changelog this language's pages show; English until it is translated, as for any page. The contract asks for all. */
+const CHANGELOG_HERE = existsSync(path.join(SITE_DIR, TRANSLATED_CHANGELOG)) ? TRANSLATED_CHANGELOG : CHANGELOG;
 const TODAY = new Date().toISOString().slice(0, 10);
 
 /** The sitemap plugin's item shape (not exported by @docusaurus/plugin-sitemap). */
@@ -100,11 +106,14 @@ function plainText(markdown: string): string {
     .trim();
 }
 
-/** Parse every dated release from docs/changelog.md, newest first. */
+/**
+ * Parse every dated release from this language's changelog, newest first. A translated heading keeps the English one's
+ * `{#anchor}`, and its date line keeps the `YYYY-MM-DD`.
+ */
 export function readReleases(): Release[] {
   // Line endings normalised first: a Windows checkout (core.autocrlf) writes CRLF, and `.` in the heading pattern
   // stops at the `\r`, so no release would ever be found.
-  const source = readFileSync(path.join(SITE_DIR, CHANGELOG), 'utf8').replace(/\r\n?/g, '\n');
+  const source = readFileSync(path.join(SITE_DIR, CHANGELOG_HERE), 'utf8').replace(/\r\n?/g, '\n');
   const slugger = new GithubSlugger();
   const releases: Release[] = [];
   let current: (Release & { body: string[] }) | null = null;
@@ -119,8 +128,9 @@ export function readReleases(): Release[] {
     const heading = /^## (.+)$/.exec(line);
     if (heading) {
       flush();
-      const text = heading[1].trim();
-      const anchor = slugger.slug(text);
+      const [, words = '', id] = /^(.*?)(?:\s*\{#([\w-]+)\})?$/.exec(heading[1].trim()) ?? [];
+      const text = words.trim();
+      const anchor = id ?? slugger.slug(text);
       const version = /^(\d+\.\d+\.\d+)/.exec(text);
       if (version) {
         const title = text.replace(/^\d+\.\d+\.\d+\s*(—\s*)?/, '').trim();
@@ -129,7 +139,7 @@ export function readReleases(): Release[] {
       continue;
     }
     if (!current) continue;
-    const released = /^\*Released (\d{4}-\d{2}-\d{2})\.\*$/.exec(line.trim());
+    const released = /^\*[^*]*?(\d{4}-\d{2}-\d{2})[^*]*\*$/.exec(line.trim());
     if (released) current.date = released[1];
     else if (line.trim() && !line.startsWith('```')) current.body.push(line.trim().replace(/^- /, ''));
   }
@@ -193,9 +203,9 @@ type Group = { key: string; label: string; slug?: string; indexTitle?: string; i
 /** Sidebar walk: category groups in order, plus the top-level docs. */
 function sidebarGroups(): Group[] {
   const groups: Group[] = [
-    { key: 'start', label: 'Start here', ids: [] },
+    { key: 'start', label: say('Start here'), ids: [] },
   ];
-  const more = { key: 'more', label: 'Recipes, FAQ and releases', ids: [] as string[] };
+  const more = { key: 'more', label: say('Recipes, FAQ and releases'), ids: [] as string[] };
   for (const item of sidebars.mainSidebar as SidebarItem[]) {
     if (typeof item === 'string') {
       (item === 'intro' ? groups[0] : more).ids.push(item);
@@ -233,7 +243,7 @@ const ecosystemUrls = (JSON.parse(readFileSync(path.join(SITE_DIR, 'src/data/eco
   .flatMap((p) => [p.url, p.docs].filter((u): u is string => Boolean(u)));
 
 /** Every third-party link on a compare guide is a new tab with nofollow, checked in the built HTML. */
-function checkCompareLinks(outDir: string, siteUrl: string): void {
+function checkCompareLinks(outDir: string, siteUrl: string, baseUrl: string): void {
   const ours = [siteUrl, 'https://macleanup.aoneahsan.com', 'https://aoneahsan.com', 'https://github.com/aoneahsan/', 'https://www.npmjs.com/package/macleanup', 'https://zaions.com', ...ecosystemUrls];
   // `trailingSlash: true`: every page is `<route>/index.html` (macleanup-docs#1, SA-P26).
   const files = ['compare/index.html', ...compareData.competitors.map((c) => `compare/${c.slug}/index.html`)];
@@ -242,7 +252,7 @@ function checkCompareLinks(outDir: string, siteUrl: string): void {
   for (const file of files) {
     const html = readFileSync(path.join(outDir, file), 'utf8');
     const canonicals = [...html.matchAll(/<link[^>]*rel=["']?canonical["']?[^>]*>/g)];
-    const self = `${siteUrl}/${file.replace(/index\.html$/, '')}`;
+    const self = `${siteUrl}${baseUrl}${file.replace(/index\.html$/, '')}`;
     // The built HTML is minified, so an attribute may have no quotes.
     if (canonicals.length !== 1 || !new RegExp(`href=["']?${self.replace(/[.]/g, '\\.')}["'\\s/>]`).test(canonicals[0][0])) faults.push(`${file}: canonical is not ${self}`);
     for (const a of html.matchAll(/<a\s[^>]*href=["']?(https?:\/\/[^"'\s>]+)[^>]*>/g)) {
@@ -272,13 +282,13 @@ export default function sitePages(context: LoadContext): Plugin<Release[]> {
         description: d.description,
         permalink: d.permalink,
         // Topics are front matter, not tag routes: the /tags/* pages were retired (macleanup-docs#1, SA-P32).
-        tags: topicsOf(d.frontMatter),
+        tags: topicsOf(d.frontMatter).map(say),
         keywords: d.frontMatter.keywords ?? [],
       });
       const groups: SitemapGroup[] = sidebarGroups().map((g) => {
         const cards: SitemapCard[] = [];
         if (g.slug) {
-          cards.push({ title: g.indexTitle ?? g.label, description: g.indexDescription ?? '', permalink: g.slug, tags: ['overview'], keywords: [] });
+          cards.push({ title: g.indexTitle ?? g.label, description: g.indexDescription ?? '', permalink: g.slug, tags: [say('overview')], keywords: [] });
         }
         for (const id of g.ids) {
           const doc = byId.get(id);
@@ -293,7 +303,7 @@ export default function sitePages(context: LoadContext): Plugin<Release[]> {
       if (blog && posts.length) {
         groups.push({
           key: 'blog',
-          label: 'Blog',
+          label: say('Blog'),
           cards: [
             { title: blog.blogTitle, description: blog.blogDescription, permalink: '/blog', tags: ['blog'], keywords: ['posts'] },
             ...posts.map((post) => ({ title: post.title, description: post.description, permalink: post.permalink, tags: ['blog'], keywords: [] })),
@@ -302,26 +312,26 @@ export default function sitePages(context: LoadContext): Plugin<Release[]> {
       }
       groups.push({
         key: 'ecosystem',
-        label: 'More from Zaions',
+        label: say('More from Zaions'),
         cards: [
-          { title: 'All products from Zaions', description: 'Every other app and package by the maker of macleanup.', permalink: '/ecosystem', tags: ['zaions'], keywords: ['ahsan mahmood', 'apps'] },
+          { title: say('All products from Zaions'), description: say('Every other app and package by the maker of macleanup.'), permalink: '/ecosystem', tags: ['zaions'], keywords: ['ahsan mahmood', 'apps'] },
           ...productPages().map(({ id, name, os, words }) => ({ title: name, description: words.title, permalink: `/ecosystem/${id}`, tags: ['zaions'], keywords: [os] })),
         ],
       });
       groups.push({
         key: 'site',
-        label: 'Site',
+        label: say('Site'),
         cards: [
-          { title: 'Home', description: 'The macleanup documentation home page.', permalink: '/', tags: ['home'], keywords: [] },
-          { title: 'Release feed', description: 'Every macleanup release, newest first, with an RSS feed.', permalink: '/feed', tags: ['releases', 'rss'], keywords: ['changelog', 'updates'] },
-          { title: 'About the developer', description: 'Who builds macleanup, why he started it, and each dated milestone since April 2026.', permalink: '/about-developer', tags: ['about'], keywords: ['ahsan mahmood', 'aoneahsan', 'zaions', 'history'] },
+          { title: say('Home'), description: say('The macleanup documentation home page.'), permalink: '/', tags: [say('home')], keywords: [] },
+          { title: say('Release feed'), description: say('Every macleanup release, newest first, with an RSS feed.'), permalink: '/feed', tags: [say('releases'), 'rss'], keywords: ['changelog', 'updates'] },
+          { title: say('About the developer'), description: say('Who builds macleanup, why he started it, and each dated milestone since April 2026.'), permalink: '/about-developer', tags: [say('about')], keywords: ['ahsan mahmood', 'aoneahsan', 'zaions', 'history'] },
         ],
       });
       const releases = readReleases();
       const sitemapData = generatedModule(context.generatedFilesDir, await actions.createData('sitemap-page.json', JSON.stringify({ groups })));
       const feedData = generatedModule(context.generatedFilesDir, await actions.createData('feed-page.json', JSON.stringify({ releases, posts })));
-      actions.addRoute({ path: '/sitemap', component: '@site/src/components/SitemapPage', exact: true, modules: { data: sitemapData } });
-      actions.addRoute({ path: '/feed', component: '@site/src/components/FeedPage', exact: true, modules: { data: feedData } });
+      actions.addRoute({ path: `${context.baseUrl}sitemap`, component: '@site/src/components/SitemapPage', exact: true, modules: { data: sitemapData } });
+      actions.addRoute({ path: `${context.baseUrl}feed`, component: '@site/src/components/FeedPage', exact: true, modules: { data: feedData } });
     },
     injectHtmlTags: () => ({
       headTags: [
@@ -333,8 +343,9 @@ export default function sitePages(context: LoadContext): Plugin<Release[]> {
     }),
     async postBuild({ outDir, content }) {
       assertNoLocalPaths(outDir, context.siteDir);
-      writeFileSync(path.join(outDir, 'feed.xml'), renderFeedXml(siteUrl, content));
-      checkCompareLinks(outDir, siteUrl);
+      // One release feed for the site, in English: every language's pages link to it.
+      if (LOCALE === 'en') writeFileSync(path.join(outDir, 'feed.xml'), renderFeedXml(siteUrl, content));
+      checkCompareLinks(outDir, siteUrl, context.baseUrl);
       // GitHub Pages serves 404.html for every unknown path. It must not be
       // indexable and must not name itself as a canonical page.
       const notFound = path.join(outDir, '404.html');
@@ -415,12 +426,15 @@ export async function createSitemapItems<T extends SitemapItem>(params: {
   routes: RouteConfig[];
 }): Promise<T[]> {
   const { defaultCreateSitemapItems, ...rest } = params;
+  // Routes and addresses carry the language's prefix; the dates below are looked up without it.
+  const prefix = LOCALE === 'en' ? '' : `/${LOCALE}`;
+  const own = (pathname: string) => routeKey(pathname.slice(prefix.length) || '/');
   const siteUrl = rest.siteConfig.url.replace(/\/$/, '');
   const items = (await defaultCreateSitemapItems(rest)).filter((i) => !/\/search\/?$/.test(i.url));
   const byPath = new Map<string, string>();
   for (const route of flatten(rest.routes)) {
     const source = route.metadata?.sourceFilePath;
-    if (source && !byPath.has(routeKey(route.path))) byPath.set(routeKey(route.path), fileDate(source.replace(/^@site\//, '')));
+    if (source && !byPath.has(own(route.path))) byPath.set(own(route.path), fileDate(source.replace(/^@site\//, '')));
   }
   // Category index pages take the newest of the pages they list.
   const docPath = (id: string) => `/${id === 'intro' ? 'intro' : id}`;
@@ -430,7 +444,7 @@ export async function createSitemapItems<T extends SitemapItem>(params: {
   // A compare guide is dated by when its facts were last read, the date it shows.
   byPath.set('/compare', compareData.lastChecked);
   for (const c of compareData.competitors) byPath.set(`/compare/${c.slug}`, c.lastChecked);
-  byPath.set('/feed', fileDate(CHANGELOG));
+  byPath.set('/feed', fileDate(CHANGELOG_HERE));
   for (const { id, date } of productPages()) byPath.set(`/ecosystem/${id}`, date);
   // The home's words live in src/data/docs-home.ts as much as in the page file; the newer of the two dates it.
   byPath.set('/', newest([byPath.get('/'), fileDate('src/data/docs-home.ts')]) ?? TODAY);
@@ -440,7 +454,7 @@ export async function createSitemapItems<T extends SitemapItem>(params: {
   byPath.set('/sitemap', newest([...byPath.values()]) ?? '');
   const undated: string[] = [];
   const result = items.map((item) => {
-    const p = routeKey(item.url.slice(siteUrl.length) || '/');
+    const p = own(item.url.slice(siteUrl.length) || '/');
     const lastmod = byPath.get(p);
     if (!lastmod) undated.push(p);
     return { ...item, lastmod, changefreq: null, priority: null };

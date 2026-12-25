@@ -1,0 +1,53 @@
+---
+title: "MacKeeper से macleanup पर आना"
+description: "MacKeeper की सफ़ाई और अनइंस्टॉलर के लिए macleanup के सेक्शन, कहीं और से क्या लेना होगा, जैसे एंटीवायरस और VPN, और तारीख वाली तथ्य सूची।"
+topics: [compare, migration]
+keywords: [mackeeper alternative, mackeeper vs macleanup, mac cleanup without subscription]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# MacKeeper से आना
+
+MacKeeper एक सब्सक्रिप्शन है, जिसमें सफ़ाई के साथ एंटीवायरस, VPN, ऐडवेयर ब्लॉकिंग और डेटा लीक की निगरानी है। macleanup सिर्फ़ सफ़ाई है। बाकी में से किसी पर भरोसा हो, तो सब्सक्रिप्शन को छूने से पहले उसका विकल्प तय कर लें; यहाँ की कोई चीज़ उनकी जगह नहीं लेती।
+
+## सब्सक्रिप्शन का कौन-सा हिस्सा यहाँ है {/* #which-part-of-the-subscription-this-covers */}
+
+| MacKeeper में | macleanup में |
+|---|---|
+| बेकार फ़ाइलें और अनछुए ऐप | [`--profile minimal`](/reference/profiles) और [सेक्शन 21](/reference/sections#section-21) |
+| अवशेष हटाने वाला अनइंस्टॉलर | सेक्शन [21](/reference/sections#section-21) और [12](/reference/sections#section-12--orphaned-app-data) |
+| एंटीवायरस, VPN, ऐडवेयर ब्लॉकिंग, पहचान की निगरानी | कुछ नहीं |
+| 24/7 चैट सहायता | [GitHub issues](https://github.com/aoneahsan/macleanup/issues) |
+
+## कुछ भी रद्द करने से पहले आज़माएँ {/* #trying-it-before-you-cancel-anything */}
+
+1. सुरक्षित सेट का प्रीव्यू देखें। कमांड लाइन कोई खाता नहीं माँगती।
+
+   ```bash
+   npx macleanup --dry-run --all
+   ```
+
+2. वह प्रीव्यू अपने डेस्कटॉप पर एक फ़ाइल में लिखें और इत्मीनान से पढ़ें।
+
+   ```bash
+   npx macleanup --dry-run --all --no-color > ~/Desktop/macleanup-preview.txt
+   ```
+
+3. देखें कि कौन-से ऐप 100 दिन से नहीं खुले, जो डिफ़ॉल्ट सीमा है।
+
+   ```bash
+   npx macleanup --only 21 --dry-run
+   ```
+
+4. पहला असली रन एक छोटे सेक्शन का रखें, पूरे सेट का नहीं।
+
+   ```bash
+   npx macleanup --only 8
+   ```
+
+सेक्शन 8 सिर्फ़ आपकी अपनी, सबसे ऊपर के स्तर की वे अस्थायी फ़ाइलें हटाता है जो कम से कम दो दिन पुरानी हों, और उन्हें सीधे मिटाता है। उन्हें सिर्फ़ बैकअप वापस ला सकता है।
+
+## MacKeeper के प्लान और तथ्य, तारीख के साथ {/* #mackeepers-plans-and-rows-dated */}
+
+<RivalFacts slug="mackeeper" />

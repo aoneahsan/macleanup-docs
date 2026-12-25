@@ -1,0 +1,48 @@
+---
+title: "Pearcleaner سے macleanup پر آنا"
+description: "macleanup کی بچے ہوئے ڈیٹا کی تلاش اور بے کار ایپس کا سیکشن Pearcleaner کے سامنے، ساتھ کیش اور لاگ، کیا نہیں ہے، اور تاریخ والی جدول۔"
+topics: [compare, migration]
+keywords: [pearcleaner alternative, orphaned files mac, homebrew cache cleanup mac]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Pearcleaner سے آنا
+
+Pearcleaner ایپ سے شروع کرتا ہے؛ macleanup فائل کی قسم سے، اور ہر قسم کو ایک نمبر دیتا ہے۔ اگر آپ Finder میں دایاں کلک کر کے ایپس ہٹاتے ہیں، یا Homebrew پیکیج Pearcleaner سے سنبھالتے ہیں، تو اس کام کے لیے اسے رکھیں۔ اس کی بچی ہوئی فائلوں کی تلاش وہ حصہ ہے جس کا یہاں سیدھا متبادل ہے، اور macleanup وہ کیش، لاگ اور بلڈ فولڈر بھی دیکھتا ہے جو Pearcleaner نہیں دکھاتا۔
+
+## Pearcleaner کی سائیڈ بار، ایک ایک کر کے {/* #pearcleaners-sidebar-matched-up */}
+
+| Pearcleaner میں | macleanup میں |
+|---|---|
+| بچی ہوئی فائلوں کی تلاش | [سیکشن 12](/reference/sections#section-12--orphaned-app-data) |
+| ایپ ہٹانا | [سیکشن 21](/reference/sections#section-21) |
+| Homebrew مینیجر | [سیکشن 3](/reference/sections#section-3--package-manager-caches) صرف کیش صاف کرتا ہے |
+| ڈیولپمنٹ انوائرنمنٹ مینیجر | سیکشن [1](/reference/sections#section-1--xcode-caches-deriveddata-simulators)، [2](/reference/sections#section-2--android--gradle-caches)، [3](/reference/sections#section-3--package-manager-caches)، [4](/reference/sections#section-4--docker-prune)، یعنی `--profile dev` |
+| Finder میں دایاں کلک | کچھ نہیں |
+
+## بچی ہوئی فائلوں کی دونوں فہرستیں ملا کر دیکھنا {/* #checking-the-two-orphan-lists-against-each-other */}
+
+1. بچے ہوئے ڈیٹا کا پری ویو چلائیں اور وہی فولڈر ساتھ ہی Pearcleaner میں کھولیں۔ macleanup کی فہرست میں کوئی چیز تبھی آتی ہے جب کسی انسٹال شدہ ایپ کا اس سے تعلق نہ ہو اور اسے `--idle-days` دن سے چھوا نہ گیا ہو۔
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+2. پھر وہ فائلیں جو Pearcleaner نہیں دکھاتا: کیش، لاگ اور عارضی فائلیں۔
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+3. ڈیولپمنٹ والے Mac کے لیے `--profile dev` کا پری ویو دیکھیں۔ اس میں شامل سیکشن 23 بلڈ فولڈر ہمیشہ کے لیے ہٹاتا ہے، اور Docker والیوم کو تب تک نہیں چھوا جاتا جب تک آپ نہ کہیں۔
+
+   ```bash
+   npx macleanup --profile dev --dry-run
+   ```
+
+`--brew-autoremove` کو تب تک بند رکھیں جب تک یہ نہ پڑھ لیں کہ [یہ کیا خراب کر سکتا ہے](/reference/cli#brew-autoremove)۔
+
+## Pearcleaner کی قطاریں، ماخذ کے ساتھ {/* #pearcleaners-rows-with-sources */}
+
+<RivalFacts slug="pearcleaner" />

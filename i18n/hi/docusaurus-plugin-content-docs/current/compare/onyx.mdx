@@ -1,0 +1,52 @@
+---
+title: "OnyX से macleanup पर आना"
+description: "OnyX की कैश सफ़ाई और देखभाल macleanup के किन सेक्शन में है, OnyX में ही क्या रहता है, जैसे छिपी सेटिंग, और OnyX की सुविधाओं की तारीख वाली सूची।"
+topics: [compare, migration]
+keywords: [onyx alternative mac, onyx vs macleanup, mac maintenance command line]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# OnyX से आना
+
+OnyX हर macOS वर्शन के लिए अलग संस्करण निकालता है। macleanup macOS 11 और नए के लिए एक ही स्क्रिप्ट है। OnyX को Finder, Dock और Safari की छिपी सेटिंग या सिस्टम फ़ाइलें जाँचने के लिए खोला जाता हो, तो उसे रखें: वह सब यहाँ नहीं है। यहाँ आने वाला हिस्सा उसके सफ़ाई वाले काम हैं, और हर एक का सेक्शन नंबर है।
+
+## OnyX के टैब, सेक्शन की सूची के सामने {/* #onyxs-tabs-against-the-section-list */}
+
+| OnyX में | macleanup में |
+|---|---|
+| कैश मिटाना | सेक्शन [5](/reference/sections#section-5--user-caches), [6](/reference/sections#section-6), [19](/reference/sections#section-19--browser-caches) और [27](/reference/sections#section-27--macos-ui-maintenance) |
+| ऐप अनइंस्टॉल करना | [सेक्शन 21](/reference/sections#section-21), तय दिनों से अनछुए ऐप |
+| देखभाल के काम | [सेक्शन 13](/reference/sections#section-13--system-maintenance-periodic) `periodic` चलाता है और उसे sudo चाहिए |
+| Finder, Dock और Safari की छिपी सेटिंग | कुछ नहीं |
+| सिस्टम फ़ाइलें जाँचना, डेटाबेस दोबारा बनाना | कुछ नहीं |
+
+## OnyX वाला नियमित काम यहाँ बनाना {/* #rebuilding-your-onyx-routine */}
+
+1. कैश की हर परत का प्रीव्यू एक ही प्रोफ़ाइल में देखें। लॉग भी साथ आते हैं।
+
+   ```bash
+   npx macleanup --profile cache-only --dry-run
+   ```
+
+2. एडमिन पासवर्ड पास में नहीं है? सेक्शन 6 को sudo चाहिए, और `--no-sudo` के साथ वह आधा चलने के बजाय पूरा छोड़ा जाता है।
+
+   ```bash
+   npx macleanup --profile cache-only --no-sudo --dry-run
+   ```
+
+3. वह खोजें जो OnyX कभी नहीं दिखाता: हटाए जा चुके ऐप का डेटा।
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+4. जिस एक सेक्शन पर सबसे ज़्यादा भरोसा हो उसे चुनें, अकेला चलाएँ, और जवाब देने से पहले उसका सवाल पढ़ें।
+
+   ```bash
+   npx macleanup --only 7
+   ```
+
+## OnyX, जैसा उसके पेजों पर लिखा था {/* #onyx-as-its-pages-described-it */}
+
+<RivalFacts slug="onyx" />

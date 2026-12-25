@@ -1,0 +1,89 @@
+{
+  "releaseGate.block.title": {
+    "message": "Cette documentation a besoin de sa version la plus récente"
+  },
+  "releaseGate.block.since": {
+    "message": "Cette version du site est obligatoire depuis votre dernière visite."
+  },
+  "releaseGate.block.versions": {
+    "message": "Vous avez {running} · version requise : {version}"
+  },
+  "releaseGate.update": {
+    "message": "Mettre à jour"
+  },
+  "releaseGate.block.note": {
+    "message": "La page se recharge avec la nouvelle version. Rien de ce que vous avez choisi ici n’est perdu."
+  },
+  "releaseGate.notice": {
+    "message": "Une nouvelle version de cette documentation ({version}) est disponible. Elle sera obligatoire dès votre prochaine visite."
+  },
+  "releaseGate.later": {
+    "message": "Plus tard"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "Résultats de recherche pour « {query} »"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "Rechercher dans la documentation"
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "Partout"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "{count} document trouvé|{count} documents trouvés|{count} documents trouvés"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "Aucun document trouvé"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "Aucun résultat"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "Voir tous les résultats en dehors de « {context} »"
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "Voir tous les résultats dans « {context} »"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "Voir tous les résultats"
+  },
+  "theme.SearchBar.label": {
+    "message": "Rechercher"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(s’ouvre dans un nouvel onglet)"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "Développer le menu déroulant"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "Réduire le menu déroulant"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "mode système"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "Navigation principale"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "Barre latérale de la documentation"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "Auteurs"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "Cet auteur n’a pas encore écrit d’article."
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "Page en brouillon"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "Cette page est un brouillon. Elle n’est visible qu’en développement et sera exclue de la version de production."
+  },
+  "theme.blog.archive.title": {
+    "message": "Archives"
+  },
+  "theme.blog.archive.description": {
+    "message": "Archives"
+  }
+}

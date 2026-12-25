@@ -1,0 +1,48 @@
+---
+title: "MacCleaner Pro से macleanup पर आना"
+description: "MacCleaner Pro के टूल macleanup के किन सेक्शन से मेल खाते हैं, किसका कोई जोड़ नहीं, जैसे डुप्लिकेट और मेमोरी की सफ़ाई, और तारीख वाली तथ्य सूची।"
+topics: [compare, migration]
+keywords: [maccleaner pro alternative, nektony alternative, mac cache log cleaner free]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# MacCleaner Pro से आना
+
+MacCleaner Pro एक पैकेज में छह ऐप है; macleanup 28 सेक्शन वाली एक स्क्रिप्ट। डुप्लिकेट की खोज, मेमोरी की सफ़ाई या डिस्क का दृश्य विश्लेषण काम आता हो, तो वे MacCleaner Pro में ही रहते हैं। कैश, लॉग, अनइंस्टॉल और अवशेषों की सफ़ाई, हर एक का यहाँ एक सेक्शन नंबर है।
+
+## छह ऐप, सेक्शन के हिसाब से {/* #the-six-apps-mapped-to-sections */}
+
+| MacCleaner Pro में | macleanup में |
+|---|---|
+| कैश और लॉग साफ़ करना | `--profile cache-only` |
+| App Cleaner & Uninstaller | [सेक्शन 21](/reference/sections#section-21) |
+| ऐप के अवशेष | [सेक्शन 12](/reference/sections#section-12--orphaned-app-data) |
+| डिस्क की जगह का विश्लेषण | [सेक्शन 26](/reference/sections#section-26--disk-usage-report), टेक्स्ट में |
+| डुप्लिकेट की खोज, मेमोरी की सफ़ाई | कुछ नहीं |
+
+## चलाने से पहले पढ़ना {/* #reading-before-running */}
+
+1. स्क्रिप्ट को कुछ भी मिटाने देने से पहले उसे पढ़ें। वह [सार्वजनिक](https://github.com/aoneahsan/macleanup) है, और [Node के बिना वाली कॉपी](/getting-started/installation#method-3--direct-git-checkout-no-node-required) उसे सीधे क्लोन से चलाती है।
+
+2. कैश वाली प्रोफ़ाइल का प्रीव्यू देखें, यानी सेक्शन `3, 5, 6, 7, 9, 19`।
+
+   ```bash
+   npx macleanup --profile cache-only --dry-run
+   ```
+
+3. अवशेष, अनछुए ऐप और फ़ोल्डर के साइज़ एक ही सूची में देखने के लिए audit प्रोफ़ाइल का प्रीव्यू देखें।
+
+   ```bash
+   npx macleanup --profile audit --dry-run
+   ```
+
+4. सेक्शन 26 सिर्फ़ रिपोर्ट देता है, इसलिए उसका असली रन तुरंत चलाना सुरक्षित है।
+
+   ```bash
+   npx macleanup --only 26
+   ```
+
+## MacCleaner Pro के तथ्य, तारीख के साथ {/* #maccleaner-pros-rows-dated */}
+
+<RivalFacts slug="maccleaner-pro" />

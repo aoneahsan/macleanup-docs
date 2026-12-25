@@ -16,6 +16,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {type Redirect, seoRedirects} from './seo-redirects.mts';
 import {homeProblems} from './seo-contract-home.mts';
+import {languageProblems} from './language-contract.mts';
 
 const PAGE_EXCEPTIONS = new Set(['404.html', 'search/index.html']);
 /** macleanup's page on the builder's portfolio, linked do-follow from the footer of every page. */
@@ -151,6 +152,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const locale of builtLocales) {
     problems.push(...checkLocale({outDir: path.join(buildDir, locale), prefix: `/${locale}`, siteUrl, redirects, skip: new Set()}));
   }
+  problems.push(...languageProblems(siteDir, siteUrl));
   if (problems.length > 0) {
     process.stderr.write(`seo-contract: ${problems.length} problem(s)\n${problems.slice(0, 60).join('\n')}\n`);
     process.exit(1);

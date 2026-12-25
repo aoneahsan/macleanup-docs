@@ -1,0 +1,104 @@
+{
+  "releaseGate.block.title": {
+    "message": "يحتاج هذا التوثيق إلى إصداره الأحدث"
+  },
+  "releaseGate.block.since": {
+    "message": "أصبح هذا الإصدار من الموقع إلزاميًا منذ زيارتك الأخيرة."
+  },
+  "releaseGate.block.versions": {
+    "message": "لديك {running} · المطلوب {version}"
+  },
+  "releaseGate.update": {
+    "message": "التحديث الآن"
+  },
+  "releaseGate.block.note": {
+    "message": "يُعاد تحميل الصفحة بالإصدار الجديد. لا يضيع شيء مما اخترته هنا."
+  },
+  "releaseGate.notice": {
+    "message": "صدر إصدار جديد من هذا التوثيق ({version}). سيصبح إلزاميًا ابتداءً من زيارتك القادمة."
+  },
+  "releaseGate.later": {
+    "message": "لاحقًا"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "نتائج البحث عن «{query}»"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "البحث في التوثيق"
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "في كل مكان"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "لم يُعثر على أي مستند|عُثر على مستند واحد|عُثر على مستندين|عُثر على {count} مستندات|عُثر على {count} مستندًا|عُثر على {count} مستند"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "لم يُعثر على أي مستند"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "لا توجد نتائج"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "عرض كل النتائج خارج «{context}»"
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "عرض كل النتائج ضمن «{context}»"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "عرض كل النتائج"
+  },
+  "theme.SearchBar.label": {
+    "message": "بحث"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(يُفتح في علامة تبويب جديدة)"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "فتح القائمة المنسدلة"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "طي القائمة المنسدلة"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "وضع النظام"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "توسيع فئة الشريط الجانبي '{label}'"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "طي فئة الشريط الجانبي '{label}'"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "الرئيسي"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "الشريط الجانبي للتوثيق"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "المؤلفون"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "لم يكتب هذا المؤلف أي مقالات بعد."
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "صفحة غير مدرجة"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "هذه الصفحة غير مدرجة. لن تفهرسها محركات البحث، ولا يصل إليها إلا من لديه رابط مباشر."
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "صفحة مسودة"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "هذه الصفحة مسودة. تظهر أثناء التطوير فقط ولا تدخل في نسخة الإنتاج."
+  },
+  "theme.admonition.warning": {
+    "message": "تحذير"
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "إغلاق شريط التنقل"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "فتح شريط التنقل أو إغلاقه"
+  }
+}

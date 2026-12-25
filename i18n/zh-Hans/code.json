@@ -1,0 +1,95 @@
+{
+  "releaseGate.block.title": {
+    "message": "文档需要更新到新版本"
+  },
+  "releaseGate.block.since": {
+    "message": "自你上次访问以来，本站的这个版本已成为必需版本。"
+  },
+  "releaseGate.block.versions": {
+    "message": "当前版本 {running} · 需要 {version}"
+  },
+  "releaseGate.update": {
+    "message": "立即更新"
+  },
+  "releaseGate.block.note": {
+    "message": "页面会以新版本重新加载，你在这里的选择都会保留。"
+  },
+  "releaseGate.notice": {
+    "message": "文档有新版本（{version}）。从你下次访问起必须使用新版本。"
+  },
+  "releaseGate.later": {
+    "message": "稍后"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "“{query}”的搜索结果"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "搜索文档"
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "全部"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "找到 {count} 篇文档"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "没有找到文档"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "没有结果"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "查看“{context}”以外的所有结果"
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "查看“{context}”中的所有结果"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "查看所有结果"
+  },
+  "theme.SearchBar.label": {
+    "message": "搜索"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "（在新标签页中打开）"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "展开下拉菜单"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "收起下拉菜单"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "跟随系统"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "展开侧边栏分类“{label}”"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "收起侧边栏分类“{label}”"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "主导航"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "文档侧边栏"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "作者"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "这位作者还没有发表文章。"
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "未列出的页面"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "此页面未列出。搜索引擎不会收录它，只有拥有直接链接的用户才能访问。"
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "草稿页面"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "此页面是草稿，只在开发环境中可见，不会进入正式版本。"
+  }
+}

@@ -1,0 +1,51 @@
+---
+title: "mac-cleanup-py سے macleanup پر آنا"
+description: "macleanup کے نمبر والے سیکشن mac-cleanup-py کے ماڈیول کے سامنے: Python یا Node کے بغیر git کی کاپی سے چلانا، زیادہ سیکشن، اور ایک جدول۔"
+topics: [compare, migration]
+keywords: [mac-cleanup-py alternative, mac cleanup script, bash mac cleanup]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# mac-cleanup-py سے آنا
+
+اس فہرست میں mac-cleanup-py سب سے قریبی پڑوسی ہے: کمانڈ لائن کی صفائی، جس کا کوڈ پڑھا جا سکتا ہے۔ اگر آپ کے پاس Python پہلے سے چل رہا ہے اور pip یا Homebrew سے انسٹال کرنا پسند ہے، تو وہ کام کر دیتا ہے۔ منتقل ہونا زیادہ تر ناموں کا فرق ہے۔ نام والے ماڈیول نمبر والے سیکشن بن جاتے ہیں، اور انہیں `--only` سے چنا جاتا ہے۔
+
+## ماڈیول کی جگہ سیکشن نمبر {/* #modules-become-section-numbers */}
+
+| mac-cleanup-py میں | macleanup میں |
+|---|---|
+| `pip3 install` یا `brew install` | `npx macleanup`، یا [Node کے بغیر git کی کاپی](/getting-started/installation#method-3--direct-git-checkout-no-node-required) |
+| کیش صاف کرنا | سیکشن [3](/reference/sections#section-3--package-manager-caches) اور [5](/reference/sections#section-5--user-caches) |
+| لاگ حذف کرنا | [سیکشن 7](/reference/sections#section-7--logs) |
+| ہر ٹول کا الگ ماڈیول | `--only`،‏ [سیکشن نمبروں](/reference/sections) کے ساتھ |
+| ماڈیول کا محفوظ کیا ہوا مجموعہ | [پروفائل](/reference/profiles) اور [`~/.macleanuprc`](/reference/configuration) |
+
+جو زیادہ ملتا ہے وہ سیکشن 12 (ایپس کا بچا ہوا ڈیٹا) اور سیکشن 21 (بے کار ایپس) ہیں۔ ان میں سے کوئی `--all` کے ساتھ نہیں چلتا۔
+
+## کلون سے، صرف bash کے ساتھ {/* #from-a-clone-with-bash-and-nothing-else */}
+
+1. کلون کریں اور سیکشنز کی فہرست دیکھیں۔ نہ Python، نہ Node۔
+
+   ```bash
+   git clone https://github.com/aoneahsan/macleanup.git
+   cd macleanup
+   chmod +x macleanup.sh
+   ./macleanup.sh --list
+   ```
+
+2. ان تین سیکشنز کا پری ویو دیکھیں جو آپ کے ماڈیول کی فہرست کی جگہ لیتے ہیں۔
+
+   ```bash
+   ./macleanup.sh --only "3,5,7" --dry-run
+   ```
+
+3. اسے اپنے اسکرپٹ میں لگانا ہے؟ واقعات کی اسٹریم NDJSON میں ہے، اور اس کا اسکیما [`--json-events`](/reference/json-events) میں درج ہے۔
+
+   ```bash
+   ./macleanup.sh --only "3,5,7" --dry-run --json-events
+   ```
+
+## mac-cleanup-py کی قطاریں، تاریخ کے ساتھ {/* #mac-cleanup-pys-rows-dated */}
+
+<RivalFacts slug="mac-cleanup-py" />

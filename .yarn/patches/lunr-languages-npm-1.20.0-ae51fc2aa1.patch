@@ -1,0 +1,63 @@
+diff --git a/lunr.hi.js b/lunr.hi.js
+index ed6a0c5bdb9e5c1074aaa3721387cd8901347063..b2faf6658dccd32f92efb84ccd78a0c3aeb09eaf 100644
+--- a/lunr.hi.js
++++ b/lunr.hi.js
+@@ -106,15 +106,7 @@
+ 
+     var segmenter = lunr.wordcut;
+     segmenter.init();
+-    lunr.hi.tokenizer = function(obj) {
+-      if (!arguments.length || obj == null || obj == undefined) return []
+-      if (Array.isArray(obj)) return obj.map(function(t) {
+-        return isLunr2 ? new lunr.Token(t.toLowerCase()) : t.toLowerCase()
+-      });
+-
+-      var str = obj.toString().toLowerCase().replace(/^\s+/, '');
+-      return segmenter.cut(str).split('|');
+-    }
++    /* Hindi puts spaces between its words, so lunr's own tokenizer splits it, and keeps each word's position. */
+ 
+     lunr.Pipeline.registerFunction(lunr.hi.stemmer, 'stemmer-hi');
+     lunr.Pipeline.registerFunction(lunr.hi.stopWordFilter, 'stopWordFilter-hi');
+diff --git a/lunr.ur.js b/lunr.ur.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..ae5a7cd50f7777ebd36a271e12a308bc9ca15b78
+--- /dev/null
++++ b/lunr.ur.js
+@@ -0,0 +1,36 @@
++/*!
++ * Urdu for lunr: its letters, so the trimmer keeps them. Words are matched as written: Urdu has no stemmer here.
++ */
++;
++(function(root, factory) {
++  if (typeof define === 'function' && define.amd) {
++    define(factory)
++  } else if (typeof exports === 'object') {
++    module.exports = factory()
++  } else {
++    factory()(root.lunr);
++  }
++}(this, function() {
++  return function(lunr) {
++    if ('undefined' === typeof lunr) {
++      throw new Error('Lunr is not present. Please include / require Lunr before this script.');
++    }
++    if ('undefined' === typeof lunr.stemmerSupport) {
++      throw new Error('Lunr stemmer support is not present. Please include / require Lunr stemmer support before this script.');
++    }
++
++    lunr.ur = function() {
++      this.pipeline.reset();
++      this.pipeline.add(lunr.ur.trimmer);
++      if (this.searchPipeline) {
++        this.searchPipeline.reset();
++      }
++    };
++
++    /* Arabic-script letters, marks and digits, without the comma, semicolon, question mark and full stop. */
++    lunr.ur.wordCharacters = '\u0610-\u061a\u0620-\u0669\u066e-\u06d3\u06d5-\u06ff\u0750-\u077f';
++    lunr.ur.trimmer = lunr.trimmerSupport.generateTrimmer(lunr.ur.wordCharacters);
++
++    lunr.Pipeline.registerFunction(lunr.ur.trimmer, 'trimmer-ur');
++  };
++}))

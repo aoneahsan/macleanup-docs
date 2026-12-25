@@ -11,7 +11,7 @@ keywords: [macleanup changelog, macleanup versions, macleanup 5.2.2, macleanup 5
 
 **各リリースの主な内容を、新しい順に載せています。** 正式で完全な変更履歴は、ソースと一緒にあります：[CHANGELOG.md](https://github.com/aoneahsan/macleanup/blob/main/CHANGELOG.md)。バージョンは[セマンティックバージョニング](https://semver.org)に従います。
 
-このドキュメントの対象は**5.3.2**です。インストールや更新の前に、公開されているバージョンを`macleanup --check-update`で確かめてください。
+このドキュメントの対象は**5.3.3**です。インストールや更新の前に、公開されているバージョンを`macleanup --check-update`で確かめてください。
 
 ```bash
 macleanup --version        # お使いのバージョン
@@ -19,6 +19,12 @@ macleanup --check-update   # 公開されているバージョン
 ```
 
 5.0.0より前の項目は、当時の名前で書いています。
+
+## 5.3.3：プレビューに、実行で削除するものをすべて表示 {#533--a-preview-lists-everything-the-run-deletes}
+
+*2026-12-25公開。*
+
+- `--only`や`--profile`を付けたとき、`--dry-run`は、先に質問をする手順を表示していませんでした。同じ実行に`--yes`を付けると、その手順は実行されていました。今後はプレビューに表示します。対象は、ブラウザのキャッシュ（19）、シミュレータの全データ（1）、古いGradleディストリビューション（2）、Docker（4）、ローカルスナップショット（11）、深いキャッシュ（14）、システムのフォントキャッシュ（27）です。
 
 ## 5.3.2：READMEのセクション表を訂正 {#532--the-readmes-section-table-corrected}
 

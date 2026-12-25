@@ -89,7 +89,7 @@ flowchart LR
 
 | | |
 |---|---|
-| الحزمة | [`macleanup` على npm](https://www.npmjs.com/package/macleanup)، والإصدار الموثّق حاليًا **5.3.2** |
+| الحزمة | [`macleanup` على npm](https://www.npmjs.com/package/macleanup)، والإصدار الموثّق حاليًا **5.3.3** |
 | الأمر المثبّت | `macleanup` |
 | الشيفرة المصدرية | [github.com/aoneahsan/macleanup](https://github.com/aoneahsan/macleanup) |
 | المتطلبات | macOS 11+ وbash 3.2+، ولا يلزم Node إلا مع `npx` أو تثبيت npm عام |

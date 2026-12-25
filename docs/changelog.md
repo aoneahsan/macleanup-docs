@@ -14,7 +14,7 @@ changelog lives with the source:
 [CHANGELOG.md](https://github.com/aoneahsan/macleanup/blob/main/CHANGELOG.md).
 Versions follow [semantic versioning](https://semver.org).
 
-This documentation describes **5.3.2**. Verify the published version with
+This documentation describes **5.3.3**. Verify the published version with
 `macleanup --check-update` before installing or updating.
 
 ```bash
@@ -23,6 +23,12 @@ macleanup --check-update   # what is published
 ```
 
 Entries before 5.0.0 use the names that were current at the time.
+
+## 5.3.3 — a preview lists everything the run deletes
+
+*Released 2026-12-25.*
+
+- With `--only` or `--profile`, `--dry-run` left out the steps that ask a question first, although the same run with `--yes` carried them out. It now shows them: browser caches (19), all simulator data (1), old Gradle distributions (2), Docker (4), local snapshots (11), the deep cache (14) and the system font cache (27).
 
 ## 5.3.2 — the README's section table corrected
 

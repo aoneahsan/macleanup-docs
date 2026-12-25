@@ -89,7 +89,7 @@ flowchart LR
 
 | | |
 |---|---|
-| Paquet | [`macleanup` sur npm](https://www.npmjs.com/package/macleanup) — version documentée actuelle **5.3.2** |
+| Paquet | [`macleanup` sur npm](https://www.npmjs.com/package/macleanup) — version documentée actuelle **5.3.3** |
 | Commande installée | `macleanup` |
 | Code source | [github.com/aoneahsan/macleanup](https://github.com/aoneahsan/macleanup) |
 | Configuration requise | macOS 11+, bash 3.2+ ; Node seulement si vous utilisez `npx` ou une installation npm globale |

@@ -41,7 +41,7 @@ const SITE_URL = 'https://macleanup-docs.aoneahsan.com';
  */
 const BLOG_DIR = fileURLToPath(new URL('./blog', import.meta.url));
 const HAS_POSTS = existsSync(BLOG_DIR) && readdirSync(BLOG_DIR).some((name) => name.endsWith('.md') || name.endsWith('.mdx'));
-const PKG_VERSION = '5.3.2';
+const PKG_VERSION = '5.3.3';
 // Update flow, layer 2: this docs build's own version and where its release record is read.
 // The URL and publishable key are public by design (the desktop app ships them too).
 const DOCS_VERSION: string = require('./package.json').version;

@@ -11,7 +11,7 @@ keywords: [macleanup changelog, macleanup versions, macleanup 5.2.2, macleanup 5
 
 **Lo más destacado de cada versión, de la más nueva a la más antigua.** El registro de cambios completo y de referencia está con el código: [CHANGELOG.md](https://github.com/aoneahsan/macleanup/blob/main/CHANGELOG.md). Las versiones siguen el [versionado semántico](https://semver.org).
 
-Esta documentación describe la **5.3.2**. Comprueba la versión publicada con `macleanup --check-update` antes de instalar o actualizar.
+Esta documentación describe la **5.3.3**. Comprueba la versión publicada con `macleanup --check-update` antes de instalar o actualizar.
 
 ```bash
 macleanup --version        # la que tienes
@@ -19,6 +19,12 @@ macleanup --check-update   # la que está publicada
 ```
 
 Las entradas anteriores a la 5.0.0 usan los nombres vigentes en su momento.
+
+## 5.3.3: la vista previa muestra todo lo que elimina la ejecución {#533--a-preview-lists-everything-the-run-deletes}
+
+*Publicada el 2026-12-25.*
+
+- Con `--only` o `--profile`, `--dry-run` omitía los pasos que antes hacen una pregunta, aunque la misma ejecución con `--yes` los llevaba a cabo. Ahora los muestra: cachés de navegadores (19), todos los datos de simuladores (1), distribuciones antiguas de Gradle (2), Docker (4), instantáneas locales (11), la caché profunda (14) y la caché de fuentes del sistema (27).
 
 ## 5.3.2: corregida la tabla de secciones del README {#532--the-readmes-section-table-corrected}
 

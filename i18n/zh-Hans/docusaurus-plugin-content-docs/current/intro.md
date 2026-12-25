@@ -89,7 +89,7 @@ flowchart LR
 
 | | |
 |---|---|
-| 软件包 | [npm 上的 `macleanup`](https://www.npmjs.com/package/macleanup)，本文档当前对应版本 **5.3.2** |
+| 软件包 | [npm 上的 `macleanup`](https://www.npmjs.com/package/macleanup)，本文档当前对应版本 **5.3.3** |
 | 安装的命令 | `macleanup` |
 | 源代码 | [github.com/aoneahsan/macleanup](https://github.com/aoneahsan/macleanup) |
 | 系统要求 | macOS 11+、bash 3.2+；只有使用 `npx` 或 npm 全局安装时才需要 Node |

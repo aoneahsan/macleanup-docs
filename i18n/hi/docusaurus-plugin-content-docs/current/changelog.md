@@ -11,7 +11,7 @@ keywords: [macleanup changelog, macleanup versions, macleanup 5.2.2, macleanup 5
 
 **हर रिलीज़ की मुख्य बातें, सबसे नई पहले।** आधिकारिक और पूरा चेंजलॉग सोर्स के साथ है: [CHANGELOG.md](https://github.com/aoneahsan/macleanup/blob/main/CHANGELOG.md)। वर्शन [semantic versioning](https://semver.org) के हिसाब से चलते हैं।
 
-यह डॉक्यूमेंटेशन **5.3.2** का है। इंस्टॉल या अपडेट करने से पहले प्रकाशित वर्शन `macleanup --check-update` से जाँचें।
+यह डॉक्यूमेंटेशन **5.3.3** का है। इंस्टॉल या अपडेट करने से पहले प्रकाशित वर्शन `macleanup --check-update` से जाँचें।
 
 ```bash
 macleanup --version        # आपके पास क्या है
@@ -19,6 +19,12 @@ macleanup --check-update   # क्या प्रकाशित है
 ```
 
 5.0.0 से पहले की प्रविष्टियों में उस समय के नाम हैं।
+
+## 5.3.3 — प्रीव्यू में वह सब दिखता है जो रन मिटाता है {#533--a-preview-lists-everything-the-run-deletes}
+
+*2026-12-25 को जारी।*
+
+- `--only` या `--profile` के साथ `--dry-run` वे चरण छोड़ देता था जो पहले सवाल पूछते हैं, जबकि `--yes` वाला वही रन उन्हें पूरा करता था। अब वे दिखते हैं: ब्राउज़र कैश (19), सिम्युलेटर का सारा डेटा (1), पुराने Gradle वितरण (2), Docker (4), लोकल स्नैपशॉट (11), गहरा कैश (14) और सिस्टम फ़ॉन्ट कैश (27)।
 
 ## 5.3.2 — README की सेक्शन सूची ठीक की गई {#532--the-readmes-section-table-corrected}
 

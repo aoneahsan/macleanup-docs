@@ -89,7 +89,7 @@ flowchart LR
 
 | | |
 |---|---|
-| پیکیج | [npm پر `macleanup`](https://www.npmjs.com/package/macleanup)، دستاویزات کا موجودہ ورژن **5.3.2** |
+| پیکیج | [npm پر `macleanup`](https://www.npmjs.com/package/macleanup)، دستاویزات کا موجودہ ورژن **5.3.3** |
 | انسٹال ہونے والی کمانڈ | `macleanup` |
 | سورس | [github.com/aoneahsan/macleanup](https://github.com/aoneahsan/macleanup) |
 | کیا چاہیے | macOS 11+،‏ bash 3.2+؛ Node صرف `npx` یا npm کے گلوبل انسٹال کے لیے |

@@ -11,7 +11,7 @@ keywords: [macleanup changelog, macleanup versions, macleanup 5.2.2, macleanup 5
 
 **每个版本的要点，最新的在前**。权威而完整的更新日志和源代码放在一起：[CHANGELOG.md](https://github.com/aoneahsan/macleanup/blob/main/CHANGELOG.md)。版本号遵循[语义化版本](https://semver.org)。
 
-本文档说明的是 **5.3.2**。安装或更新之前，请用 `macleanup --check-update` 核实已发布的版本。
+本文档说明的是 **5.3.3**。安装或更新之前，请用 `macleanup --check-update` 核实已发布的版本。
 
 ```bash
 macleanup --version        # 你现在的版本
@@ -19,6 +19,12 @@ macleanup --check-update   # 已发布的版本
 ```
 
 5.0.0 之前的条目使用当时的名称。
+
+## 5.3.3：预览会列出运行将删除的全部内容 {#533--a-preview-lists-everything-the-run-deletes}
+
+*发布于 2026-12-25。*
+
+- 使用 `--only` 或 `--profile` 时，`--dry-run` 过去会漏掉需要先提问的步骤，而同样的运行加上 `--yes` 却会执行它们。现在预览会显示这些步骤：浏览器缓存（19）、全部模拟器数据（1）、旧的 Gradle 发行版（2）、Docker（4）、本地快照（11）、深层缓存（14）和系统字体缓存（27）。
 
 ## 5.3.2：修正 README 的清理项表格 {#532--the-readmes-section-table-corrected}
 

@@ -212,7 +212,7 @@
   "Which layers does it cover?": "¿Qué capas cubre?",
   "In a browser: cookies, localStorage and IndexedDB. In an app: the storage of the phone.": "En un navegador: cookies, localStorage e IndexedDB. En una app: el almacenamiento del teléfono.",
   "Where is a secret written?": "¿Dónde se escribe un secreto?",
-  "To the Keychain on iOS, and to encrypted preferences on Android.": "En el llavero de iOS y en las preferencias cifradas de Android.",
+  "In the Keychain on iOS, and encrypted with a Keystore key on Android.": "En el llavero en iOS y cifrados con una clave de Keystore en Android.",
   "What does it bring along?": "¿Qué trae consigo?",
   "Nothing. It has no dependencies.": "Nada. No tiene dependencias."
 }

@@ -45,5 +45,5 @@
   "Foods are indexed by nutrient, feeling and time of day, and each nutrient figure is worked out for a single serving.": "食品を、栄養素、体調、時間帯から引けます。栄養素の数値は、どれも1食分で計算しています。",
   "Reads Slack through read-only permissions, writes to your Firebase project, and catches up on the next run after a missed sync.": "読み取り専用の権限でSlackを読み、ご自身のFirebaseプロジェクトに書き込みます。同期を1回逃しても、次の実行で追いつきます。",
   "A send job built from contacts, a CSV or typed numbers waits unsent until released, then the phone sends with gaps and can pause.": "連絡先、CSV、または入力した番号から作った送信ジョブは、許可するまで送らずに待ちます。許可すると、スマートフォンが間隔を空けて送り、一時停止もできます。",
-  "Routes each value through one interface to the right storage layer; secrets go to the iOS Keychain or Android encrypted preferences.": "1つのインターフェースから、それぞれの値を適切な保存先に振り分けます。秘密の値は、iOSのキーチェーンかAndroidの暗号化された設定に入ります。"
+  "Routes each value through one interface to the right storage layer; secrets go to the iOS Keychain or, on Android, are encrypted with a Keystore key.": "1つのインターフェースから、それぞれの値を適切な保存先に振り分けます。秘密の値は、iOSではキーチェーンに入り、AndroidではKeystoreの鍵で暗号化されます。"
 }

@@ -212,7 +212,7 @@
   "Which layers does it cover?": "इसमें कौन-सी परतें आती हैं?",
   "In a browser: cookies, localStorage and IndexedDB. In an app: the storage of the phone.": "ब्राउज़र में: कुकी, localStorage और IndexedDB। ऐप में: फ़ोन का स्टोरेज।",
   "Where is a secret written?": "गुप्त चीज़ कहाँ लिखी जाती है?",
-  "To the Keychain on iOS, and to encrypted preferences on Android.": "iOS पर Keychain में, और Android पर एन्क्रिप्ट की हुई प्रेफ़रेंस में।",
+  "In the Keychain on iOS, and encrypted with a Keystore key on Android.": "iOS पर Keychain में, और Android पर Keystore की कुंजी से एन्क्रिप्ट होकर।",
   "What does it bring along?": "यह साथ में क्या लाता है?",
   "Nothing. It has no dependencies.": "कुछ नहीं। इसकी कोई डिपेंडेंसी नहीं है।"
 }

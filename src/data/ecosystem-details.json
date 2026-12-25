@@ -447,7 +447,7 @@
       },
       {
         "q": "Where is a secret written?",
-        "a": "To the Keychain on iOS, and to encrypted preferences on Android."
+        "a": "In the Keychain on iOS, and encrypted with a Keystore key on Android."
       },
       {
         "q": "What does it bring along?",

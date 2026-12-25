@@ -45,5 +45,5 @@
   "Foods are indexed by nutrient, feeling and time of day, and each nutrient figure is worked out for a single serving.": "کھانے غذائی جز، کیفیت اور دن کے وقت کے حساب سے درج ہیں، اور ہر غذائی عدد ایک سرونگ کے لیے نکالا جاتا ہے۔",
   "Reads Slack through read-only permissions, writes to your Firebase project, and catches up on the next run after a missed sync.": "Slack کو صرف پڑھنے کی اجازتوں سے پڑھتا ہے، آپ کے Firebase پروجیکٹ میں لکھتا ہے، اور کوئی سنک رہ جائے تو اگلے رن میں پورا کر لیتا ہے۔",
   "A send job built from contacts, a CSV or typed numbers waits unsent until released, then the phone sends with gaps and can pause.": "رابطوں، CSV یا لکھے ہوئے نمبروں سے بنا بھیجنے کا کام جاری کیے جانے تک رکا رہتا ہے، پھر فون وقفے دے کر بھیجتا ہے اور روکا جا سکتا ہے۔",
-  "Routes each value through one interface to the right storage layer; secrets go to the iOS Keychain or Android encrypted preferences.": "ہر قدر کو ایک ہی انٹرفیس سے ذخیرے کی صحیح تہہ تک پہنچاتا ہے؛ راز iOS Keychain یا Android کی انکرپٹڈ ترجیحات میں جاتے ہیں۔"
+  "Routes each value through one interface to the right storage layer; secrets go to the iOS Keychain or, on Android, are encrypted with a Keystore key.": "ہر قدر کو ایک ہی انٹرفیس سے ذخیرے کی صحیح تہہ تک پہنچاتا ہے؛ راز iOS Keychain میں جاتے ہیں، اور Android پر Keystore کی کلید سے انکرپٹ ہوتے ہیں۔"
 }

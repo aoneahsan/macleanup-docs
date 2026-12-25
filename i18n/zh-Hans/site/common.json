@@ -45,5 +45,5 @@
   "Foods are indexed by nutrient, feeling and time of day, and each nutrient figure is worked out for a single serving.": "食物按营养素、感受和一天中的时段编成索引，每个营养数值都按一份的量计算。",
   "Reads Slack through read-only permissions, writes to your Firebase project, and catches up on the next run after a missed sync.": "用只读权限读取 Slack，写入你的 Firebase 项目；漏掉一次同步，下次运行时补上。",
   "A send job built from contacts, a CSV or typed numbers waits unsent until released, then the phone sends with gaps and can pause.": "由联系人、CSV 或手动输入的号码组成的发送任务，在放行之前不会发出；之后手机隔一段时间发一条，也可以暂停。",
-  "Routes each value through one interface to the right storage layer; secrets go to the iOS Keychain or Android encrypted preferences.": "用一个接口把每个值送到合适的存储层；机密内容存入 iOS 钥匙串或 Android 加密偏好设置。"
+  "Routes each value through one interface to the right storage layer; secrets go to the iOS Keychain or, on Android, are encrypted with a Keystore key.": "用一个接口把每个值送到合适的存储层；机密内容存入 iOS 钥匙串，在 Android 上则用 Keystore 密钥加密。"
 }

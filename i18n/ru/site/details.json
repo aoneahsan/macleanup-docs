@@ -212,7 +212,7 @@
   "Which layers does it cover?": "Какие хранилища он охватывает?",
   "In a browser: cookies, localStorage and IndexedDB. In an app: the storage of the phone.": "В браузере: cookies, localStorage и IndexedDB. В приложении: хранилище телефона.",
   "Where is a secret written?": "Куда записывается секрет?",
-  "To the Keychain on iOS, and to encrypted preferences on Android.": "В Keychain на iOS и в зашифрованные настройки на Android.",
+  "In the Keychain on iOS, and encrypted with a Keystore key on Android.": "В Keychain на iOS, а на Android они шифруются ключом из Keystore.",
   "What does it bring along?": "Что он приносит с собой?",
   "Nothing. It has no dependencies.": "Ничего. Зависимостей у него нет."
 }

@@ -212,7 +212,7 @@
   "Which layers does it cover?": "它涵盖哪些层？",
   "In a browser: cookies, localStorage and IndexedDB. In an app: the storage of the phone.": "在浏览器中：cookie、localStorage 和 IndexedDB。在 App 中：手机的存储。",
   "Where is a secret written?": "机密内容写到哪里？",
-  "To the Keychain on iOS, and to encrypted preferences on Android.": "在 iOS 上写入钥匙串，在 Android 上写入加密偏好设置。",
+  "In the Keychain on iOS, and encrypted with a Keystore key on Android.": "在 iOS 上写入钥匙串，在 Android 上用 Keystore 密钥加密。",
   "What does it bring along?": "它会带来什么？",
   "Nothing. It has no dependencies.": "什么都不会。它没有依赖。"
 }

@@ -212,7 +212,7 @@
   "Which layers does it cover?": "どの層に対応していますか？",
   "In a browser: cookies, localStorage and IndexedDB. In an app: the storage of the phone.": "ブラウザではCookie、localStorage、IndexedDB。アプリでは、スマートフォンの保存領域です。",
   "Where is a secret written?": "秘密の値はどこに書き込まれますか？",
-  "To the Keychain on iOS, and to encrypted preferences on Android.": "iOSではキーチェーン、Androidでは暗号化された設定です。",
+  "In the Keychain on iOS, and encrypted with a Keystore key on Android.": "iOSではキーチェーンに入り、AndroidではKeystoreの鍵で暗号化されます。",
   "What does it bring along?": "一緒に入ってくるものは？",
   "Nothing. It has no dependencies.": "何もありません。依存関係はゼロです。"
 }

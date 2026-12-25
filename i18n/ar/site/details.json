@@ -212,7 +212,7 @@
   "Which layers does it cover?": "ما الطبقات التي يغطيها؟",
   "In a browser: cookies, localStorage and IndexedDB. In an app: the storage of the phone.": "في المتصفح: ملفات تعريف الارتباط وlocalStorage وIndexedDB. وفي التطبيق: تخزين الهاتف.",
   "Where is a secret written?": "أين يُكتب السر؟",
-  "To the Keychain on iOS, and to encrypted preferences on Android.": "في Keychain على iOS، وفي تفضيلات مشفرة على Android.",
+  "In the Keychain on iOS, and encrypted with a Keystore key on Android.": "في Keychain على iOS، ومشفّرة بمفتاح من Keystore على Android.",
   "What does it bring along?": "ما الذي يجلبه معه؟",
   "Nothing. It has no dependencies.": "لا شيء. ليست له تبعيات."
 }

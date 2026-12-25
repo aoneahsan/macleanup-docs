@@ -242,5 +242,5 @@ macleanup est **sous licence MIT** : utilisez-le, copiez-le, modifiez-le, fusi
 ## Suite {#next}
 
 - [Présentation](/intro) — ce que fait la version actuelle.
-- [Référence de la ligne de commande](/reference/cli) — toutes les options de la 4.7.1.
+- [Référence de la ligne de commande](/reference/cli) — toutes les options, avec leur valeur par défaut.
 - [Récupération](/recovery) — l’incident de la 4.3.0 en entier.

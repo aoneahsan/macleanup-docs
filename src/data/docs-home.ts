@@ -5,7 +5,7 @@
  */
 
 /** The day these words last changed; shown on the page and checked by the SEO contract. */
-export const HOME_UPDATED = '2026-12-21';
+export const HOME_UPDATED = '2026-12-25';
 
 /** The one-sentence definition from seo/project.seo.json, word for word, shown first under the heading. */
 export const HOME_DEFINITION =

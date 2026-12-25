@@ -30,7 +30,7 @@ const WHAT_IT_REMOVES: Card[] = [
   },
   {
     title: 'Logs, temp files and update caches',
-    body: 'Old user and system logs, $TMPDIR / /tmp / ~/tmp entries you own, and downloaded update caches. Trash is emptied only when you say so.',
+    body: 'Old user and system logs, your own old top-level files in $TMPDIR and /tmp, and downloaded update caches. Trash is emptied only when you say so.',
   },
   {
     title: 'Stale build artefacts',
@@ -57,7 +57,7 @@ const SAFETY: Card[] = [
   },
   {
     title: 'The deep sections never auto-run',
-    body: 'Sections 6, 11, 14, 21 and 24 are refused in batch mode unless you add --i-understand-deep on top of --yes. --all (even --all --yes) never runs them.',
+    body: 'Sections 6, 10, 11, 14, 21 and 24 are refused in batch mode unless you add --i-understand-deep on top of --yes. --all (even --all --yes) never runs them.',
   },
   {
     title: 'Two conditions before a non-cache delete',

@@ -242,5 +242,5 @@ O macleanup tem **licença MIT**: use, copie, modifique, mescle, publique, distr
 ## A seguir {#next}
 
 - [Introdução](/intro) — o que a versão atual faz.
-- [Referência da CLI](/reference/cli) — todas as opções da 4.7.1.
+- [Referência da CLI](/reference/cli) — todas as opções, com o valor padrão.
 - [Recuperação](/recovery) — o incidente da 4.3.0 por inteiro.

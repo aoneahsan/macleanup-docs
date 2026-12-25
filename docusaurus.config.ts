@@ -163,6 +163,10 @@ const config: Config = {
 
   future: { v4: true },
 
+  // One key for all ten languages, or a reader's dark mode is lost when they change language. '53b' is the key the
+  // English site already used, so nobody's saved choice is dropped.
+  storage: { namespace: '53b' },
+
   i18n: {
     defaultLocale: 'en',
     locales: LANGUAGES.map(({ code }) => code),

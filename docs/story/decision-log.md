@@ -42,3 +42,10 @@ The production Supabase project is on the Free plan and its backup list was empt
 - **GATE 4:** the owner approved the backup text, all four usage texts, the OpenAI sentence and the 5.3.13 release note, each as written in `drafts/privacy-usage-2026-12-24.md`. The home page sentence and the docs privacy page carry the same facts.
 - **OpenAI sentence:** the paid-plan fallback exists in the code, but production has no OpenAI key, so it cannot run today. The owner chose to publish the sentence now, worded as "may".
 - **Docs counting:** the documentation counts page visits with Google Analytics, without search words. The policy now says so.
+
+## 2026-12-25 — Ten languages
+
+- **The website and the documentation are written in ten languages:** English, 简体中文, हिन्दी, Español, العربية, Français, Português (Brasil), Русский, 日本語 and اردو. English is the source; its pages keep their addresses, and each other language has its own under `/<code>/`.
+- **Kept in English everywhere:** macleanup, Zaions, commands, flags, paths, the typed confirmation words, and the plan names Free, Pro and Team. The product words of each language are in the desktop app's `docs/i18n/GLOSSARY.md`, approved 2026-12-24.
+- **The voice travels with the text:** no humor near deletion, and the recovery limit is said as plainly in every language as in English.
+- **Publication:** the English wording added with the languages waits for GATE 4 with the 5.4.0 release note.

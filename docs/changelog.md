@@ -352,5 +352,5 @@ loss arising from its use.
 ## Next
 
 - [Introduction](/intro) — what the current version does.
-- [CLI reference](/reference/cli) — every flag in 4.7.1.
+- [CLI reference](/reference/cli) — every flag, with its default.
 - [Recovery](/recovery) — the 4.3.0 incident in full.

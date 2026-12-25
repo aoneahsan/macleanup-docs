@@ -195,7 +195,16 @@
     "/white-label/thank-you"
   ],
   "locales": [
-    "en"
+    "en",
+    "zh-Hans",
+    "hi",
+    "es",
+    "ar",
+    "fr",
+    "pt-BR",
+    "ru",
+    "ja",
+    "ur"
   ],
   "socials": [],
   "sites": {

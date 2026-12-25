@@ -160,7 +160,7 @@
   "What changes things?": "ما الذي يغيّر الأشياء؟",
   "A real run. The desktop version then writes down what was removed.": "تشغيل فعلي. ثم يدوّن إصدار سطح المكتب ما أُزيل.",
   "Which formats is it published in?": "بأي صيغ يُنشر؟",
-  "A .deb and an AppImage for x86_64, and an npx command under the MIT licence. Paths stay on the machine.": "ملف .deb وAppImage لمعمارية x86_64، وأمر npx برخصة MIT. وتبقى المسارات على الجهاز.",
+  "A .deb and an AppImage for x86_64, and an npx command under the MIT licence. Paths stay on the machine.": "ملف ‎.deb وAppImage لمعمارية x86_64، وأمر npx برخصة MIT. وتبقى المسارات على الجهاز.",
   "What works today, and what is planned": "ما يعمل اليوم، وما هو مخطط له",
   "The state of Waylock: an Android route planner in internal testing, what it does with a list of stops, and the feature that is not built yet.": "حال Waylock: مخطط مسارات لنظام Android في اختبار داخلي، وما يفعله بقائمة المحطات، والميزة التي لم تُبنَ بعد.",
   "Read this entry as a status note. Waylock is an Android app that testers use and the public cannot install.": "هذا المدخل ملاحظة عن الحالة. ‏Waylock تطبيق Android يستخدمه المختبرون ولا يستطيع العموم تثبيته.",

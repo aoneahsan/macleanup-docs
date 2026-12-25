@@ -1,7 +1,8 @@
 /**
  * Builds the documentation in its ten languages: English first, because its build clears the output folder, then the
  * others two at a time. Each language has its own process: the search index keeps the first language it was given for as
- * long as its process lives. Then one `sitemap.xml` lists every page in every language, each with its nine alternates.
+ * long as its process lives. Each has its own generated folder too: two builds sharing one overwrite each other's settings,
+ * and a page then carries the other language's address. Then one `sitemap.xml` lists every page in every language, each with its nine alternates.
  *
  * `MACLEANUP_DOCS_LANGUAGES=en,ur` builds only those, to look at while translating; the language contract refuses to
  * pass such a build.
@@ -14,20 +15,23 @@ import {LANGUAGES} from '../src/words/languages.ts';
 
 const SITE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BUILD_DIR = path.join(SITE_DIR, 'build');
+const DOCUSAURUS = path.join(SITE_DIR, 'node_modules/@docusaurus/core/bin/docusaurus.mjs');
 const ORIGIN = 'https://macleanup-docs.aoneahsan.com';
 const AT_ONCE = 2;
+/** One language takes about ten seconds. The bundler has stalled once with nothing running, so a build this long is stopped by name. */
+const LIMIT_MS = 180_000;
 
 /** Builds one language and prints its log in one piece. */
 function build(code: string): Promise<void> {
   return new Promise((done, fail) => {
-    const child = spawn('yarn', ['docusaurus', 'build', '--locale', code], {cwd: SITE_DIR, env: {...process.env, DOCUSAURUS_CURRENT_LOCALE: code}});
+    const child = spawn(process.execPath, [DOCUSAURUS, 'build', '--locale', code], {cwd: SITE_DIR, env: {...process.env, DOCUSAURUS_CURRENT_LOCALE: code, DOCUSAURUS_GENERATED_FILES_DIR_NAME: `.docusaurus/${code}`}, timeout: LIMIT_MS, killSignal: 'SIGKILL'});
     let log = '';
     child.stdout.on('data', (text) => { log += text; });
     child.stderr.on('data', (text) => { log += text; });
-    child.on('close', (exit) => {
+    child.on('close', (exit, signal) => {
       process.stdout.write(`\n── ${code} ──\n${log}`);
       if (exit === 0) done();
-      else fail(new Error(`${code}: the build stopped with exit ${exit}`));
+      else fail(new Error(signal ? `${code}: no result after ${LIMIT_MS / 1000} seconds, stopped; run the build again` : `${code}: the build stopped with exit ${exit}`));
     });
   });
 }

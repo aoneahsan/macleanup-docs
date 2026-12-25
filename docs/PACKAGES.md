@@ -1,6 +1,6 @@
 # Packages — macleanup docs
 
-Last Updated: 2026-11-16
+Last Updated: 2026-12-25
 
 Yarn 4, Node 26.13.1 LTS (`.nvmrc`, `engines.node >=26.13.1`; build sets `NODE_OPTIONS=--no-experimental-webstorage`: Docusaurus's SSG sandbox copies every
 Node global, and Node 26's disabled `localStorage` getter otherwise prints an ExperimentalWarning; re-check when
@@ -40,3 +40,9 @@ carries the same options without `baseUrl` or `ignoreDeprecations` (relative `pa
 error in `sidebars.ts` fails `yarn typecheck`; the build is clean.
 
 2026-12-24: strata-storage 5, TypeScript 7.1.2, realtime-js 2.121.0.
+
+2026-12-25: search in ten languages. `lunr-languages` 1.20.0 is patched (`.yarn/patches/`). Why: its Hindi tokenizer
+throws positions away and splits badly on ordinary spaced text, and it has no Urdu at all. The patch drops that tokenizer
+(lunr's own splits on spaces) and adds `lunr.ur.js`, a trimmer that keeps Urdu letters. Recheck on every
+`lunr-languages` release; remove the patch when it ships Urdu and a Hindi tokenizer that finds a word on `/hi/search/`.
+The script fonts are `@fontsource-variable/*`, self-hosted, loaded only by the languages that need them.

@@ -242,5 +242,5 @@ macleanup tiene **licencia MIT**: úsala, cópiala, modifícala, fusiónala, pub
 ## Siguiente {#next}
 
 - [Introducción](/intro): qué hace la versión actual.
-- [Referencia de la línea de comandos](/reference/cli): todas las opciones de la 4.7.1.
+- [Referencia de la línea de comandos](/reference/cli): todas las opciones, con su valor predeterminado.
 - [Recuperación](/recovery): el incidente de la 4.3.0 completo.

@@ -2301,7 +2301,7 @@ Terms of Service .
 - Privacy in the app
 
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 25, 2026
 
 ---
 
@@ -2547,7 +2547,7 @@ Visit SMS App (opens in a new tab) Details : SMS App
 
 ## Strata Storage
 
-Routes each value through one interface to the right storage layer; secrets go to the iOS Keychain or Android encrypted preferences. Web, Android, iOS
+Routes each value through one interface to the right storage layer; secrets go to the iOS Keychain or, on Android, are encrypted with a Keystore key. Web, Android, iOS
 Visit Strata Storage (opens in a new tab) Details : Strata Storage
 Back to the manual: preview a run with --dry-run , or the documentation home .
 
@@ -2975,7 +2975,7 @@ In a browser: cookies, localStorage and IndexedDB. In an app: the storage of the
 
 ## Where is a secret written?
 
-To the Keychain on iOS, and to encrypted preferences on Android.
+In the Keychain on iOS, and encrypted with a Keystore key on Android.
 
 ## What does it bring along?
 

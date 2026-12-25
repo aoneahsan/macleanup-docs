@@ -1,0 +1,56 @@
+---
+title: "الانتقال من CleanMyMac إلى macleanup"
+description: "أقسام macleanup التي تغطي ما ينظفه CleanMyMac، وأوامر المعاينة التي تُشغَّل أولًا، وما لا يفعله macleanup، وجدول حقائق مؤرخ."
+topics: [compare, migration]
+keywords: [cleanmymac alternative, move from cleanmymac, cleanmymac free alternative]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# الانتقال من CleanMyMac
+
+يقرر CleanMyMac عنك في نافذة واحدة، ويفحص أيضًا البرامج الضارة ويحدّث برامجك ويضبط الأداء. إن كنت تستخدم هذه، فالأفضل البقاء معه. أما macleanup فينظف فقط: يعرض المسارات ويسألك قسمًا بعد قسم.
+
+لا يلزمك الاختيار اليوم. يمكن إبقاء CleanMyMac مثبّتًا أثناء التجربة، فلا شيء أدناه يمسّه.
+
+## وحدات CleanMyMac، بأرقام الأقسام {/* #cleanmymacs-modules-by-section-number */}
+
+| في CleanMyMac | في macleanup |
+|---|---|
+| الذاكرات والسجلات القديمة | [القسمان 5 و7](/reference/sections#section-5--user-caches)، أو `--profile minimal` |
+| مخلفات Xcode | [القسم 1](/reference/sections#section-1--xcode-caches-deriveddata-simulators) |
+| إزالة تطبيق مع بقاياه | [القسم 21](/reference/sections#section-21) للتطبيقات الخاملة |
+| بقايا تطبيقات أُزيلت من قبل | [القسم 12](/reference/sections#section-12--orphaned-app-data) |
+| فحص البرامج الضارة وتحديث البرامج وأدوات الأداء | لا شيء. macleanup ينظف فقط |
+
+## أول أسبوع مع الاثنين معًا {/* #a-first-week-with-both-installed */}
+
+1. طباعة قائمة الأقسام. ومن هنا يكون الاختيار بالرقم.
+
+   ```bash
+   npx macleanup --list
+   ```
+
+2. معاينة التنظيف الأسبوعي، وهو ملف التعريف المذكور في صف الذاكرات والسجلات. ولا يمسّ سلة المهملات.
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+3. بعد قراءة تلك المسارات، معرفة ما تركته التطبيقات المحذوفة.
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+4. قبل أول تشغيل فعلي، تلزم قراءة [حدود المعاينة](/before-you-run/dry-run#the-honest-limits-of-a-preview). ينظّف القسم 5 المجلد `~/Library/Caches` الذي يعيد macOS وتطبيقاتك ملأه. ثم تشغيله وحده، ويُكتب التقرير في `~/.macleanup/reports/`.
+
+   ```bash
+   npx macleanup --only 5
+   ```
+
+5. هل تفتقد النافذة؟ يشغّل [تطبيق سطح المكتب](/desktop-app/overview) النص البرمجي نفسه. ولا تعدّ [خططه](/desktop-app/plans) إلا مرات التشغيل الفعلي، وتبقى المعاينات مجانية.
+
+## أسعار CleanMyMac وبياناته، كما وجدناها {/* #cleanmymacs-prices-and-rows-as-we-found-them */}
+
+<RivalFacts slug="cleanmymac" />

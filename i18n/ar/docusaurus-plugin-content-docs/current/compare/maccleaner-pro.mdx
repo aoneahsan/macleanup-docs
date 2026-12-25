@@ -1,0 +1,48 @@
+---
+title: "الانتقال من MacCleaner Pro إلى macleanup"
+description: "أقسام macleanup المقابلة لأدوات MacCleaner Pro المضمّنة، وما لا مقابل له مثل الملفات المكررة وتنظيف الذاكرة، وجدول حقائق مؤرخ."
+topics: [compare, migration]
+keywords: [maccleaner pro alternative, nektony alternative, mac cache log cleaner free]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# الانتقال من MacCleaner Pro
+
+‏MacCleaner Pro ستة تطبيقات في حزمة واحدة، وmacleanup نص برمجي واحد فيه 28 قسمًا. إن كنت تستخدم أداة الملفات المكررة أو منظف الذاكرة أو محلل القرص المرئي، فهذه تبقى مع MacCleaner Pro. أما تنظيف الذاكرات والسجلات وإزالة التطبيقات وبقاياها فلكل منها رقم قسم.
+
+## التطبيقات الستة، موزعة على الأقسام {/* #the-six-apps-mapped-to-sections */}
+
+| في MacCleaner Pro | في macleanup |
+|---|---|
+| مسح الذاكرات والسجلات | `--profile cache-only` |
+| App Cleaner & Uninstaller | [القسم 21](/reference/sections#section-21) |
+| بقايا التطبيقات | [القسم 12](/reference/sections#section-12--orphaned-app-data) |
+| محلل مساحة القرص | [القسم 26](/reference/sections#section-26--disk-usage-report)، نصًا |
+| أداة الملفات المكررة ومنظف الذاكرة | لا شيء |
+
+## القراءة قبل التشغيل {/* #reading-before-running */}
+
+1. تلزم قراءة النص البرمجي قبل السماح له بحذف أي شيء. وهو [عام](https://github.com/aoneahsan/macleanup)، وتشغّله [نسخة git دون Node](/getting-started/installation#method-3--direct-git-checkout-no-node-required) من المستودع مباشرةً.
+
+2. معاينة ملف تعريف الذاكرات، وهو الأقسام `3, 5, 6, 7, 9, 19`.
+
+   ```bash
+   npx macleanup --profile cache-only --dry-run
+   ```
+
+3. معاينة ملف تعريف المراجعة لرؤية البقايا والتطبيقات الخاملة وأحجام المجلدات في عرض واحد.
+
+   ```bash
+   npx macleanup --profile audit --dry-run
+   ```
+
+4. القسم 26 يكتب تقريرًا فقط، فتشغيله فعليًا آمن من البداية.
+
+   ```bash
+   npx macleanup --only 26
+   ```
+
+## بيانات MacCleaner Pro، بتاريخها {/* #maccleaner-pros-rows-dated */}
+
+<RivalFacts slug="maccleaner-pro" />

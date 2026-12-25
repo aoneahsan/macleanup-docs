@@ -1,0 +1,50 @@
+---
+title: "الانتقال من Sensei إلى macleanup"
+description: "ما يُستخدم في macleanup بدل تبويب التنظيف وإزالة التطبيقات في Sensei، ولماذا تبقى المراقبة مع Sensei، وجدول مؤرخ بأسعار Sensei وميزاته."
+topics: [compare, migration]
+keywords: [sensei mac alternative, sensei vs macleanup, mac cache and log cleaner]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# الانتقال من Sensei
+
+هل اشتريت Sensei من أجل مؤشرات شريط القوائم أو سلامة القرص أو اختبارات الأداء؟ إذن الأفضل إبقاؤه: ليس في macleanup مراقبات ولا قراءات S.M.A.R.T. ولا اختبارات أداء. ما يمكنه أن يتولاه هو تبويب التنظيف وإزالة التطبيقات في Sensei، وبعد كل تشغيل يخبرك بما نقله أو أزاله.
+
+## تبويب التنظيف، قسمًا بعد قسم {/* #the-cleaning-tab-section-by-section */}
+
+| في Sensei | في macleanup |
+|---|---|
+| الذاكرات القديمة وسجلات النظام | الأقسام [5](/reference/sections#section-5--user-caches) و[6](/reference/sections#section-6) و[7](/reference/sections#section-7--logs) |
+| التنزيلات الكبيرة | [القسم 18](/reference/sections#section-18--large-files-report)، تقريرًا |
+| ملفات التثبيت المتبقية | [القسم 15](/reference/sections#section-15--installer-leftovers-report)، تقريرًا |
+| إزالة التطبيقات | [القسم 21](/reference/sections#section-21) |
+| مراقبة المعالج والرسوميات والبطارية والحرارة | [القسم 0](/reference/sections#section-0--system-health-and-process-monitor) لقطة نصية لمرة واحدة، وليس مراقبًا |
+
+## تسليم التنظيف مع إبقاء المؤشرات {/* #handing-over-the-cleaning-keeping-the-gauges */}
+
+1. البدء بالتقارير الثلاثة. تكتب ملفات ولا تحذف شيئًا.
+
+   ```bash
+   npx macleanup --only "0,15,18"
+   ```
+
+2. معاينة المجموعة الآمنة. ولا تختار أبدًا أي قسم عميق.
+
+   ```bash
+   npx macleanup --dry-run --all
+   ```
+
+3. مسح السجلات وحدها. يحتاج نصف سجلات النظام إلى sudo، ومع `--no-sudo` يُتخطى ذلك النصف كله بدل تشغيله نصف تشغيل.
+
+   ```bash
+   npx macleanup --only 7 --no-sudo
+   ```
+
+4. فتح ملخص الجلسة. تُعدّ الأقسام التي تمت محاولتها والمكتملة والمتخطاة والفاشلة كلًا على حدة: [التقارير والسجلات](/reference/reports-and-logs).
+
+## أسعار Sensei وبياناته، بتاريخها {/* #senseis-prices-and-rows-dated */}
+
+لم تتناول صفحات Sensei بيانات التطبيقات المزالة أو خريطة القرص أو طريقة مجانية لاستخدامه أو التوثيق لدى Apple أو Mac App Store أو شيفرته المصدرية. تركنا تلك الصفوف بدل التخمين، وغيابها أدناه ليس «لا».
+
+<RivalFacts slug="sensei" hideNotStated />

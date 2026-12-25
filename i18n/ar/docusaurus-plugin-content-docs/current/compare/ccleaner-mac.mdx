@@ -1,0 +1,54 @@
+---
+title: "الانتقال من CCleaner for Mac إلى macleanup"
+description: "أقسام macleanup التي تحل محل تنظيف الذاكرات والمتصفحات في CCleaner for Mac، وما ستفتقده مثل الصور المكررة، وجدول حقائق مؤرخ."
+topics: [compare, migration]
+keywords: [ccleaner mac alternative, clear browser cache mac command line, ccleaner vs macleanup]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# الانتقال من CCleaner for Mac
+
+هذا قبل أي شيء آخر لمن يستخدم CCleaner لمسح سجل التصفح: macleanup لا يفعل ذلك. يمسح قسم المتصفحات فيه ذاكرات HTTP والشيفرة في كل ملف تعريف ويترك سجل التصفح وبيانات الدخول والإشارات المرجعية والإضافات في مكانها. ولا مقابل كذلك لتنظيف الصور المكررة. أما من يريد أساسًا إزالة الذاكرات والملفات المؤقتة والتطبيقات غير المستخدمة فسيجد كلًا منها تحت رقم.
+
+## أين ذهبت مربعات الاختيار في CCleaner {/* #where-ccleaners-checkboxes-went */}
+
+| في CCleaner for Mac | في macleanup |
+|---|---|
+| الذاكرات والملفات المؤقتة | القسمان [5](/reference/sections#section-5--user-caches) و[8](/reference/sections#section-8--temp-files) |
+| تنظيف المتصفحات | [القسم 19](/reference/sections#section-19--browser-caches). وSafari للإرشاد فقط |
+| إزالة التطبيقات الكبيرة أو غير المستخدمة | [القسم 21](/reference/sections#section-21) |
+| تنظيف الصور المكررة | لا شيء |
+| الجدولة | تجدول Pro وTeam في [تطبيق سطح المكتب](/desktop-app/plans) المعاينات وتشغيل المجموعة الآمنة |
+
+## نقل التنظيف إلى macleanup {/* #switching-your-cleaning-over */}
+
+1. البدء بالمتصفحات، فهي الجزء الذي يختلف سلوكه. بعدها يكون تحميل الصفحات أبطأ مدة، وقد تسجّل بعض المواقع خروجك.
+
+   ```bash
+   npx macleanup --only 19 --dry-run
+   ```
+
+2. ثم بقية ما كان يفعله CCleaner: ذاكرات التخزين المؤقت والسجلات والملفات المؤقتة وذاكرات التحديثات. ولا تُمسّ سلة المهملات.
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+3. ولمن يكتب البرامج، تلزم معاينة ملف تعريف المطورين أيضًا. يتضمن القسم 23، وهو يحذف نهائيًا.
+
+   ```bash
+   npx macleanup --profile dev --dry-run
+   ```
+
+4. تشغيل قسم المتصفحات فعليًا، ثم فتح تقريره.
+
+   ```bash
+   npx macleanup --only 19
+   ```
+
+## خطط CCleaner وبياناته، بتاريخها {/* #ccleaners-plans-and-rows-dated */}
+
+لم تذكر صفحات CCleaner الخاصة بنظام Mac السجلات أو بيانات التطبيقات المزالة أو خريطة القرص أو التوثيق لدى Apple أو Mac App Store أو الشيفرة المصدرية. حُذفت تلك الصفوف من الجدول، والحذف يعني أنها لم تُذكر، لا أنها غير موجودة.
+
+<RivalFacts slug="ccleaner-mac" hideNotStated />

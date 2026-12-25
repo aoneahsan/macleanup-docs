@@ -1,0 +1,47 @@
+---
+title: "الانتقال من GrandPerspective إلى macleanup"
+description: "ما تعطيه تقارير macleanup بدل الخريطة الشجرية في GrandPerspective، وكيفية تنظيف ما تكتفي الخريطة بعرضه، وجدول مؤرخ بحقائقه."
+topics: [compare, migration]
+keywords: [grandperspective alternative, mac disk tree map, mac large files report]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# الانتقال من GrandPerspective
+
+إن كنت تحب قراءة قرصك خريطةً شجرية، فلا حاجة إلى الانتقال أصلًا. GrandPerspective مجاني، ولا يرسم macleanup شيئًا يشبهه. نقطة اللقاء هي اللحظة التي تلي الفحص: يعرض GrandPerspective مربعًا كبيرًا ويترك لك سؤال هل إزالته آمنة. أما القسم المرقّم فيعرف مسبقًا ما ذلك المربع وما تكلفة إزالته.
+
+## من مربع ملوّن إلى رقم قسم {/* #from-a-coloured-block-to-a-section-number */}
+
+| في GrandPerspective | في macleanup |
+|---|---|
+| خريطة شجرية لاستخدام القرص | [القسم 26](/reference/sections#section-26--disk-usage-report)، نص فقط |
+| العثور على الملفات الكبيرة | [القسم 18](/reference/sections#section-18--large-files-report)، دون مرشّح للعمر |
+| الحذف من العرض | [القسم 24](/reference/sections#section-24--large-stale-files)، إلى سلة المهملات، مع تأكيد |
+| مربع `node_modules` الضخم ذاك | [القسم 23](/reference/sections#section-23)، يُحذف نهائيًا |
+
+## استخدام الخريطة والنص البرمجي معًا {/* #using-the-map-and-the-script-together */}
+
+1. الفحص في GrandPerspective وتدوين أكبر ثلاثة مربعات. ثم إحالة السؤال إلى ملف تعريف المراجعة.
+
+   ```bash
+   npx macleanup --profile audit --dry-run
+   ```
+
+2. هل أحدها مجلد بناء؟ معاينة القسم 23 بحد من اختيارك.
+
+   ```bash
+   npx macleanup --only 23 --stale-build-days 90 --dry-run
+   ```
+
+3. هل هو في `~/Library/Caches`؟ هذه ذاكرات المستخدم.
+
+   ```bash
+   npx macleanup --only 5 --dry-run
+   ```
+
+4. قبل تشغيل القسم 23 فعليًا، تلزم حماية أي مشروع تكره إعادة بنائه بالخيار `--exclude-path`، وشرحه في [مخرجات البناء القديمة](/reference/sections#section-23).
+
+## أسعار GrandPerspective وبياناته، بتاريخها {/* #grandperspectives-prices-and-rows-dated */}
+
+<RivalFacts slug="grandperspective" />

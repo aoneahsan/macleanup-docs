@@ -1,0 +1,52 @@
+---
+title: "الانتقال من OnyX إلى macleanup"
+description: "أقسام macleanup التي تغطي تنظيف الذاكرات والصيانة في OnyX، وما يبقى مع OnyX مثل الإعدادات المخفية، وجدول مؤرخ بميزات OnyX."
+topics: [compare, migration]
+keywords: [onyx alternative mac, onyx vs macleanup, mac maintenance command line]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# الانتقال من OnyX
+
+يصدر OnyX نسخة منفصلة لكل إصدار من macOS. وmacleanup نص برمجي واحد لنظام macOS 11 وما بعده. إن كنت تفتح OnyX لإعدادات Finder وDock وSafari المخفية، أو للتحقق من ملفات النظام، فالأفضل إبقاؤه: لا شيء من ذلك هنا. أما مهام التنظيف فيه فهي الجزء الذي ينتقل، ولكل منها رقم قسم.
+
+## تبويبات OnyX مقابل قائمة الأقسام {/* #onyxs-tabs-against-the-section-list */}
+
+| في OnyX | في macleanup |
+|---|---|
+| حذف الذاكرات | الأقسام [5](/reference/sections#section-5--user-caches) و[6](/reference/sections#section-6) و[19](/reference/sections#section-19--browser-caches) و[27](/reference/sections#section-27--macos-ui-maintenance) |
+| إزالة التطبيقات | [القسم 21](/reference/sections#section-21)، التطبيقات الخاملة منذ عدد أيام محدد |
+| مهام الصيانة | يشغّل [القسم 13](/reference/sections#section-13--system-maintenance-periodic) أمر `periodic` ويحتاج إلى sudo |
+| إعدادات Finder وDock وSafari المخفية | لا شيء |
+| التحقق من ملفات النظام وإعادة بناء قواعد البيانات | لا شيء |
+
+## إعادة بناء روتين OnyX لديك {/* #rebuilding-your-onyx-routine */}
+
+1. معاينة كل طبقات الذاكرات في ملف تعريف واحد. وتأتي السجلات معها.
+
+   ```bash
+   npx macleanup --profile cache-only --dry-run
+   ```
+
+2. لا كلمة سر مسؤول في متناولك؟ يحتاج القسم 6 إلى sudo، ومع `--no-sudo` يُتخطى كله بدل تشغيله نصف تشغيل.
+
+   ```bash
+   npx macleanup --profile cache-only --no-sudo --dry-run
+   ```
+
+3. البحث عن شيء لا يعرضه OnyX أبدًا: بيانات تطبيقات أزلتها.
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+4. اختيار القسم الذي تثق به أكثر، وتشغيله وحده، وقراءة سؤاله قبل الإجابة.
+
+   ```bash
+   npx macleanup --only 7
+   ```
+
+## ‏OnyX كما وصفته صفحاته {/* #onyx-as-its-pages-described-it */}
+
+<RivalFacts slug="onyx" />

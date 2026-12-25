@@ -1,0 +1,49 @@
+---
+title: "الانتقال من BuhoCleaner إلى macleanup"
+description: "ما يحل محل Flash Clean من BuhoCleaner في macleanup، والأقسام المقابلة لإزالة التطبيقات ومسح DNS، وما ستفقده، وجدول حقائق مؤرخ."
+topics: [compare, migration]
+keywords: [buhocleaner alternative, buhocleaner vs macleanup, flush dns mac command]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# الانتقال من BuhoCleaner
+
+إن كانت النقرة الواحدة سبب شرائك BuhoCleaner، فسيبدو هذا أبطأ، وعن قصد. يحل محل Flash Clean معاينة تقرؤها وتأكيد تعطيه، فتعرف ما سيذهب قبل أن يذهب. ولا مقابل لمراقب الذاكرة والمعالج والمراوح في شريط القوائم، فإن كنت تتابعه فالأفضل إبقاء BuhoCleaner.
+
+## ما يقابل Flash Clean والبقية {/* #flash-clean-and-the-rest-translated */}
+
+| في BuhoCleaner | في macleanup |
+|---|---|
+| Flash Clean | `--all`، المجموعة الآمنة من الأقسام 0 و3 و5 و7 و8 و9 و15 و18 و22 و26 |
+| منظف ذاكرات Xcode | [القسم 1](/reference/sections#section-1--xcode-caches-deriveddata-simulators) |
+| مسح ذاكرة DNS | [القسم 20](/reference/sections#section-20--dns--mdns-reset)، ويجدد أيضًا DHCP على `en0` |
+| إزالة التطبيق مع بقاياه | القسمان [21](/reference/sections#section-21) و[12](/reference/sections#section-12--orphaned-app-data) |
+| محلل مساحة القرص | [القسم 26](/reference/sections#section-26--disk-usage-report)، نصًا |
+| مراقب الذاكرة والمعالج والمراوح في شريط القوائم | لا شيء |
+
+## أول مجموعة لك، على مهل {/* #your-first-batch-slowly */}
+
+1. رؤية ما كانت ستفعله المجموعة التي تحل محل Flash Clean.
+
+   ```bash
+   npx macleanup --dry-run --all
+   ```
+
+2. معرفة ما لا تستطيع المعاينة أن تعد به: [حدود المعاينة بصراحة](/before-you-run/dry-run#the-honest-limits-of-a-preview).
+
+3. تشغيل المجموعة فعليًا والإجابة عن كل سؤال عند ظهوره.
+
+   ```bash
+   npx macleanup --all
+   ```
+
+4. لمن كان يستخدم منظف Xcode في BuhoCleaner: القسم 1 خارج `--all`، فتلزم معاينته وحده.
+
+   ```bash
+   npx macleanup --only 1 --dry-run
+   ```
+
+## أسعار BuhoCleaner وبياناته، بتاريخها {/* #buhocleaners-prices-and-rows-dated */}
+
+<RivalFacts slug="buhocleaner" />

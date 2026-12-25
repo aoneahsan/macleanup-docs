@@ -1,0 +1,48 @@
+---
+title: "الانتقال من Pearcleaner إلى macleanup"
+description: "البحث عن البقايا وقسم التطبيقات غير المستخدمة في macleanup بجانب مثيليهما في Pearcleaner، وما يضيفه macleanup وما ينقصه، وجدول حقائق مؤرخ."
+topics: [compare, migration]
+keywords: [pearcleaner alternative, orphaned files mac, homebrew cache cleanup mac]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# الانتقال من Pearcleaner
+
+يبدأ Pearcleaner من تطبيق، ويبدأ macleanup من نوع من الملفات ويعطي كل نوع رقمًا. إن كنت تنقر بالزر الأيمن على التطبيقات في Finder لإزالتها، أو تدير حزم Homebrew من Pearcleaner، فالأفضل إبقاؤه لذلك. وبحثه عن البقايا هو الجزء الذي له مقابل مباشر هنا، ويضيف macleanup الذاكرات والسجلات ومجلدات البناء التي لا يعرضها Pearcleaner.
+
+## شريط Pearcleaner الجانبي، وما يقابله {/* #pearcleaners-sidebar-matched-up */}
+
+| في Pearcleaner | في macleanup |
+|---|---|
+| البحث عن الملفات المتبقية | [القسم 12](/reference/sections#section-12--orphaned-app-data) |
+| إزالة التطبيقات | [القسم 21](/reference/sections#section-21) |
+| مدير Homebrew | [القسم 3](/reference/sections#section-3--package-manager-caches) يمسح الذاكرة المؤقتة فقط |
+| مدير بيئات التطوير | الأقسام [1](/reference/sections#section-1--xcode-caches-deriveddata-simulators) و[2](/reference/sections#section-2--android--gradle-caches) و[3](/reference/sections#section-3--package-manager-caches) و[4](/reference/sections#section-4--docker-prune) عبر `--profile dev` |
+| النقر بالزر الأيمن في Finder | لا شيء |
+
+## مقارنة قائمتي البقايا إحداهما بالأخرى {/* #checking-the-two-orphan-lists-against-each-other */}
+
+1. تشغيل معاينة البقايا وفتح المجلدات نفسها في Pearcleaner بجانبها. لا يدخل العنصر قائمة macleanup إلا إذا لم يطابقه أي تطبيق مثبّت ولم يُمسّ منذ `--idle-days`.
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+2. ثم الملفات التي لا يعرضها Pearcleaner: الذاكرات والسجلات والملفات المؤقتة.
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+3. لجهاز تطوير، معاينة `--profile dev`. يزيل القسم 23 داخله مجلدات البناء نهائيًا، ولا تُمسّ وحدات تخزين Docker ما لم تطلب ذلك.
+
+   ```bash
+   npx macleanup --profile dev --dry-run
+   ```
+
+إبقاء `--brew-autoremove` متوقفًا إلى أن تقرأ [ما قد يُفسده](/reference/cli#brew-autoremove).
+
+## بيانات Pearcleaner، مع مصادرها {/* #pearcleaners-rows-with-sources */}
+
+<RivalFacts slug="pearcleaner" />

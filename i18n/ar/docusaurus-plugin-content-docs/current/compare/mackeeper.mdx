@@ -1,0 +1,53 @@
+---
+title: "الانتقال من MacKeeper إلى macleanup"
+description: "أقسام macleanup المقابلة للتنظيف وإزالة التطبيقات في MacKeeper، وما ستحتاج إليه من مكان آخر مثل مكافح الفيروسات وVPN، وجدول حقائق مؤرخ."
+topics: [compare, migration]
+keywords: [mackeeper alternative, mackeeper vs macleanup, mac cleanup without subscription]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# الانتقال من MacKeeper
+
+‏MacKeeper اشتراك يحيط التنظيف بمكافح فيروسات وVPN وحجب البرامج الإعلانية ومراقبة التسريبات. وmacleanup هو التنظيف فقط. إن كنت تعتمد على أي من البقية، فيلزم تجهيز بديل لها قبل المساس باشتراكك، فلا شيء هنا يحل محلها.
+
+## أي جزء من الاشتراك يغطيه هذا {/* #which-part-of-the-subscription-this-covers */}
+
+| في MacKeeper | في macleanup |
+|---|---|
+| الملفات غير المرغوبة والتطبيقات غير المستخدمة | [`--profile minimal`](/reference/profiles) و[القسم 21](/reference/sections#section-21) |
+| إزالة التطبيقات مع بقاياها | القسمان [21](/reference/sections#section-21) و[12](/reference/sections#section-12--orphaned-app-data) |
+| مكافح الفيروسات وVPN وحجب البرامج الإعلانية ومراقبة الهوية | لا شيء |
+| دعم بالمحادثة 24/7 | [بلاغات GitHub](https://github.com/aoneahsan/macleanup/issues) |
+
+## التجربة قبل إلغاء أي شيء {/* #trying-it-before-you-cancel-anything */}
+
+1. معاينة المجموعة الآمنة. لا يطلب سطر الأوامر حسابًا.
+
+   ```bash
+   npx macleanup --dry-run --all
+   ```
+
+2. كتابة تلك المعاينة في ملف على سطح المكتب وقراءتها على مهل.
+
+   ```bash
+   npx macleanup --dry-run --all --no-color > ~/Desktop/macleanup-preview.txt
+   ```
+
+3. معرفة التطبيقات التي تركتها دون فتح 100 يوم، وهو الحد الافتراضي.
+
+   ```bash
+   npx macleanup --only 21 --dry-run
+   ```
+
+4. جعل أول تشغيل فعلي قسمًا صغيرًا واحدًا، لا المجموعة كلها.
+
+   ```bash
+   npx macleanup --only 8
+   ```
+
+لا يزيل القسم 8 إلا ملفاتك المؤقتة في المستوى الأعلى التي عمرها يومان على الأقل، ويحذفها مباشرةً. ولا يعيدها إلا نسخة احتياطية.
+
+## خطط MacKeeper وبياناته، بتاريخها {/* #mackeepers-plans-and-rows-dated */}
+
+<RivalFacts slug="mackeeper" />

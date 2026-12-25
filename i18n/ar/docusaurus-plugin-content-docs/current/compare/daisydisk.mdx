@@ -1,0 +1,48 @@
+---
+title: "الانتقال من DaisyDisk إلى macleanup"
+description: "كيف تجيب أقسام التقارير في macleanup نصًا عن سؤال أين ذهبت مساحة القرص، وما تتخلى عنه دون خريطة DaisyDisk، وجدول مؤرخ بحقائقه."
+topics: [compare, migration]
+keywords: [daisydisk alternative, mac disk usage report, daisydisk vs macleanup]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# الانتقال من DaisyDisk
+
+الأفضل لمن يفكر بالصور أن يحتفظ بـ DaisyDisk. ليس في macleanup خريطة، وتقاريره نص عادي. ما لديه هو أقسام تنظيف تعرف مسبقًا أين توجد الذاكرات والسجلات وبقايا التطبيقات، فلا حاجة إلى البحث عنها بالعين. يؤدي الاثنان عملين مختلفين ويتعايشان على جهاز Mac واحد.
+
+## المخطط الشعاعي، مكتوبًا {/* #the-sunburst-said-in-text */}
+
+| في DaisyDisk | في macleanup |
+|---|---|
+| خريطة القرص الشعاعية | [القسم 26](/reference/sections#section-26--disk-usage-report)، أحجام المجلدات نصًا |
+| العثور على أكبر الملفات | [القسم 18](/reference/sections#section-18--large-files-report)، كل ما حجمه 500 MB فأكثر في `$HOME` |
+| حذف ملف كبير اخترته | [القسم 24](/reference/sections#section-24--large-stale-files)، ملفات كبيرة لم تُمسّ، تُنقل إلى سلة المهملات |
+
+## السؤال عن المكان الذي ذهبت إليه المساحة {/* #asking-where-the-space-went */}
+
+1. تشغيل قسمي التقارير. لا يحذف أي منهما شيئًا.
+
+   ```bash
+   npx macleanup --only "18,26"
+   ```
+
+2. فتح ملفات `.txt` المؤرخة في `~/.macleanup/reports/`. هذه هي خريطتك، مكتوبة.
+
+3. معاينة الملفات الكبيرة التي لم تُمسّ منذ ستة أشهر. لا يُحسب الملف إلا إذا كان تاريخا الوصول والتعديل قديمين معًا، فالملف الكبير الذي فتحته الأسبوع الماضي لا يظهر هنا، بل في القسم 18.
+
+   ```bash
+   npx macleanup --only 24 --large-file-size-gb 2 --large-file-days 180 --dry-run
+   ```
+
+4. ثم معاينة المساحة التي لا تسمّيها الخريطة أبدًا: ذاكرات التخزين المؤقت والسجلات والملفات المؤقتة.
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+## سعر DaisyDisk وبياناته، بتاريخها {/* #daisydisks-price-and-rows-dated */}
+
+تتناول صفحات DaisyDisk الخريطة. ولم تذكر هل يمسح الذاكرات أو السجلات أو يعثر على بيانات التطبيقات المزالة أو يزيل التطبيقات أو ينشر شيفرته المصدرية، لذلك ليست تلك الصفوف في الجدول. هذا سكوت في صفحاته، وليس «لا».
+
+<RivalFacts slug="daisydisk" hideNotStated />

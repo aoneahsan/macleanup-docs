@@ -1,0 +1,51 @@
+---
+title: "الانتقال من mac-cleanup-py إلى macleanup"
+description: "أقسام macleanup المرقّمة بجانب وحدات mac-cleanup-py: التشغيل من نسخة git دون Python أو Node، والأقسام التي يضيفها، وجدول حقائق."
+topics: [compare, migration]
+keywords: [mac-cleanup-py alternative, mac cleanup script, bash mac cleanup]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# الانتقال من mac-cleanup-py
+
+من بين كل ما في هذه القائمة، mac-cleanup-py هو الأقرب: منظف من سطر الأوامر يمكنك قراءة شيفرته. إن كنت تستخدم Python أصلًا وتفضّل التثبيت عبر pip أو Homebrew، فهو يؤدي المطلوب. والانتقال في معظمه مفردات: تصبح الوحدات المسمّاة أقسامًا مرقّمة، ويكون اختيارها بالخيار `--only`.
+
+## الوحدات تصبح أرقام أقسام {/* #modules-become-section-numbers */}
+
+| في mac-cleanup-py | في macleanup |
+|---|---|
+| `pip3 install` أو `brew install` | `npx macleanup`، أو [نسخة git دون Node](/getting-started/installation#method-3--direct-git-checkout-no-node-required) |
+| مسح الذاكرات | القسمان [3](/reference/sections#section-3--package-manager-caches) و[5](/reference/sections#section-5--user-caches) |
+| حذف السجلات | [القسم 7](/reference/sections#section-7--logs) |
+| وحدة لكل أداة | `--only` مع [أرقام الأقسام](/reference/sections) |
+| مجموعة وحدات محفوظة | [ملفات التعريف](/reference/profiles) و[`~/.macleanuprc`](/reference/configuration) |
+
+ما تكسبه هو القسم 12 (بقايا التطبيقات) والقسم 21 (التطبيقات غير المستخدمة). ولا يعمل أي منهما ضمن `--all`.
+
+## من نسخة مستودع، مع bash ولا شيء غيره {/* #from-a-clone-with-bash-and-nothing-else */}
+
+1. استنساخ المستودع وعرض الأقسام. لا Python ولا Node.
+
+   ```bash
+   git clone https://github.com/aoneahsan/macleanup.git
+   cd macleanup
+   chmod +x macleanup.sh
+   ./macleanup.sh --list
+   ```
+
+2. معاينة الأقسام الثلاثة التي تحل محل قائمة وحداتك.
+
+   ```bash
+   ./macleanup.sh --only "3,5,7" --dry-run
+   ```
+
+3. هل تضمّنه في نصوصك البرمجية؟ تدفق الأحداث بصيغة NDJSON، ومخططه موثّق في [`--json-events`](/reference/json-events).
+
+   ```bash
+   ./macleanup.sh --only "3,5,7" --dry-run --json-events
+   ```
+
+## بيانات mac-cleanup-py، بتاريخها {/* #mac-cleanup-pys-rows-dated */}
+
+<RivalFacts slug="mac-cleanup-py" />

@@ -43,8 +43,8 @@
       "id": "rentparty",
       "name": "Rent Party",
       "group": "life",
-      "url": "https://rentparty.aoneahsan.com/",
-      "docs": "https://rentparty-docs.aoneahsan.com/",
+      "url": "https://playrentparty.com/",
+      "docs": "https://docs.playrentparty.com/",
       "category": "GameApplication",
       "os": "Web, Android",
       "line": "The bank and deed ownership are saved game state, so a paused match resumes with every property in place, on one shared phone or online."
@@ -53,8 +53,8 @@
       "id": "lifewell",
       "name": "LifeWell",
       "group": "life",
-      "url": "https://lifewell.aoneahsan.com/",
-      "docs": "https://lifewell-docs.aoneahsan.com/",
+      "url": "https://lifewellapp.com/",
+      "docs": "https://docs.lifewellapp.com/",
       "category": "LifestyleApplication",
       "os": "Web, Android",
       "line": "Each person record holds what they said and what they like and links into the family tree; a photo attaches to a person and a date."

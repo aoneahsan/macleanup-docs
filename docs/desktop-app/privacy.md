@@ -43,7 +43,10 @@ The same rule is a guarantee of the [JSON event stream](/reference/json-events#g
 
 ## Network requests {#network}
 
-- **Update check** — contacts GitHub Releases.
+- **Update check** — contacts GitHub Releases, and asks Native Update, our
+  update service, for the oldest version that still works. It sends the app
+  version and a random number made for that install. A copy that can't update
+  itself also sends the macOS version and a log of its update attempts.
 - **Sign-in and sync** — only when you sign in.
 - **Checkout** — opens in your browser.
 - **Release notice** — the app reads the newest release notice from the backend

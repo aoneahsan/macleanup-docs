@@ -32,7 +32,7 @@ A mesma regra é uma garantia do [fluxo de eventos JSON](/reference/json-events#
 
 ## Requisições de rede {#network}
 
-- **Verificação de atualizações** — contata o GitHub Releases.
+- **Verificação de atualizações** — contata o GitHub Releases e pergunta ao Native Update, nosso serviço de atualização, qual é a versão mais antiga que ainda funciona. Ela envia a versão do app e um número aleatório criado para aquela instalação. Uma cópia que não consegue se atualizar envia também a versão do macOS e um registro das tentativas de atualização.
 - **Conta e sincronização** — só quando você entra.
 - **Pagamento** — abre no seu navegador.
 - **Aviso de versão** — o app lê o aviso de versão mais novo no provedor de backend ao abrir e quando você volta, e mantém uma conexão aberta para que um aviso recém-publicado chegue na hora. A requisição diz qual produto está perguntando e nada sobre você.

@@ -32,7 +32,7 @@ keywords: [macleanup privacy, macleanup telemetry, macleanup sync, macleanup dat
 
 ## 网络请求 {#network}
 
-- **检查更新**：联系 GitHub Releases。
+- **检查更新**：会联系 GitHub Releases，并向我们的更新服务 Native Update 询问仍可使用的最早版本。它会发送 App 版本和为这次安装生成的随机编号。无法自行更新的旧版本还会发送 macOS 版本和更新尝试的日志。
 - **登录和同步**：只在你登录时。
 - **结账**：在浏览器中打开。
 - **版本通知**：App 在启动时和你回到它时，从后端服务商读取最新的版本通知，并保持一个连接，好让新发布的通知马上送达。它只说明是哪个产品在询问，不含任何关于你的信息。

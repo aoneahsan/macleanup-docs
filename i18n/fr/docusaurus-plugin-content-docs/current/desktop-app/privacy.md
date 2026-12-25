@@ -32,7 +32,7 @@ La même règle est une garantie du [flux d’événements JSON](/reference/json
 
 ## Requêtes réseau {#network}
 
-- **Recherche de mises à jour** — contacte GitHub Releases.
+- **Recherche de mises à jour** — contacte GitHub Releases et demande à Native Update, notre service de mise à jour, quelle est la plus ancienne version qui fonctionne encore. Elle envoie la version de l’app et un nombre aléatoire créé pour cette installation. Une copie qui ne parvient pas à se mettre à jour envoie aussi la version de macOS et un journal de ses tentatives.
 - **Connexion et synchronisation** — seulement quand vous vous connectez.
 - **Paiement** — s’ouvre dans votre navigateur.
 - **Avis de version** — l’app lit l’avis de version le plus récent chez le fournisseur du backend au démarrage et quand vous revenez, et garde une connexion ouverte pour qu’un avis tout juste publié arrive aussitôt. Elle dit quel produit demande et rien sur vous.

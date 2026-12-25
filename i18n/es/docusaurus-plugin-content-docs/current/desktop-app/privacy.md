@@ -32,7 +32,7 @@ La misma regla es una garantía del [flujo de eventos JSON](/reference/json-even
 
 ## Solicitudes de red {#network}
 
-- **Comprobación de actualizaciones**: contacta con GitHub Releases.
+- **Comprobación de actualizaciones**: contacta con GitHub Releases y pregunta a Native Update, nuestro servicio de actualizaciones, cuál es la versión más antigua que todavía funciona. Envía la versión de la app y un número aleatorio creado para esa instalación. Una copia que no puede actualizarse sola envía también la versión de macOS y un registro de sus intentos de actualización.
 - **Inicio de sesión y sincronización**: solo cuando inicias sesión.
 - **Pago**: se abre en tu navegador.
 - **Aviso de versión**: la app lee del proveedor del servidor el aviso más reciente al arrancar y cuando vuelves, y mantiene una conexión abierta para que un aviso recién publicado llegue enseguida. Dice qué producto pregunta y nada sobre ti.

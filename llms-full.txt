@@ -2066,7 +2066,7 @@ section, its number, status, sizes and item count. It holds no file paths and
 is not a backup of your files. Deleting a backup, or your account, removes it.
 See Privacy in the app .
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
@@ -2188,7 +2188,7 @@ Privacy in the app .
 - Overview
 
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
@@ -2243,7 +2243,7 @@ licensed and has no run limits.
 - Keyboard shortcuts — the six you can rebind, and the Mac menu's own.
 
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 

@@ -30,8 +30,8 @@ Answers are guidance and can be wrong. The preview and each section's
 
 ## Speak {#speak}
 
-Hold **Speak** to ask by voice, for up to 30 seconds. The recording is turned
-into text, which you check and can edit before it is sent. The recording is not
+Press **Speak** to ask by voice, for up to 30 seconds, and **Stop** when you are
+done. The recording is turned into text, which you check and can edit before it is sent. The recording is not
 stored. macOS asks once for microphone access; typing still works without it.
 
 ## Levels and monthly questions {#levels}

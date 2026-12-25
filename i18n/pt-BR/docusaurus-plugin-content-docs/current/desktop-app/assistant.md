@@ -25,7 +25,7 @@ As respostas são uma orientação e podem estar erradas. A prévia e o [nível 
 
 ## Falar {#speak}
 
-Segure **Falar** para perguntar por voz, por até 30 segundos. A gravação vira texto, que você confere e pode editar antes do envio. A gravação não é guardada. O macOS pede acesso ao microfone uma vez; digitar continua funcionando sem ele.
+Pressione **Falar** para perguntar por voz, por até 30 segundos, e **Parar** quando terminar. A gravação vira texto, que você confere e pode editar antes do envio. A gravação não é guardada. O macOS pede acesso ao microfone uma vez; digitar continua funcionando sem ele.
 
 ## Níveis e perguntas por mês {#levels}
 

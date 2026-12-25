@@ -25,7 +25,7 @@ Las respuestas son una orientación y pueden equivocarse. La vista previa y el [
 
 ## Hablar {#speak}
 
-Mantén pulsado **Hablar** para preguntar con la voz, hasta 30 segundos. La grabación se convierte en texto, que revisas y puedes corregir antes de que se envíe. La grabación no se guarda. macOS pide una vez el acceso al micrófono; sin él puedes seguir escribiendo.
+Pulsa **Hablar** para preguntar con la voz, hasta 30 segundos, y **Detener** cuando termines. La grabación se convierte en texto, que revisas y puedes corregir antes de que se envíe. La grabación no se guarda. macOS pide una vez el acceso al micrófono; sin él puedes seguir escribiendo.
 
 ## Niveles y preguntas al mes {#levels}
 

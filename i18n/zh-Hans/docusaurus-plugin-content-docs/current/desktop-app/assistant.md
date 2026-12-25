@@ -25,7 +25,7 @@ keywords: [macleanup assistant, macleanup speak, explain preview, macleanup rece
 
 ## 说话 {#speak}
 
-按住**说话**，用语音提问，最长 30 秒。录音会转成文字，发送之前由你检查，也可以修改。录音不会保存。macOS 会询问一次麦克风权限；不允许也照样可以打字。
+点按**说话**，用语音提问，最长 30 秒；说完点按**停止**。录音会转成文字，发送之前由你检查，也可以修改。录音不会保存。macOS 会询问一次麦克风权限；不允许也照样可以打字。
 
 ## 级别和每月提问次数 {#levels}
 

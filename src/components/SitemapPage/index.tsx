@@ -33,21 +33,26 @@ function GroupIcon({ name }: { name: string }) {
   );
 }
 
-/** Levenshtein distance with an early exit above `max`. */
+/** The letters without accents, Arabic vowel marks or hamza, and with one form of the letters Arabic and Urdu write apart. */
+const fold = (text: string): string =>
+  text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g, '').normalize('NFC')
+    .replace(/[\u0649\u06cc]/g, '\u064a').replace(/\u0629/g, '\u0647').replace(/\u06a9/g, '\u0643');
+
+/** How many slips apart two words are: a wrong, missing, extra or swapped letter is one. */
 function distance(a: string, b: string, max: number): number {
   if (Math.abs(a.length - b.length) > max) return max + 1;
-  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  const rows = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) rows[0][j] = j;
   for (let i = 1; i <= a.length; i++) {
-    const row = [i];
     for (let j = 1; j <= b.length; j++) {
-      row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      rows[i][j] = Math.min(rows[i - 1][j] + 1, rows[i][j - 1] + 1, rows[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) rows[i][j] = Math.min(rows[i][j], rows[i - 2][j - 2] + 1);
     }
-    prev = row;
   }
-  return prev[b.length];
+  return rows[a.length][b.length];
 }
 
-const words = (text: string) => text.toLowerCase().split(/[^\p{L}\p{M}\p{N}.+-]+/u).filter(Boolean);
+const words = (text: string) => fold(text).split(/[^\p{L}\p{M}\p{N}.+-]+/u).filter(Boolean);
 
 /** True when every query word is a substring of, or one or two typos from, a card word. */
 function matches(card: SitemapCard, query: string): boolean {

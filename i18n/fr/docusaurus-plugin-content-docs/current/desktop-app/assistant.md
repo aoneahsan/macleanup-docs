@@ -25,7 +25,7 @@ Les réponses sont des conseils et peuvent être fausses. Ce sont l’aperçu et
 
 ## Parler {#speak}
 
-Maintenez **Parler** pour poser votre question à la voix, pendant 30 secondes au maximum. L’enregistrement est transformé en texte, que vous vérifiez et pouvez modifier avant l’envoi. L’enregistrement n’est pas conservé. macOS demande une fois l’accès au micro ; la saisie au clavier marche toujours sans lui.
+Appuyez sur **Parler** pour poser votre question à la voix, pendant 30 secondes au maximum, puis sur **Arrêter** quand vous avez fini. L’enregistrement est transformé en texte, que vous vérifiez et pouvez modifier avant l’envoi. L’enregistrement n’est pas conservé. macOS demande une fois l’accès au micro ; la saisie au clavier marche toujours sans lui.
 
 ## Niveaux et questions par mois {#levels}
 

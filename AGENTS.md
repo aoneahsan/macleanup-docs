@@ -6,7 +6,7 @@
 **Live:** https://macleanup-docs.aoneahsan.com (GitHub Pages)
 **Source package:** `../macleanup` (READ-ONLY from here) · https://github.com/aoneahsan/macleanup
 **Repo visibility:** 🔴 **PUBLIC**
-**Last Updated:** 2026-10-30
+**Last Updated:** 2026-12-25
 
 > Mirror of `CLAUDE.md` in this folder — byte-identical except the header. Change one, change both.
 
@@ -90,7 +90,7 @@ yarn typecheck
 
 ## Version drift
 
-The site documents **macleanup 5.3.0**. When the package publishes a new version, update
+The site documents **macleanup 5.3.3**. When the package publishes a new version, update
 `PKG_VERSION` in `docusaurus.config.ts`, the version line in `docs/intro.md`, `docs/changelog.md`, and
 `static/llms.txt` in the same change.
 
@@ -100,3 +100,14 @@ The site documents **macleanup 5.3.0**. When the package publishes a new version
 | --- | --- | --- | --- |
 | 2026-12-21 | "DEPLOY EACH AS YOU FINISH IT AS BEST AS POSSIBLE, I APPROVE" | The long home pages (site and docs home, 3,000+ words) written in the SEO + AEO programme on 21 December 2026 (projects-finalization-record#4, `seo-aeo-fix/home-content-brief.md`) | GATE 4 (owner sign-off before publishing new reader-facing words) is waived for these home pages: each deploys as it is finished. Approved words elsewhere stay as they are. |
 | 2026-12-21 | "DEPLOY THE ABOUT-DEVELOPER PAGES AS EACH FINISHES, I APPROVE" | The `/about-developer` pages (website and docs) written in the SEO + AEO programme on 21 December 2026 (projects-finalization-record#4, #5), from `docs/OWNER-VISION.md` and the dated project history | GATE 4 (owner sign-off before publishing new reader-facing words) is waived for these pages: each deploys as it is finished. Approved words elsewhere stay as they are. |
+
+## Context budget
+
+| | |
+|---|---|
+| Last optimized | 2026-12-25 |
+| Next routine optimization eligible | 2027-01-24 |
+| Guide bytes | 6497 B |
+| Covered subtree | Exact repository |
+| Method | Already short; nothing to move |
+| Fleet record | kept in the private workspace |

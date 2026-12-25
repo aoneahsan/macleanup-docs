@@ -91,3 +91,9 @@
   background: var(--ifm-color-emphasis-200);
   color: var(--ifm-color-emphasis-800);
 }
+
+/* These links sit inside a sentence, so they carry an underline. */
+.machine a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

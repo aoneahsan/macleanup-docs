@@ -1,0 +1,47 @@
+---
+title: "Do GrandPerspective para o macleanup"
+description: "O que os relatórios do macleanup dão no lugar do mapa em árvore do GrandPerspective, como limpar o que o mapa só mostra e uma tabela datada dos fatos dele."
+topics: [compare, migration]
+keywords: [grandperspective alternative, mac disk tree map, mac large files report]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Trocar o GrandPerspective
+
+Se você gosta de ler o disco como um mapa em árvore, não precisa trocar nada. O GrandPerspective é grátis, e o macleanup não desenha nada parecido. Os dois se encontram no momento depois da análise: o GrandPerspective mostra um bloco grande e deixa com você a dúvida de se é seguro removê-lo. Uma seção numerada já sabe o que é aquele bloco e o que custa removê-lo.
+
+## De um bloco colorido a um número de seção {/* #from-a-coloured-block-to-a-section-number */}
+
+| No GrandPerspective | No macleanup |
+|---|---|
+| Mapa em árvore do uso do disco | [Seção 26](/reference/sections#section-26--disk-usage-report), só texto |
+| Encontrar arquivos grandes | [Seção 18](/reference/sections#section-18--large-files-report), sem filtro de idade |
+| Excluir a partir da visualização | [Seção 24](/reference/sections#section-24--large-stale-files), para o Lixo, com confirmação |
+| Aquele bloco enorme de `node_modules` | [Seção 23](/reference/sections#section-23), excluído de forma permanente |
+
+## Usar o mapa e o script juntos {/* #using-the-map-and-the-script-together */}
+
+1. Analise no GrandPerspective e anote os três maiores blocos. Depois, passe a pergunta ao perfil audit.
+
+   ```bash
+   npx macleanup --profile audit --dry-run
+   ```
+
+2. Um deles é uma pasta de compilação? Veja a prévia da seção 23 com um limite seu.
+
+   ```bash
+   npx macleanup --only 23 --stale-build-days 90 --dry-run
+   ```
+
+3. Está em `~/Library/Caches`? São caches do usuário.
+
+   ```bash
+   npx macleanup --only 5 --dry-run
+   ```
+
+4. Antes de rodar a seção 23 para valer, proteja com `--exclude-path` qualquer projeto que você detestaria recompilar, como descrito em [Restos antigos de compilação](/reference/sections#section-23).
+
+## Preços e linhas do GrandPerspective, com data {/* #grandperspectives-prices-and-rows-dated */}
+
+<RivalFacts slug="grandperspective" />

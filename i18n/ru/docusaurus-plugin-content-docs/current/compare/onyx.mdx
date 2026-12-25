@@ -1,0 +1,52 @@
+---
+title: "Переход с OnyX на macleanup"
+description: "Какие секции macleanup охватывают очистку кэшей и обслуживание OnyX, что остаётся за OnyX, например скрытые настройки, и таблица его функций с датой."
+topics: [compare, migration]
+keywords: [onyx alternative mac, onyx vs macleanup, mac maintenance command line]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Переход с OnyX
+
+У OnyX отдельная сборка для каждой версии macOS. macleanup — один скрипт для macOS 11 и новее. Если вы открываете OnyX ради скрытых настроек Finder, Dock и Safari или проверки системных файлов, оставьте его: здесь ничего этого нет. Перейти можно с его очисткой, и у каждой задачи есть номер секции.
+
+## Вкладки OnyX и список секций {/* #onyxs-tabs-against-the-section-list */}
+
+| В OnyX | В macleanup |
+|---|---|
+| Удаление кэшей | Секции [5](/reference/sections#section-5--user-caches), [6](/reference/sections#section-6), [19](/reference/sections#section-19--browser-caches) и [27](/reference/sections#section-27--macos-ui-maintenance) |
+| Удаление приложений | [Секция 21](/reference/sections#section-21), приложения, которыми не пользовались заданное число дней |
+| Задачи обслуживания | [Секция 13](/reference/sections#section-13--system-maintenance-periodic) запускает `periodic` и требует sudo |
+| Скрытые настройки Finder, Dock и Safari | Ничего |
+| Проверка системных файлов, перестройка баз данных | Ничего |
+
+## Собрать заново свой порядок из OnyX {/* #rebuilding-your-onyx-routine */}
+
+1. Просмотрите все слои кэшей одним профилем. Вместе с ними идут и журналы.
+
+   ```bash
+   npx macleanup --profile cache-only --dry-run
+   ```
+
+2. Нет под рукой пароля администратора? Секция 6 требует sudo, а с `--no-sudo` она пропускается целиком, а не выполняется наполовину.
+
+   ```bash
+   npx macleanup --profile cache-only --no-sudo --dry-run
+   ```
+
+3. Поищите то, чего OnyX никогда не показывает: данные приложений, которые вы удалили.
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+4. Выберите одну секцию, которой доверяете больше всего, запустите её отдельно и прочитайте вопрос, прежде чем отвечать.
+
+   ```bash
+   npx macleanup --only 7
+   ```
+
+## OnyX, как его описывают его страницы {/* #onyx-as-its-pages-described-it */}
+
+<RivalFacts slug="onyx" />

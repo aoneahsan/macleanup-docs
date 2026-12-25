@@ -1,0 +1,47 @@
+---
+title: "Переход с GrandPerspective на macleanup"
+description: "Что дают отчёты macleanup вместо карты из блоков GrandPerspective, как убрать то, что карта только показывает, и таблица фактов о нём с датой."
+topics: [compare, migration]
+keywords: [grandperspective alternative, mac disk tree map, mac large files report]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Переход с GrandPerspective
+
+Если вам нравится читать диск как карту из блоков, переходить вообще не нужно. GrandPerspective бесплатен, а macleanup ничего похожего не рисует. Встречаются они сразу после сканирования: GrandPerspective показывает большой блок, а вопрос, безопасно ли его удалить, оставляет вам. Пронумерованная секция уже знает, что это за блок и чего стоит его удаление.
+
+## От цветного блока к номеру секции {/* #from-a-coloured-block-to-a-section-number */}
+
+| В GrandPerspective | В macleanup |
+|---|---|
+| Карта занятого места из блоков | [Секция 26](/reference/sections#section-26--disk-usage-report), только текст |
+| Поиск больших файлов | [Секция 18](/reference/sections#section-18--large-files-report), без фильтра по возрасту |
+| Удалить прямо с карты | [Секция 24](/reference/sections#section-24--large-stale-files), в Корзину, с подтверждением |
+| Тот огромный блок `node_modules` | [Секция 23](/reference/sections#section-23), удаляется безвозвратно |
+
+## Карта и скрипт вместе {/* #using-the-map-and-the-script-together */}
+
+1. Просканируйте диск в GrandPerspective и запишите три самых больших блока. Затем передайте вопрос профилю audit.
+
+   ```bash
+   npx macleanup --profile audit --dry-run
+   ```
+
+2. Один из них — папка сборки? Просмотрите секцию 23 со своим порогом.
+
+   ```bash
+   npx macleanup --only 23 --stale-build-days 90 --dry-run
+   ```
+
+3. Лежит в `~/Library/Caches`? Это кэши пользователя.
+
+   ```bash
+   npx macleanup --only 5 --dry-run
+   ```
+
+4. Прежде чем запускать секцию 23 по-настоящему, защитите проекты, которые не хочется собирать заново, через `--exclude-path`; он описан в [Старых файлах сборки](/reference/sections#section-23).
+
+## Цены и функции GrandPerspective, с датой {/* #grandperspectives-prices-and-rows-dated */}
+
+<RivalFacts slug="grandperspective" />

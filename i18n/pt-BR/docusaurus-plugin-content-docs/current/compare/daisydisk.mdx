@@ -1,0 +1,48 @@
+---
+title: "Do DaisyDisk para o macleanup"
+description: "Como as seções de relatório do macleanup respondem, em texto, para onde o seu disco foi, o que você perde sem o mapa do DaisyDisk e uma tabela datada."
+topics: [compare, migration]
+keywords: [daisydisk alternative, mac disk usage report, daisydisk vs macleanup]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Trocar o DaisyDisk
+
+Quem pensa em imagens deve ficar com o DaisyDisk. O macleanup não tem mapa, e os relatórios dele são texto puro. O que ele tem são seções de limpeza que já sabem onde ficam os caches, os registros e os restos de apps, então você não os procura a olho. Os dois fazem trabalhos diferentes e convivem bem em um mesmo Mac.
+
+## O gráfico radial, dito em texto {/* #the-sunburst-said-in-text */}
+
+| No DaisyDisk | No macleanup |
+|---|---|
+| O mapa radial do disco | [Seção 26](/reference/sections#section-26--disk-usage-report), tamanhos de pastas em texto |
+| Achar os maiores arquivos | [Seção 18](/reference/sections#section-18--large-files-report), tudo a partir de 500 MB em `$HOME` |
+| Excluir um arquivo grande que você escolheu | [Seção 24](/reference/sections#section-24--large-stale-files), grandes e sem uso, movidos para o Lixo |
+
+## Perguntar para onde o espaço foi {/* #asking-where-the-space-went */}
+
+1. Execute as duas seções de relatório. Nenhuma exclui nada.
+
+   ```bash
+   npx macleanup --only "18,26"
+   ```
+
+2. Abra os arquivos `.txt` com data em `~/.macleanup/reports/`. Esse é o seu mapa, por escrito.
+
+3. Veja a prévia dos arquivos grandes que você não toca há seis meses. Um arquivo só conta quando as datas de acesso e de modificação são antigas, então algo grande que você abriu na semana passada fica fora desta lista; é na seção 18 que ele aparece.
+
+   ```bash
+   npx macleanup --only 24 --large-file-size-gb 2 --large-file-days 180 --dry-run
+   ```
+
+4. Depois, veja a prévia do espaço a que um mapa nunca dá nome: caches, registros e arquivos temporários.
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+## Preço e linhas do DaisyDisk, com data {/* #daisydisks-price-and-rows-dated */}
+
+As páginas do DaisyDisk tratam do mapa. Elas não diziam se ele limpa caches ou registros, encontra dados de apps removidos, desinstala apps ou publica o código, então essas linhas não estão na tabela. É silêncio nas páginas deles, não um “não”.
+
+<RivalFacts slug="daisydisk" hideNotStated />

@@ -1,0 +1,19 @@
+{
+  "Grid": "Grade",
+  "List": "Lista",
+  "Table": "Tabela",
+  "Product": "Produto",
+  "Runs on": "Funciona em",
+  "Links": "Links",
+  "More apps by Ahsan Mahmood": "Mais apps de Ahsan Mahmood",
+  "{count} other apps and packages from the maker of macleanup: linux-cleanup and windowsweep for Linux and Windows, developer packages, and Android and web apps.": "Outros {count} apps e pacotes de quem faz o macleanup: linux-cleanup e windowsweep para Linux e Windows, pacotes para desenvolvedores e apps para Android e web.",
+  "Other apps by the maker of macleanup": "Outros apps de quem fez o macleanup",
+  "macleanup is written by <1>Ahsan Mahmood</1>, who publishes his products under <2>Zaions</2>. If you read these docs to clean a Mac, linux-cleanup and windowsweep do the same job on Linux and Windows, with the same dry run before anything is removed. The others solve unrelated problems; each line says how that app does its work.": "O macleanup é escrito por <1>Ahsan Mahmood</1>, que publica seus produtos como <2>Zaions</2>. Se você lê esta documentação para limpar um Mac, linux-cleanup e windowsweep fazem o mesmo trabalho no Linux e no Windows, com a mesma simulação antes que algo seja removido. Os outros resolvem problemas sem relação; cada linha diz como aquele app trabalha.",
+  "Show the products as": "Mostrar os produtos em",
+  "Back to the manual: <1>preview a run with --dry-run</1>, or <2>the documentation home</2>.": "De volta ao manual: <1>veja a prévia de uma execução com --dry-run</1> ou vá para <2>a página inicial da documentação</2>.",
+  "All products from Zaions": "Todos os produtos da Zaions",
+  "Runs on: {systems}.": "Funciona em: {systems}.",
+  "Visit {name}": "Visitar {name}",
+  "Read his documentation": "Ler a documentação dele",
+  "Read its documentation": "Ler a documentação"
+}

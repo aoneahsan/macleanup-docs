@@ -1,0 +1,48 @@
+---
+title: "Do Pearcleaner para o macleanup"
+description: "A busca de restos e a seção de apps sem uso do macleanup ao lado das do Pearcleaner, os caches e registros a mais, o que falta e uma tabela de fatos com data."
+topics: [compare, migration]
+keywords: [pearcleaner alternative, orphaned files mac, homebrew cache cleanup mac]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Trocar o Pearcleaner
+
+O Pearcleaner parte de um app; o macleanup parte de um tipo de arquivo e dá um número a cada tipo. Se você clica com o botão direito em apps no Finder para removê-los, ou gerencia pacotes do Homebrew pelo Pearcleaner, fique com ele para isso. A busca de restos é a peça com equivalente direto aqui, e o macleanup acrescenta os caches, registros e pastas de compilação que o Pearcleaner não lista.
+
+## A barra lateral do Pearcleaner, item por item {/* #pearcleaners-sidebar-matched-up */}
+
+| No Pearcleaner | No macleanup |
+|---|---|
+| Busca de arquivos órfãos | [Seção 12](/reference/sections#section-12--orphaned-app-data) |
+| Desinstalação de apps | [Seção 21](/reference/sections#section-21) |
+| Gerenciador do Homebrew | A [seção 3](/reference/sections#section-3--package-manager-caches) limpa só o cache |
+| Gerenciador de ambientes de desenvolvimento | Seções [1](/reference/sections#section-1--xcode-caches-deriveddata-simulators), [2](/reference/sections#section-2--android--gradle-caches), [3](/reference/sections#section-3--package-manager-caches), [4](/reference/sections#section-4--docker-prune), reunidas em `--profile dev` |
+| Clique com o botão direito no Finder | Nada |
+
+## Comparar as duas listas de restos {/* #checking-the-two-orphan-lists-against-each-other */}
+
+1. Rode a prévia dos restos e abra as mesmas pastas no Pearcleaner ao lado. Um item só entra na lista do macleanup quando nenhum app instalado é dono dele e ele não é tocado há `--idle-days`.
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+2. Depois, os arquivos que o Pearcleaner deixa fora da tela: caches, registros e temporários.
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+3. Em uma máquina de desenvolvimento, veja a prévia de `--profile dev`. A seção 23, dentro dele, remove pastas de compilação de forma permanente, e os volumes do Docker não são tocados se você não pedir.
+
+   ```bash
+   npx macleanup --profile dev --dry-run
+   ```
+
+Deixe `--brew-autoremove` desligado até ler [o que ele pode quebrar](/reference/cli#brew-autoremove).
+
+## Linhas do Pearcleaner, com as fontes {/* #pearcleaners-rows-with-sources */}
+
+<RivalFacts slug="pearcleaner" />

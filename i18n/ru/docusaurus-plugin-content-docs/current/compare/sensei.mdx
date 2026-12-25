@@ -1,0 +1,50 @@
+---
+title: "Переход с Sensei на macleanup"
+description: "Что в macleanup заменяет вкладку очистки и деинсталлятор Sensei, почему мониторинг остаётся за Sensei, и таблица его цен и функций с датой."
+topics: [compare, migration]
+keywords: [sensei mac alternative, sensei vs macleanup, mac cache and log cleaner]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Переход с Sensei
+
+Вы купили Sensei ради показателей в строке меню, состояния дисков или тестов скорости? Тогда оставьте его: в macleanup нет ни мониторов, ни показаний S.M.A.R.T., ни тестов скорости. Взять на себя он может вкладку очистки Sensei и его деинсталлятор, а после каждого запуска сообщает, что переместил или удалил.
+
+## Вкладка очистки, секция за секцией {/* #the-cleaning-tab-section-by-section */}
+
+| В Sensei | В macleanup |
+|---|---|
+| Старые кэши и системные журналы | Секции [5](/reference/sections#section-5--user-caches), [6](/reference/sections#section-6) и [7](/reference/sections#section-7--logs) |
+| Большие загрузки | [Секция 18](/reference/sections#section-18--large-files-report), в виде отчёта |
+| Оставшиеся файлы установки | [Секция 15](/reference/sections#section-15--installer-leftovers-report), в виде отчёта |
+| Деинсталлятор | [Секция 21](/reference/sections#section-21) |
+| Мониторы процессора, видеокарты, батареи и температуры | [Секция 0](/reference/sections#section-0--system-health-and-process-monitor) — разовый текстовый снимок состояния, а не монитор |
+
+## Передать очистку, оставить показатели {/* #handing-over-the-cleaning-keeping-the-gauges */}
+
+1. Начните с трёх отчётов. Они пишут файлы и ничего не удаляют.
+
+   ```bash
+   npx macleanup --only "0,15,18"
+   ```
+
+2. Просмотрите безопасный набор. Глубоких секций он никогда не выбирает.
+
+   ```bash
+   npx macleanup --dry-run --all
+   ```
+
+3. Очистите журналы отдельно. Для системной половины нужен sudo; с `--no-sudo` эта половина пропускается целиком, а не выполняется частично.
+
+   ```bash
+   npx macleanup --only 7 --no-sudo
+   ```
+
+4. Откройте итог сеанса. Начатые, выполненные, пропущенные секции и секции с ошибкой считаются отдельно: [Отчёты и журналы](/reference/reports-and-logs).
+
+## Цены и функции Sensei, с датой {/* #senseis-prices-and-rows-dated */}
+
+На страницах Sensei не сказано о данных удалённых приложений, карте диска, бесплатном использовании, нотаризации или Mac App Store и исходном коде. Мы не стали гадать и убрали эти строки; их отсутствие ниже — это не «нет».
+
+<RivalFacts slug="sensei" hideNotStated />

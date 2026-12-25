@@ -1,0 +1,48 @@
+---
+title: "Переход с Pearcleaner на macleanup"
+description: "Поиск остатков и секция неиспользуемых приложений рядом с Pearcleaner, какие кэши и журналы добавляет macleanup, чего ему не хватает, и таблица фактов."
+topics: [compare, migration]
+keywords: [pearcleaner alternative, orphaned files mac, homebrew cache cleanup mac]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Переход с Pearcleaner
+
+Pearcleaner начинает с приложения, macleanup — с вида файлов, и у каждого вида есть номер. Если вы удаляете приложения правым щелчком в Finder или управляете пакетами Homebrew из Pearcleaner, оставьте его для этого. Прямая пара здесь есть у его поиска осиротевших файлов, а macleanup добавляет кэши, журналы и папки сборки, которых Pearcleaner не показывает.
+
+## Боковая панель Pearcleaner и её пары {/* #pearcleaners-sidebar-matched-up */}
+
+| В Pearcleaner | В macleanup |
+|---|---|
+| Поиск осиротевших файлов | [Секция 12](/reference/sections#section-12--orphaned-app-data) |
+| Удаление приложений | [Секция 21](/reference/sections#section-21) |
+| Менеджер Homebrew | [Секция 3](/reference/sections#section-3--package-manager-caches) очищает только кэш |
+| Менеджер сред разработки | Секции [1](/reference/sections#section-1--xcode-caches-deriveddata-simulators), [2](/reference/sections#section-2--android--gradle-caches), [3](/reference/sections#section-3--package-manager-caches), [4](/reference/sections#section-4--docker-prune) через `--profile dev` |
+| Правый щелчок в Finder | Ничего |
+
+## Сверьте два списка остатков {/* #checking-the-two-orphan-lists-against-each-other */}
+
+1. Запустите предпросмотр остатков и откройте те же папки рядом в Pearcleaner. Объект попадает в список macleanup, только когда он не принадлежит ни одному установленному приложению и его не трогали `--idle-days`.
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+2. Затем файлы, которых Pearcleaner не показывает: кэши, журналы и временные файлы.
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+3. На компьютере для разработки просмотрите `--profile dev`. Секция 23 в нём удаляет папки сборки безвозвратно, а тома Docker не затрагиваются, если вы сами об этом не попросите.
+
+   ```bash
+   npx macleanup --profile dev --dry-run
+   ```
+
+Не включайте `--brew-autoremove`, пока не прочитаете, [что он может сломать](/reference/cli#brew-autoremove).
+
+## Функции Pearcleaner, с источниками {/* #pearcleaners-rows-with-sources */}
+
+<RivalFacts slug="pearcleaner" />

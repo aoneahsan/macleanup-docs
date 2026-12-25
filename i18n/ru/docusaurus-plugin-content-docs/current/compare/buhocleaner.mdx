@@ -1,0 +1,49 @@
+---
+title: "Переход с BuhoCleaner на macleanup"
+description: "Что в macleanup заменяет Flash Clean из BuhoCleaner, какие секции соответствуют деинсталлятору и сбросу DNS, что вы теряете, и таблица фактов с датой."
+topics: [compare, migration]
+keywords: [buhocleaner alternative, buhocleaner vs macleanup, flush dns mac command]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Переход с BuhoCleaner
+
+Если вы купили BuhoCleaner ради одного нажатия, здесь будет медленнее, и это намеренно. Место Flash Clean занимают предпросмотр, который вы читаете, и подтверждение, которое вы даёте: вы знаете, что исчезнет, ещё до того, как оно исчезнет. Замены монитору памяти, процессора и вентиляторов в строке меню нет; если вы за ним следите, оставьте BuhoCleaner.
+
+## Flash Clean и остальное, в переводе {/* #flash-clean-and-the-rest-translated */}
+
+| В BuhoCleaner | В macleanup |
+|---|---|
+| Flash Clean | `--all`, безопасный набор секций 0, 3, 5, 7, 8, 9, 15, 18, 22, 26 |
+| Очистка кэша Xcode | [Секция 1](/reference/sections#section-1--xcode-caches-deriveddata-simulators) |
+| Сброс кэша DNS | [Секция 20](/reference/sections#section-20--dns--mdns-reset), она также обновляет DHCP на `en0` |
+| Удаление приложений с остатками | Секции [21](/reference/sections#section-21) и [12](/reference/sections#section-12--orphaned-app-data) |
+| Анализатор места | [Секция 26](/reference/sections#section-26--disk-usage-report), текстом |
+| Монитор памяти, процессора и вентиляторов в строке меню | Ничего |
+
+## Первый набор, не торопясь {/* #your-first-batch-slowly */}
+
+1. Посмотрите, что сделал бы набор, который заменяет Flash Clean.
+
+   ```bash
+   npx macleanup --dry-run --all
+   ```
+
+2. Узнайте, чего предпросмотр обещать не может: [честно о пределах предпросмотра](/before-you-run/dry-run#the-honest-limits-of-a-preview).
+
+3. Запустите набор по-настоящему и отвечайте на каждый вопрос по мере появления.
+
+   ```bash
+   npx macleanup --all
+   ```
+
+4. Пользовались очисткой Xcode в BuhoCleaner? Секция 1 не входит в `--all`, поэтому просмотрите её отдельно.
+
+   ```bash
+   npx macleanup --only 1 --dry-run
+   ```
+
+## Цены и функции BuhoCleaner, с датой {/* #buhocleaners-prices-and-rows-dated */}
+
+<RivalFacts slug="buhocleaner" />

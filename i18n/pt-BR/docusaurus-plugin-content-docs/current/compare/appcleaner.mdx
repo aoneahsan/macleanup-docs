@@ -1,0 +1,48 @@
+---
+title: "Do AppCleaner para o macleanup"
+description: "Como as seções 12 e 21 do macleanup cobrem a desinstalação de apps e os restos deles, o que a janela do AppCleaner acrescenta e uma tabela de fatos com data."
+topics: [compare, migration]
+keywords: [appcleaner alternative, orphaned app data mac, remove app leftovers mac]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Trocar o AppCleaner
+
+Se remover um app é, para você, soltá-lo em uma janelinha, o AppCleaner já faz isso bem, e você pode ficar com ele. O macleanup é para o outro caso: o app foi para o Lixo há meses e os dados dele continuam no seu Mac. A seção 12 procura esses dados, e a seção 21 encontra apps que você não abre há algum tempo. Nenhum dos dois casos cabe em uma janela de arrastar, porque você já não sabe o que soltar.
+
+## Soltar um app ou procurar os restos {/* #dropping-an-app-versus-searching-for-leftovers */}
+
+| No AppCleaner | No macleanup |
+|---|---|
+| Soltar um app na janela | Sem equivalente na linha de comando. O [app de desktop](/desktop-app/overview#what-it-adds) tem uma tela de apps |
+| Excluir um app com os arquivos relacionados | [Seção 21](/reference/sections#section-21), que também leva os contêineres e os arquivos de suporte |
+| Arquivos de um app que você jogou no Lixo à mão | [Seção 12](/reference/sections#section-12--orphaned-app-data) |
+
+## Limpar o que já foi embora {/* #clearing-out-what-is-already-gone */}
+
+1. Liste o que a seção 12 chama de resto. A palavra é uma heurística, então leia cada linha antes de confiar.
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+2. Pergunte quais apps estão há 60 dias sem abrir. Apps sem um sinal utilizável são pulados de propósito; uma lista curta não quer dizer que o resto está em uso.
+
+   ```bash
+   npx macleanup --only 21 --threshold 60 --dry-run
+   ```
+
+3. Exporte o que você precisar do contêiner de um app, depois execute a seção 21 e escolha os apps pelo número. A desinstalação leva junto os dados locais do app.
+
+   ```bash
+   npx macleanup --only 21
+   ```
+
+As duas seções movem os itens para o Lixo e, se o Finder não consegue mover um deles, ele fica onde estava. Esvazie o Lixo e eles somem de vez.
+
+## O que o AppCleaner informa, com data {/* #appcleaners-listing-dated */}
+
+As páginas do AppCleaner não diziam nada sobre caches, registros, mapa do disco, se o uso é grátis, notarização ou Mac App Store, nem sobre a licença do código. Essas linhas ficam fora da tabela abaixo, o que não é uma afirmação de que faltam nele.
+
+<RivalFacts slug="appcleaner" hideNotStated />

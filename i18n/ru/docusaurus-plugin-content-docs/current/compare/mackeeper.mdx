@@ -1,0 +1,53 @@
+---
+title: "Переход с MacKeeper на macleanup"
+description: "Какие секции macleanup соответствуют очистке и деинсталлятору MacKeeper, что придётся искать отдельно, например антивирус и VPN, и таблица фактов."
+topics: [compare, migration]
+keywords: [mackeeper alternative, mackeeper vs macleanup, mac cleanup without subscription]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Переход с MacKeeper
+
+MacKeeper — это подписка, где вокруг очистки собраны антивирус, VPN, блокировка рекламных программ и отслеживание утечек. macleanup — только очистка. Если вы полагаетесь на что-то из остального, подберите замену, прежде чем трогать подписку; здесь этого ничто не заменит.
+
+## Какую часть подписки это охватывает {/* #which-part-of-the-subscription-this-covers */}
+
+| В MacKeeper | В macleanup |
+|---|---|
+| Ненужные файлы и неиспользуемые приложения | [`--profile minimal`](/reference/profiles) и [секция 21](/reference/sections#section-21) |
+| Деинсталлятор с удалением остатков | Секции [21](/reference/sections#section-21) и [12](/reference/sections#section-12--orphaned-app-data) |
+| Антивирус, VPN, блокировка рекламных программ, защита личных данных | Ничего |
+| Круглосуточная поддержка в чате | [Обращения на GitHub](https://github.com/aoneahsan/macleanup/issues) |
+
+## Попробуйте, прежде чем что-то отменять {/* #trying-it-before-you-cancel-anything */}
+
+1. Просмотрите безопасный набор. Командной строке аккаунт не нужен.
+
+   ```bash
+   npx macleanup --dry-run --all
+   ```
+
+2. Запишите этот предпросмотр в файл на рабочем столе и прочитайте не торопясь.
+
+   ```bash
+   npx macleanup --dry-run --all --no-color > ~/Desktop/macleanup-preview.txt
+   ```
+
+3. Посмотрите, какие приложения вы не открывали 100 дней, это порог по умолчанию.
+
+   ```bash
+   npx macleanup --only 21 --dry-run
+   ```
+
+4. Пусть первым реальным запуском будет одна небольшая секция, а не весь набор.
+
+   ```bash
+   npx macleanup --only 8
+   ```
+
+Секция 8 удаляет только ваши собственные временные файлы верхнего уровня, которым не меньше двух дней, и удаляет их сразу. Вернуть их можно только из резервной копии.
+
+## Тарифы и функции MacKeeper, с датой {/* #mackeepers-plans-and-rows-dated */}
+
+<RivalFacts slug="mackeeper" />

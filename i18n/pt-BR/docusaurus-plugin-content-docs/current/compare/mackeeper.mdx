@@ -1,0 +1,53 @@
+---
+title: "Do MacKeeper para o macleanup"
+description: "As seções do macleanup para a limpeza e o desinstalador do MacKeeper, o que você teria de buscar em outro lugar, como antivírus e VPN, e uma tabela datada."
+topics: [compare, migration]
+keywords: [mackeeper alternative, mackeeper vs macleanup, mac cleanup without subscription]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Trocar o MacKeeper
+
+O MacKeeper é uma assinatura com antivírus, VPN, bloqueio de adware e monitoramento de vazamentos em volta da limpeza. O macleanup é só a limpeza. Se você depende de algum dos outros, arrume um substituto antes de mexer na sua assinatura; nada aqui toma o lugar deles.
+
+## Que parte da assinatura isto cobre {/* #which-part-of-the-subscription-this-covers */}
+
+| No MacKeeper | No macleanup |
+|---|---|
+| Arquivos inúteis e apps sem uso | [`--profile minimal`](/reference/profiles) e a [seção 21](/reference/sections#section-21) |
+| Desinstalador com remoção de restos | Seções [21](/reference/sections#section-21) e [12](/reference/sections#section-12--orphaned-app-data) |
+| Antivírus, VPN, bloqueio de adware, monitoramento de identidade | Nada |
+| Suporte por chat 24/7 | [Issues do GitHub](https://github.com/aoneahsan/macleanup/issues) |
+
+## Experimentar antes de cancelar qualquer coisa {/* #trying-it-before-you-cancel-anything */}
+
+1. Veja a prévia do lote seguro. A linha de comando não pede conta.
+
+   ```bash
+   npx macleanup --dry-run --all
+   ```
+
+2. Grave essa prévia em um arquivo na sua Mesa e leia no seu ritmo.
+
+   ```bash
+   npx macleanup --dry-run --all --no-color > ~/Desktop/macleanup-preview.txt
+   ```
+
+3. Veja quais apps você não abre há 100 dias, o limite padrão.
+
+   ```bash
+   npx macleanup --only 21 --dry-run
+   ```
+
+4. Faça da primeira execução real uma só seção pequena, não o lote.
+
+   ```bash
+   npx macleanup --only 8
+   ```
+
+A seção 8 remove só arquivos temporários seus, do primeiro nível, com pelo menos dois dias, e os exclui direto. Só um backup os traz de volta.
+
+## Planos e linhas do MacKeeper, com data {/* #mackeepers-plans-and-rows-dated */}
+
+<RivalFacts slug="mackeeper" />

@@ -1,0 +1,56 @@
+---
+title: "Переход с CleanMyMac на macleanup"
+description: "Какие секции macleanup охватывают то, что чистит CleanMyMac, какие команды предпросмотра запустить первыми, чего macleanup не делает, и таблица фактов."
+topics: [compare, migration]
+keywords: [cleanmymac alternative, move from cleanmymac, cleanmymac free alternative]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Переход с CleanMyMac
+
+CleanMyMac решает за вас в одном окне, а ещё ищет вредоносные программы, обновляет приложения и настраивает быстродействие. Если вы этим пользуетесь, оставайтесь с ним. macleanup только чистит: показывает пути и спрашивает вас секция за секцией.
+
+Выбирать сегодня не обязательно. Не удаляйте CleanMyMac, пока пробуете; ничто из описанного ниже его не затрагивает.
+
+## Модули CleanMyMac по номерам секций {/* #cleanmymacs-modules-by-section-number */}
+
+| В CleanMyMac | В macleanup |
+|---|---|
+| Старые кэши и журналы | [Секции 5 и 7](/reference/sections#section-5--user-caches) или `--profile minimal` |
+| Мусор Xcode | [Секция 1](/reference/sections#section-1--xcode-caches-deriveddata-simulators) |
+| Удаление приложения вместе с остатками | [Секция 21](/reference/sections#section-21), для неиспользуемых приложений |
+| Остатки уже удалённых приложений | [Секция 12](/reference/sections#section-12--orphaned-app-data) |
+| Поиск вредоносных программ, обновление приложений, инструменты быстродействия | Ничего. macleanup только чистит |
+
+## Первая неделя с обоими {/* #a-first-week-with-both-installed */}
+
+1. Напечатайте список секций. Дальше вы выбираете по номеру.
+
+   ```bash
+   npx macleanup --list
+   ```
+
+2. Просмотрите еженедельную очистку, профиль из строки о кэшах и журналах. Корзину он не трогает.
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+3. Прочитав эти пути, спросите, что осталось от удалённых приложений.
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+4. Перед первым реальным запуском прочитайте о [пределах предпросмотра](/before-you-run/dry-run#the-honest-limits-of-a-preview). Секция 5 очищает `~/Library/Caches`, а macOS и приложения заполняют эту папку снова. Затем запустите её отдельно; отчёт появится в `~/.macleanup/reports/`.
+
+   ```bash
+   npx macleanup --only 5
+   ```
+
+5. Не хватает окна? [Приложение](/desktop-app/overview) запускает тот же скрипт. В его [тарифах](/desktop-app/plans) считаются только реальные запуски; предпросмотр остаётся бесплатным.
+
+## Цены и функции CleanMyMac, как мы их нашли {/* #cleanmymacs-prices-and-rows-as-we-found-them */}
+
+<RivalFacts slug="cleanmymac" />

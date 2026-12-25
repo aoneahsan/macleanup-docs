@@ -1,0 +1,48 @@
+---
+title: "Do MacCleaner Pro para o macleanup"
+description: "Quais seções do macleanup equivalem às ferramentas do MacCleaner Pro, o que não tem equivalente, como duplicados e limpeza de memória, e uma tabela datada."
+topics: [compare, migration]
+keywords: [maccleaner pro alternative, nektony alternative, mac cache log cleaner free]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Trocar o MacCleaner Pro
+
+O MacCleaner Pro são seis apps em um pacote; o macleanup é um script com 28 seções. Se você usa o localizador de duplicados, a limpeza de memória ou o analisador visual do disco, isso fica com o MacCleaner Pro. A limpeza de caches, registros, apps e restos corresponde, cada uma, a um número de seção.
+
+## Os seis apps, ligados às seções {/* #the-six-apps-mapped-to-sections */}
+
+| No MacCleaner Pro | No macleanup |
+|---|---|
+| Limpar caches e registros | `--profile cache-only` |
+| App Cleaner & Uninstaller | [Seção 21](/reference/sections#section-21) |
+| Restos de apps | [Seção 12](/reference/sections#section-12--orphaned-app-data) |
+| Analisador de espaço em disco | [Seção 26](/reference/sections#section-26--disk-usage-report), em texto |
+| Localizador de duplicados, limpeza de memória | Nada |
+
+## Ler antes de executar {/* #reading-before-running */}
+
+1. Leia o script antes de deixá-lo excluir qualquer coisa. Ele é [público](https://github.com/aoneahsan/macleanup), e o [checkout sem Node](/getting-started/installation#method-3--direct-git-checkout-no-node-required) o executa direto do clone.
+
+2. Veja a prévia do perfil de caches, que são as seções `3, 5, 6, 7, 9, 19`.
+
+   ```bash
+   npx macleanup --profile cache-only --dry-run
+   ```
+
+3. Veja a prévia do perfil audit para ter restos, apps parados e tamanhos de pastas em uma só lista.
+
+   ```bash
+   npx macleanup --profile audit --dry-run
+   ```
+
+4. A seção 26 só relata, então é seguro executá-la para valer logo de cara.
+
+   ```bash
+   npx macleanup --only 26
+   ```
+
+## Linhas do MacCleaner Pro, com data {/* #maccleaner-pros-rows-dated */}
+
+<RivalFacts slug="maccleaner-pro" />

@@ -1,0 +1,51 @@
+---
+title: "Переход с mac-cleanup-py на macleanup"
+description: "Пронумерованные секции macleanup рядом с модулями mac-cleanup-py: запуск из копии репозитория без Python и Node, дополнительные секции и таблица фактов."
+topics: [compare, migration]
+keywords: [mac-cleanup-py alternative, mac cleanup script, bash mac cleanup]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Переход с mac-cleanup-py
+
+Из всего списка mac-cleanup-py — ближайший сосед: очистка из командной строки, код которой можно прочитать. Если Python у вас уже есть и вам удобно устанавливать через pip или Homebrew, он справляется. Переход — это в основном новые слова. Модули с названиями становятся пронумерованными секциями, а выбирают их через `--only`.
+
+## Модули становятся номерами секций {/* #modules-become-section-numbers */}
+
+| В mac-cleanup-py | В macleanup |
+|---|---|
+| `pip3 install` или `brew install` | `npx macleanup` или [копия репозитория без Node](/getting-started/installation#method-3--direct-git-checkout-no-node-required) |
+| Очистка кэша | Секции [3](/reference/sections#section-3--package-manager-caches) и [5](/reference/sections#section-5--user-caches) |
+| Удаление журналов | [Секция 7](/reference/sections#section-7--logs) |
+| По модулю на инструмент | `--only` с [номерами секций](/reference/sections) |
+| Сохранённый набор модулей | [Профили](/reference/profiles) и [`~/.macleanuprc`](/reference/configuration) |
+
+Вы получаете ещё секцию 12 (остатки приложений) и секцию 21 (неиспользуемые приложения). Ни та ни другая в `--all` не входит.
+
+## Из копии репозитория, только с bash {/* #from-a-clone-with-bash-and-nothing-else */}
+
+1. Клонируйте репозиторий и выведите список секций. Ни Python, ни Node.
+
+   ```bash
+   git clone https://github.com/aoneahsan/macleanup.git
+   cd macleanup
+   chmod +x macleanup.sh
+   ./macleanup.sh --list
+   ```
+
+2. Просмотрите три секции, которые заменяют ваш список модулей.
+
+   ```bash
+   ./macleanup.sh --only "3,5,7" --dry-run
+   ```
+
+3. Встраиваете его в свои скрипты? Поток событий — это NDJSON, а его схема описана на странице [`--json-events`](/reference/json-events).
+
+   ```bash
+   ./macleanup.sh --only "3,5,7" --dry-run --json-events
+   ```
+
+## Функции mac-cleanup-py, с датой {/* #mac-cleanup-pys-rows-dated */}
+
+<RivalFacts slug="mac-cleanup-py" />

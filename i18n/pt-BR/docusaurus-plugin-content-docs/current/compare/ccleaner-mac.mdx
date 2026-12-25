@@ -1,0 +1,54 @@
+---
+title: "Do CCleaner para Mac para o macleanup"
+description: "Quais seções do macleanup tomam o lugar da limpeza de caches e navegadores do CCleaner para Mac, o que faria falta, como fotos duplicadas, e uma tabela datada."
+topics: [compare, migration]
+keywords: [ccleaner mac alternative, clear browser cache mac command line, ccleaner vs macleanup]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Trocar o CCleaner para Mac
+
+Leia isto antes de tudo se você usa o CCleaner para apagar o histórico de navegação: o macleanup não faz isso. A seção de navegadores dele limpa caches HTTP e de código em todos os perfis e deixa histórico, logins, favoritos e extensões onde estão. A limpeza de fotos duplicadas também não tem equivalente. Quem quer, na maior parte, tirar caches, arquivos temporários e apps sem uso vai encontrar cada um sob um número.
+
+## Para onde foram as caixas de seleção do CCleaner {/* #where-ccleaners-checkboxes-went */}
+
+| No CCleaner para Mac | No macleanup |
+|---|---|
+| Cache e arquivos temporários | Seções [5](/reference/sections#section-5--user-caches) e [8](/reference/sections#section-8--temp-files) |
+| Limpeza de navegadores | [Seção 19](/reference/sections#section-19--browser-caches). O Safari é só orientação |
+| Remover apps grandes ou sem uso | [Seção 21](/reference/sections#section-21) |
+| Limpeza de fotos duplicadas | Nada |
+| Agendamento | Pro e Team no [app de desktop](/desktop-app/plans) agendam prévias e execuções do lote seguro |
+
+## Passar a sua limpeza para cá {/* #switching-your-cleaning-over */}
+
+1. Comece pelos navegadores, já que é a parte que se comporta de outro jeito. Depois, as páginas carregam mais devagar por um tempo, e alguns sites podem pedir que você entre de novo.
+
+   ```bash
+   npx macleanup --only 19 --dry-run
+   ```
+
+2. Agora o resto de uma passada do CCleaner: caches, registros, arquivos temporários e caches de atualização. O Lixo não é tocado.
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+3. Se você programa, veja também a prévia do perfil dev. A seção 23 faz parte dele e exclui de forma permanente.
+
+   ```bash
+   npx macleanup --profile dev --dry-run
+   ```
+
+4. Execute a seção de navegadores para valer e depois abra o relatório dela.
+
+   ```bash
+   npx macleanup --only 19
+   ```
+
+## Planos e linhas do CCleaner, com data {/* #ccleaners-plans-and-rows-dated */}
+
+As páginas do CCleaner para Mac não falavam de registros, dados de apps removidos, mapa do disco, notarização ou Mac App Store, nem de código-fonte. Essas linhas saíram da tabela; ficar de fora quer dizer não informado, não que falte.
+
+<RivalFacts slug="ccleaner-mac" hideNotStated />

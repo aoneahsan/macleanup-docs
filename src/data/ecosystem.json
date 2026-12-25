@@ -63,8 +63,8 @@
       "id": "native-update",
       "name": "Native Update",
       "group": "build",
-      "url": "https://nativeupdate.aoneahsan.com/",
-      "docs": "https://nativeupdate-docs.aoneahsan.com/",
+      "url": "https://nativeupdate.com/",
+      "docs": "https://docs.nativeupdate.com/",
       "category": "DeveloperApplication",
       "os": "Android, iOS, Web",
       "line": "Pulls a new web bundle from the hosted service, or from your server speaking its documented HTTP contract, and swaps it into the app."
@@ -164,8 +164,8 @@
       "id": "empora",
       "name": "Empora",
       "group": "build",
-      "url": "https://empora.aoneahsan.com/",
-      "docs": "https://empora-docs.aoneahsan.com/",
+      "url": "https://emporacommerce.com/",
+      "docs": "https://docs.emporacommerce.com/",
       "category": "BusinessApplication",
       "os": "WordPress",
       "line": "Each WooCommerce module ships inside the one plugin but stays dormant until the merchant flips its switch; licences live in a separate dashboard."

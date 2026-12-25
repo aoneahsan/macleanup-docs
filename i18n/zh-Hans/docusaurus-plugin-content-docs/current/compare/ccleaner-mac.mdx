@@ -1,0 +1,54 @@
+---
+title: "从 CCleaner for Mac 换到 macleanup"
+description: "哪些 macleanup 清理项代替 CCleaner for Mac 的缓存和浏览器清理，你会少了什么（例如清理重复照片），以及带日期的资料表。"
+topics: [compare, migration]
+keywords: [ccleaner mac alternative, clear browser cache mac command line, ccleaner vs macleanup]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# 从 CCleaner for Mac 换过来
+
+如果你用 CCleaner 清除浏览历史，请先读这一点：macleanup 不会这样做。它的浏览器清理项清除每个配置文件的 HTTP 和代码缓存，历史记录、登录状态、书签和扩展都留在原处。清理重复照片也没有对应功能。如果你主要想清掉缓存、临时文件和不用的 App，每一样都能找到对应的编号。
+
+## CCleaner 的复选框去了哪里 {/* #where-ccleaners-checkboxes-went */}
+
+| 在 CCleaner for Mac 中 | 在 macleanup 中 |
+|---|---|
+| 缓存和临时文件 | 清理项 [5](/reference/sections#section-5--user-caches) 和 [8](/reference/sections#section-8--temp-files) |
+| 清理浏览器 | [清理项 19](/reference/sections#section-19--browser-caches)。Safari 只给建议 |
+| 移除大型或不用的 App | [清理项 21](/reference/sections#section-21) |
+| 清理重复照片 | 没有 |
+| 定时运行 | [桌面 App](/desktop-app/plans) 的 Pro 和 Team 可以定时预览和运行安全组合 |
+
+## 把你的清理工作换过来 {/* #switching-your-cleaning-over */}
+
+1. 从浏览器开始，因为这部分的行为不一样。之后一段时间页面加载会变慢，某些网站还可能让你退出登录。
+
+   ```bash
+   npx macleanup --only 19 --dry-run
+   ```
+
+2. 接下来是 CCleaner 一次清理的其余部分：缓存、日志、临时文件和更新缓存。不碰废纸篓。
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+3. 如果你写软件，也预览一下开发方案。清理项 23 是其中之一，它会永久删除。
+
+   ```bash
+   npx macleanup --profile dev --dry-run
+   ```
+
+4. 正式运行浏览器清理项，然后打开它的报告。
+
+   ```bash
+   npx macleanup --only 19
+   ```
+
+## CCleaner 的套餐和对照，附日期 {/* #ccleaners-plans-and-rows-dated */}
+
+CCleaner 的 Mac 页面没有提到日志、已移除 App 的数据、磁盘图、公证或 Mac App Store，也没有提到源代码。表中去掉了这几行；去掉表示没有写明，不表示没有。
+
+<RivalFacts slug="ccleaner-mac" hideNotStated />

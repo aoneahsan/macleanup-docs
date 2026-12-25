@@ -1,0 +1,48 @@
+---
+title: "从 MacCleaner Pro 换到 macleanup"
+description: "哪些 macleanup 清理项对应 MacCleaner Pro 的捆绑工具，哪些没有对应（例如重复文件和内存清理），以及带日期的资料表。"
+topics: [compare, migration]
+keywords: [maccleaner pro alternative, nektony alternative, mac cache log cleaner free]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# 从 MacCleaner Pro 换过来
+
+MacCleaner Pro 是六个 App 的套装；macleanup 是一个脚本，有 28 个清理项。如果你在用重复文件查找、内存清理或可视化磁盘分析，这些仍要靠 MacCleaner Pro。缓存、日志、卸载和残留的清理，各有对应的清理项编号。
+
+## 六个 App，对应到清理项 {/* #the-six-apps-mapped-to-sections */}
+
+| 在 MacCleaner Pro 中 | 在 macleanup 中 |
+|---|---|
+| 清除缓存和日志 | `--profile cache-only` |
+| App Cleaner & Uninstaller | [清理项 21](/reference/sections#section-21) |
+| App 的残留 | [清理项 12](/reference/sections#section-12--orphaned-app-data) |
+| 磁盘空间分析 | [清理项 26](/reference/sections#section-26--disk-usage-report)，以文本形式 |
+| 重复文件查找、内存清理 | 没有 |
+
+## 先读，再运行 {/* #reading-before-running */}
+
+1. 在让脚本删除任何东西之前，先读一读它。它是[公开的](https://github.com/aoneahsan/macleanup)，用[不需要 Node 的检出方式](/getting-started/installation#method-3--direct-git-checkout-no-node-required)可以直接从克隆的仓库运行。
+
+2. 预览缓存方案，即清理项 `3, 5, 6, 7, 9, 19`。
+
+   ```bash
+   npx macleanup --profile cache-only --dry-run
+   ```
+
+3. 预览 audit 方案，在一份列表里看到残留、闲置 App 和文件夹大小。
+
+   ```bash
+   npx macleanup --profile audit --dry-run
+   ```
+
+4. 清理项 26 只生成报告，所以可以放心直接正式运行。
+
+   ```bash
+   npx macleanup --only 26
+   ```
+
+## MacCleaner Pro 的对照，附日期 {/* #maccleaner-pros-rows-dated */}
+
+<RivalFacts slug="maccleaner-pro" />

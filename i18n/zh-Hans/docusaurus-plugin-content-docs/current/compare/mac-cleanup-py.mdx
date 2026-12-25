@@ -1,0 +1,51 @@
+---
+title: "从 mac-cleanup-py 换到 macleanup"
+description: "macleanup 的编号清理项与 mac-cleanup-py 的模块并排：不用 Python 或 Node，检出后直接运行；它多出的清理项；以及资料表。"
+topics: [compare, migration]
+keywords: [mac-cleanup-py alternative, mac cleanup script, bash mac cleanup]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# 从 mac-cleanup-py 换过来
+
+在这份名单上，mac-cleanup-py 是最接近的邻居：一个代码可读的命令行清理工具。如果你本来就用 Python，又喜欢用 pip 或 Homebrew 安装，它就够用了。换过来主要是换一套词。有名称的模块变成编号的清理项，用 `--only` 来选。
+
+## 模块变成清理项编号 {/* #modules-become-section-numbers */}
+
+| 在 mac-cleanup-py 中 | 在 macleanup 中 |
+|---|---|
+| `pip3 install` 或 `brew install` | `npx macleanup`，或[不用 Node 的 git 检出](/getting-started/installation#method-3--direct-git-checkout-no-node-required) |
+| 清除缓存 | 清理项 [3](/reference/sections#section-3--package-manager-caches) 和 [5](/reference/sections#section-5--user-caches) |
+| 删除日志 | [清理项 7](/reference/sections#section-7--logs) |
+| 每个工具一个模块 | `--only` 加[清理项编号](/reference/sections) |
+| 保存好的一组模块 | [方案](/reference/profiles)和 [`~/.macleanuprc`](/reference/configuration) |
+
+你多得到的是清理项 12（App 残留数据）和清理项 21（不用的 App）。两者都不会作为 `--all` 的一部分运行。
+
+## 从克隆的仓库运行，只需要 bash {/* #from-a-clone-with-bash-and-nothing-else */}
+
+1. 克隆它，列出清理项。不需要 Python，也不需要 Node。
+
+   ```bash
+   git clone https://github.com/aoneahsan/macleanup.git
+   cd macleanup
+   chmod +x macleanup.sh
+   ./macleanup.sh --list
+   ```
+
+2. 预览代替你那份模块列表的三个清理项。
+
+   ```bash
+   ./macleanup.sh --only "3,5,7" --dry-run
+   ```
+
+3. 想把它写进自己的脚本？事件流采用 NDJSON 格式，[`--json-events`](/reference/json-events) 说明了它的结构。
+
+   ```bash
+   ./macleanup.sh --only "3,5,7" --dry-run --json-events
+   ```
+
+## mac-cleanup-py 的对照，附日期 {/* #mac-cleanup-pys-rows-dated */}
+
+<RivalFacts slug="mac-cleanup-py" />

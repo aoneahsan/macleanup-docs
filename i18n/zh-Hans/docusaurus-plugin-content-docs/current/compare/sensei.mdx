@@ -1,0 +1,50 @@
+---
+title: "从 Sensei 换到 macleanup"
+description: "在 macleanup 中用什么代替 Sensei 的清理标签页和卸载工具、为什么监控仍要靠 Sensei，以及带日期的 Sensei 价格和功能表。"
+topics: [compare, migration]
+keywords: [sensei mac alternative, sensei vs macleanup, mac cache and log cleaner]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# 从 Sensei 换过来
+
+你买 Sensei 是为了菜单栏仪表、磁盘健康或性能测试吗？那就留着它；macleanup 没有监控，没有 S.M.A.R.T. 读数，也没有性能测试。它能接手的是 Sensei 的清理标签页和卸载工具，并且每次运行之后都会告诉你移动或删除了什么。
+
+## 清理标签页，逐个清理项对应 {/* #the-cleaning-tab-section-by-section */}
+
+| 在 Sensei 中 | 在 macleanup 中 |
+|---|---|
+| 旧缓存和系统日志 | 清理项 [5](/reference/sections#section-5--user-caches)、[6](/reference/sections#section-6) 和 [7](/reference/sections#section-7--logs) |
+| 下载的大文件 | [清理项 18](/reference/sections#section-18--large-files-report)，以报告形式 |
+| 残留的安装文件 | [清理项 15](/reference/sections#section-15--installer-leftovers-report)，以报告形式 |
+| 卸载工具 | [清理项 21](/reference/sections#section-21) |
+| CPU、GPU、电池和温度监控 | [清理项 0](/reference/sections#section-0--system-health-and-process-monitor) 是一次性的文本记录，不是监控 |
+
+## 交出清理，留下仪表 {/* #handing-over-the-cleaning-keeping-the-gauges */}
+
+1. 从三份报告开始。它们写入文件，什么都不删。
+
+   ```bash
+   npx macleanup --only "0,15,18"
+   ```
+
+2. 预览安全组合。它从不选择任何深度清理项。
+
+   ```bash
+   npx macleanup --dry-run --all
+   ```
+
+3. 单独清除日志。系统日志那一半需要 sudo；传入 `--no-sudo`，那一半会整个跳过，而不是只做一半。
+
+   ```bash
+   npx macleanup --only 7 --no-sudo
+   ```
+
+4. 打开运行摘要。尝试、完成、跳过和失败分别计数，见[报告和日志](/reference/reports-and-logs)。
+
+## Sensei 的价格和对照，附日期 {/* #senseis-prices-and-rows-dated */}
+
+Sensei 的页面没有提到已移除 App 的数据、磁盘图、免费使用方式、公证或 Mac App Store，也没有提到源代码。我们没有猜测，而是略去了这几行；下面没有它们，不等于“没有”。
+
+<RivalFacts slug="sensei" hideNotStated />

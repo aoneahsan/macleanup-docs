@@ -1,0 +1,48 @@
+---
+title: "从 Pearcleaner 换到 macleanup"
+description: "macleanup 的残留扫描和不用的 App 清理项与 Pearcleaner 并排、macleanup 多出的缓存和日志清理、它缺少什么，以及带日期的资料表。"
+topics: [compare, migration]
+keywords: [pearcleaner alternative, orphaned files mac, homebrew cache cleanup mac]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# 从 Pearcleaner 换过来
+
+Pearcleaner 从 App 出发；macleanup 从文件的种类出发，给每一类一个编号。如果你在访达里右键点按 App 来移除，或用 Pearcleaner 管理 Homebrew 软件包，就为这些留着它。它的残留搜索在这里有直接的对应，macleanup 还多了 Pearcleaner 没有列出的缓存、日志和构建文件夹。
+
+## Pearcleaner 的边栏，逐项对应 {/* #pearcleaners-sidebar-matched-up */}
+
+| 在 Pearcleaner 中 | 在 macleanup 中 |
+|---|---|
+| 残留文件搜索 | [清理项 12](/reference/sections#section-12--orphaned-app-data) |
+| 卸载 App | [清理项 21](/reference/sections#section-21) |
+| Homebrew 管理 | [清理项 3](/reference/sections#section-3--package-manager-caches) 只清除缓存 |
+| 开发环境管理 | 清理项 [1](/reference/sections#section-1--xcode-caches-deriveddata-simulators)、[2](/reference/sections#section-2--android--gradle-caches)、[3](/reference/sections#section-3--package-manager-caches)、[4](/reference/sections#section-4--docker-prune)，即 `--profile dev` |
+| 在访达中右键点按 | 没有 |
+
+## 把两份残留列表互相核对 {/* #checking-the-two-orphan-lists-against-each-other */}
+
+1. 运行残留预览，并在旁边的 Pearcleaner 里打开同样的文件夹。只有当没有任何已安装的 App 认领某个项目，并且它在 `--idle-days` 内一直没动过，才会进入 macleanup 的列表。
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+2. 然后是 Pearcleaner 视图里没有的文件：缓存、日志和临时文件。
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+3. 如果是开发用的电脑，预览 `--profile dev`。其中的清理项 23 会永久删除构建文件夹；Docker 卷则不会动，除非你要求。
+
+   ```bash
+   npx macleanup --profile dev --dry-run
+   ```
+
+在读过[它可能弄坏什么](/reference/cli#brew-autoremove)之前，不要开启 `--brew-autoremove`。
+
+## Pearcleaner 的对照，附来源 {/* #pearcleaners-rows-with-sources */}
+
+<RivalFacts slug="pearcleaner" />

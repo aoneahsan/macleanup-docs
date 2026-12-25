@@ -1,0 +1,49 @@
+---
+title: "从 BuhoCleaner 换到 macleanup"
+description: "macleanup 用什么代替 BuhoCleaner 的 Flash Clean，哪些清理项对应它的卸载工具和 DNS 清空，你会失去什么，以及带日期的资料表。"
+topics: [compare, migration]
+keywords: [buhocleaner alternative, buhocleaner vs macleanup, flush dns mac command]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# 从 BuhoCleaner 换过来
+
+如果你买 BuhoCleaner 就是图点一下就好，这里会感觉慢一些，而且是有意的。代替 Flash Clean 的，是一份由你阅读的预览和一次由你给出的确认，所以在东西消失之前，你就知道要消失的是什么。菜单栏里的内存、CPU 和风扇监控没有对应功能；如果你会看它，就留着 BuhoCleaner。
+
+## Flash Clean 和其他功能的对应 {/* #flash-clean-and-the-rest-translated */}
+
+| 在 BuhoCleaner 中 | 在 macleanup 中 |
+|---|---|
+| Flash Clean | `--all`，即安全组合：清理项 0、3、5、7、8、9、15、18、22、26 |
+| Xcode 缓存清理 | [清理项 1](/reference/sections#section-1--xcode-caches-deriveddata-simulators) |
+| 清空 DNS 缓存 | [清理项 20](/reference/sections#section-20--dns--mdns-reset)，还会在 `en0` 上续租 DHCP |
+| 卸载并清除残留 | 清理项 [21](/reference/sections#section-21) 和 [12](/reference/sections#section-12--orphaned-app-data) |
+| 磁盘空间分析 | [清理项 26](/reference/sections#section-26--disk-usage-report)，以文本形式 |
+| 菜单栏内存、CPU 和风扇监控 | 没有 |
+
+## 第一次运行组合，慢慢来 {/* #your-first-batch-slowly */}
+
+1. 看看代替 Flash Clean 的这个组合会做什么。
+
+   ```bash
+   npx macleanup --dry-run --all
+   ```
+
+2. 了解预览不能保证什么：[预览的局限，如实说明](/before-you-run/dry-run#the-honest-limits-of-a-preview)。
+
+3. 正式运行这个组合，逐个回答出现的提示。
+
+   ```bash
+   npx macleanup --all
+   ```
+
+4. 用过 BuhoCleaner 的 Xcode 清理？清理项 1 不在 `--all` 中，所以请单独预览它。
+
+   ```bash
+   npx macleanup --only 1 --dry-run
+   ```
+
+## BuhoCleaner 的价格和对照，附日期 {/* #buhocleaners-prices-and-rows-dated */}
+
+<RivalFacts slug="buhocleaner" />

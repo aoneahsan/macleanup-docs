@@ -1,0 +1,48 @@
+---
+title: "从 AppCleaner 换到 macleanup"
+description: "macleanup 的清理项 12 和 21 怎样涵盖卸载 App 和清除残留、AppCleaner 的拖放窗口多了什么，以及带日期的资料表。"
+topics: [compare, migration]
+keywords: [appcleaner alternative, orphaned app data mac, remove app leftovers mac]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# 从 AppCleaner 换过来
+
+如果对你来说，移除 App 就是把它拖进一个小窗口，AppCleaner 已经做得很好，继续用就行。macleanup 针对的是另一种情况：App 几个月前就进了废纸篓，数据却还在你的 Mac 上。清理项 12 查找这些数据，清理项 21 找出你有一阵子没打开的 App。这两件事都没法交给拖放窗口，因为你已经不知道该拖什么了。
+
+## 拖放 App，还是搜索残留 {/* #dropping-an-app-versus-searching-for-leftovers */}
+
+| 在 AppCleaner 中 | 在 macleanup 中 |
+|---|---|
+| 把一个 App 拖进窗口 | 命令行没有对应的功能。[桌面 App](/desktop-app/overview#what-it-adds) 有 App 视图 |
+| 删除 App 和它的相关文件 | [清理项 21](/reference/sections#section-21)，连同容器和支持文件一起移除 |
+| 你手动移到废纸篓的 App 留下的文件 | [清理项 12](/reference/sections#section-12--orphaned-app-data) |
+
+## 清除早已不在的 App 留下的东西 {/* #clearing-out-what-is-already-gone */}
+
+1. 列出清理项 12 所说的残留。这个词是一种推断，所以相信它之前，请逐行读一遍。
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+2. 看看哪些 App 已经 60 天没有打开。没有可用迹象的 App 会被有意跳过，所以列表很短并不表示其余的都在使用。
+
+   ```bash
+   npx macleanup --only 21 --threshold 60 --dry-run
+   ```
+
+3. 先从 App 的容器中导出你需要的内容，再运行清理项 21，按编号选择 App。卸载会把 App 的本地数据一起移除。
+
+   ```bash
+   npx macleanup --only 21
+   ```
+
+两个清理项都把项目移到废纸篓；如果访达移动失败，项目会留在原处。清倒废纸篓之后，它们就永久消失了。
+
+## AppCleaner 页面上的资料，附日期 {/* #appcleaners-listing-dated */}
+
+AppCleaner 的页面没有提到缓存、日志、磁盘图、是否免费使用、公证或 Mac App Store，也没有提到源代码许可。下面略去了这几行，这并不是说它没有这些。
+
+<RivalFacts slug="appcleaner" hideNotStated />

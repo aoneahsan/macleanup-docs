@@ -1,0 +1,52 @@
+---
+title: "从 OnyX 换到 macleanup"
+description: "哪些 macleanup 清理项涵盖 OnyX 的缓存清理和维护、哪些仍要靠 OnyX（例如隐藏设置），以及带日期的 OnyX 功能表。"
+topics: [compare, migration]
+keywords: [onyx alternative mac, onyx vs macleanup, mac maintenance command line]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# 从 OnyX 换过来
+
+OnyX 为每个 macOS 版本单独提供一个构建。macleanup 是一个脚本，适用于 macOS 11 及更高版本。如果你打开 OnyX 是为了访达、程序坞和 Safari 的隐藏设置，或为了验证系统文件，就留着它：这些这里都没有。能换过来的是它的清理任务，每个都有对应的清理项编号。
+
+## OnyX 的标签页，对照清理项列表 {/* #onyxs-tabs-against-the-section-list */}
+
+| 在 OnyX 中 | 在 macleanup 中 |
+|---|---|
+| 删除缓存 | 清理项 [5](/reference/sections#section-5--user-caches)、[6](/reference/sections#section-6)、[19](/reference/sections#section-19--browser-caches) 和 [27](/reference/sections#section-27--macos-ui-maintenance) |
+| 卸载应用程序 | [清理项 21](/reference/sections#section-21)，闲置达到设定天数的 App |
+| 维护任务 | [清理项 13](/reference/sections#section-13--system-maintenance-periodic) 运行 `periodic`，需要 sudo |
+| 访达、程序坞和 Safari 的隐藏设置 | 没有 |
+| 验证系统文件、重建数据库 | 没有 |
+
+## 重建你的 OnyX 流程 {/* #rebuilding-your-onyx-routine */}
+
+1. 用一个方案预览每一层缓存。日志也包含在内。
+
+   ```bash
+   npx macleanup --profile cache-only --dry-run
+   ```
+
+2. 手边没有管理员密码？清理项 6 需要 sudo，加上 `--no-sudo` 时它会整个跳过，而不是只做一半。
+
+   ```bash
+   npx macleanup --profile cache-only --no-sudo --dry-run
+   ```
+
+3. 找找 OnyX 从不列出的东西：你已移除的 App 留下的数据。
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+4. 选一个你最放心的清理项，单独运行它，回答之前先读提示。
+
+   ```bash
+   npx macleanup --only 7
+   ```
+
+## OnyX，以它的页面所写为准 {/* #onyx-as-its-pages-described-it */}
+
+<RivalFacts slug="onyx" />

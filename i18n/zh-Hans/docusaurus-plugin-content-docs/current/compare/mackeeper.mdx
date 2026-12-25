@@ -1,0 +1,53 @@
+---
+title: "从 MacKeeper 换到 macleanup"
+description: "对应 MacKeeper 清理和卸载功能的 macleanup 清理项、需要另外找的东西（例如杀毒和 VPN），以及带日期的资料表。"
+topics: [compare, migration]
+keywords: [mackeeper alternative, mackeeper vs macleanup, mac cleanup without subscription]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# 从 MacKeeper 换过来
+
+MacKeeper 是一份订阅，在清理之外还有杀毒、VPN、广告软件拦截和泄露监控。macleanup 只有清理。如果你依赖其他任何一项，请在动你的订阅之前先找好替代品；这里没有任何东西能代替它们。
+
+## 这里涵盖订阅的哪一部分 {/* #which-part-of-the-subscription-this-covers */}
+
+| 在 MacKeeper 中 | 在 macleanup 中 |
+|---|---|
+| 垃圾文件和不用的 App | [`--profile minimal`](/reference/profiles) 和[清理项 21](/reference/sections#section-21) |
+| 可清除残留的卸载工具 | 清理项 [21](/reference/sections#section-21) 和 [12](/reference/sections#section-12--orphaned-app-data) |
+| 杀毒、VPN、广告软件拦截、身份监控 | 没有 |
+| 24/7 聊天支持 | [GitHub issues](https://github.com/aoneahsan/macleanup/issues) |
+
+## 取消任何东西之前，先试试它 {/* #trying-it-before-you-cancel-anything */}
+
+1. 预览安全组合。命令行不要求账户。
+
+   ```bash
+   npx macleanup --dry-run --all
+   ```
+
+2. 把预览写到桌面上的一个文件，按自己的节奏慢慢读。
+
+   ```bash
+   npx macleanup --dry-run --all --no-color > ~/Desktop/macleanup-preview.txt
+   ```
+
+3. 看看哪些 App 已经 100 天没有打开，这是默认期限。
+
+   ```bash
+   npx macleanup --only 21 --dry-run
+   ```
+
+4. 第一次正式运行，只运行一个小的清理项，不要运行整个组合。
+
+   ```bash
+   npx macleanup --only 8
+   ```
+
+清理项 8 只移除你自己的、位于顶层、至少两天前的临时文件，而且是直接删除。只有备份能找回它们。
+
+## MacKeeper 的套餐和对照，附日期 {/* #mackeepers-plans-and-rows-dated */}
+
+<RivalFacts slug="mackeeper" />

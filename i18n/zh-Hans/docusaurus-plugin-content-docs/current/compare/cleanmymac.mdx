@@ -1,0 +1,56 @@
+---
+title: "从 CleanMyMac 换到 macleanup"
+description: "哪些 macleanup 清理项涵盖 CleanMyMac 清理的内容、先运行哪些预览命令、macleanup 不做什么，以及带日期的资料表。"
+topics: [compare, migration]
+keywords: [cleanmymac alternative, move from cleanmymac, cleanmymac free alternative]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# 从 CleanMyMac 换过来
+
+CleanMyMac 在一个窗口里替你决定，还会扫描恶意软件、更新你的软件并优化性能。如果你用得上这些，就继续用它。macleanup 只做清理：它列出路径，逐个清理项问你。
+
+不必今天就选。试用期间让 CleanMyMac 留着，下面的任何步骤都不会碰它。
+
+## CleanMyMac 的模块，对应的清理项编号 {/* #cleanmymacs-modules-by-section-number */}
+
+| 在 CleanMyMac 中 | 在 macleanup 中 |
+|---|---|
+| 旧缓存和日志 | [清理项 5 和 7](/reference/sections#section-5--user-caches)，或 `--profile minimal` |
+| Xcode 垃圾文件 | [清理项 1](/reference/sections#section-1--xcode-caches-deriveddata-simulators) |
+| 卸载 App 并清除残留 | [清理项 21](/reference/sections#section-21)，针对闲置 App |
+| 早已移除的 App 的残留 | [清理项 12](/reference/sections#section-12--orphaned-app-data) |
+| 恶意软件扫描、软件更新、性能工具 | 没有。macleanup 只做清理 |
+
+## 两者并存的第一周 {/* #a-first-week-with-both-installed */}
+
+1. 打印清理项列表。从这里开始，你按编号来选。
+
+   ```bash
+   npx macleanup --list
+   ```
+
+2. 预览每周的清理，也就是“旧缓存和日志”那一行指向的方案。它不碰废纸篓。
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+3. 读完那些路径之后，看看已删除的 App 留下了什么。
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+4. 第一次正式运行之前，先读[预览的局限](/before-you-run/dry-run#the-honest-limits-of-a-preview)。清理项 5 清理 `~/Library/Caches`，macOS 和你的 App 会重新填满它。然后单独运行它，报告会写到 `~/.macleanup/reports/`。
+
+   ```bash
+   npx macleanup --only 5
+   ```
+
+5. 怀念有窗口的感觉？[桌面 App](/desktop-app/overview) 运行同一个脚本。它的[套餐](/desktop-app/plans)只计算正式运行，预览始终免费。
+
+## CleanMyMac 的价格和对照，以我们查到的为准 {/* #cleanmymacs-prices-and-rows-as-we-found-them */}
+
+<RivalFacts slug="cleanmymac" />

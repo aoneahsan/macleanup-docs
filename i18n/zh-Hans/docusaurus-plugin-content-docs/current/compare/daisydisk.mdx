@@ -1,0 +1,48 @@
+---
+title: "从 DaisyDisk 换到 macleanup"
+description: "macleanup 的报告清理项怎样用文本回答磁盘空间去了哪里、没有 DaisyDisk 的图你会失去什么，以及带日期的资料表。"
+topics: [compare, migration]
+keywords: [daisydisk alternative, mac disk usage report, daisydisk vs macleanup]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# 从 DaisyDisk 换过来
+
+习惯看图思考的人应该留着 DaisyDisk。macleanup 没有图，它的报告是纯文本。它有的是已经知道缓存、日志和 App 残留放在哪里的清理项，所以你不必用眼睛去找。两者做的是不同的事，在一台 Mac 上可以和平共处。
+
+## 把旭日图说成文字 {/* #the-sunburst-said-in-text */}
+
+| 在 DaisyDisk 中 | 在 macleanup 中 |
+|---|---|
+| 旭日磁盘图 | [清理项 26](/reference/sections#section-26--disk-usage-report)，以文本列出文件夹大小 |
+| 找出最大的文件 | [清理项 18](/reference/sections#section-18--large-files-report)，`$HOME` 中从 500 MB 起的所有文件 |
+| 删除你选中的大文件 | [清理项 24](/reference/sections#section-24--large-stale-files)，长期未动的大文件，移到废纸篓 |
+
+## 看看空间去了哪里 {/* #asking-where-the-space-went */}
+
+1. 运行两个报告清理项。它们都不删除任何东西。
+
+   ```bash
+   npx macleanup --only "18,26"
+   ```
+
+2. 打开 `~/.macleanup/reports/` 里带日期的 `.txt` 文件。那就是你的图，写成了文字。
+
+3. 预览六个月没动过的大文件。只有访问日期和修改日期都很旧，文件才算数，所以你上周打开过的大文件不会出现在这个列表里；它会出现在清理项 18 中。
+
+   ```bash
+   npx macleanup --only 24 --large-file-size-gb 2 --large-file-days 180 --dry-run
+   ```
+
+4. 然后预览图上从不标出名称的那些空间：缓存、日志和临时文件。
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+## DaisyDisk 的价格和对照，附日期 {/* #daisydisks-price-and-rows-dated */}
+
+DaisyDisk 的页面讲的都是磁盘图。它们没有写明是否清除缓存或日志、是否查找已移除 App 的数据、是否卸载 App，或是否公开源代码，所以表中没有这几行。这只是对方页面没有提到，不等于“没有”。
+
+<RivalFacts slug="daisydisk" hideNotStated />

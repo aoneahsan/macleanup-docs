@@ -1,0 +1,47 @@
+---
+title: "从 GrandPerspective 换到 macleanup"
+description: "macleanup 的报告用什么代替 GrandPerspective 的矩形树图、怎样清除图上只能看到的内容，以及带日期的资料表。"
+topics: [compare, migration]
+keywords: [grandperspective alternative, mac disk tree map, mac large files report]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# 从 GrandPerspective 换过来
+
+如果你喜欢用矩形树图看磁盘，根本不需要换。GrandPerspective 是免费的，macleanup 也画不出那样的图。两者的交汇点在扫描之后：GrandPerspective 给你看一个大色块，能不能放心移除则留给你自己判断。编号的清理项已经知道那个色块是什么，移除它要付出什么代价。
+
+## 从色块到清理项编号 {/* #from-a-coloured-block-to-a-section-number */}
+
+| 在 GrandPerspective 中 | 在 macleanup 中 |
+|---|---|
+| 磁盘使用的矩形树图 | [清理项 26](/reference/sections#section-26--disk-usage-report)，只有文本 |
+| 查找大文件 | [清理项 18](/reference/sections#section-18--large-files-report)，不按时间过滤 |
+| 直接在图中删除 | [清理项 24](/reference/sections#section-24--large-stale-files)，确认后移到废纸篓 |
+| 那个巨大的 `node_modules` 色块 | [清理项 23](/reference/sections#section-23)，永久删除 |
+
+## 把图和脚本一起用 {/* #using-the-map-and-the-script-together */}
+
+1. 在 GrandPerspective 中扫描，记下最大的三个色块。然后把问题交给 audit 方案。
+
+   ```bash
+   npx macleanup --profile audit --dry-run
+   ```
+
+2. 其中一个是构建文件夹？用你自己定的期限预览清理项 23。
+
+   ```bash
+   npx macleanup --only 23 --stale-build-days 90 --dry-run
+   ```
+
+3. 位于 `~/Library/Caches` 里？那就是用户缓存。
+
+   ```bash
+   npx macleanup --only 5 --dry-run
+   ```
+
+4. 正式运行清理项 23 之前，用 `--exclude-path` 保护你不愿重新构建的项目，说明见[陈旧的构建产物](/reference/sections#section-23)。
+
+## GrandPerspective 的价格和对照，附日期 {/* #grandperspectives-prices-and-rows-dated */}
+
+<RivalFacts slug="grandperspective" />

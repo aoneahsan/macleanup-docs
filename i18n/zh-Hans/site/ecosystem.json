@@ -1,0 +1,19 @@
+{
+  "Grid": "网格",
+  "List": "列表",
+  "Table": "表格",
+  "Product": "产品",
+  "Runs on": "运行平台",
+  "Links": "链接",
+  "More apps by Ahsan Mahmood": "Ahsan Mahmood 的更多 App",
+  "{count} other apps and packages from the maker of macleanup: linux-cleanup and windowsweep for Linux and Windows, developer packages, and Android and web apps.": "macleanup 开发者的另外 {count} 个 App 和软件包：Linux 用的 linux-cleanup、Windows 用的 windowsweep、开发者软件包，以及 Android 和网页 App。",
+  "Other apps by the maker of macleanup": "macleanup 开发者的其他 App",
+  "macleanup is written by <1>Ahsan Mahmood</1>, who publishes his products under <2>Zaions</2>. If you read these docs to clean a Mac, linux-cleanup and windowsweep do the same job on Linux and Windows, with the same dry run before anything is removed. The others solve unrelated problems; each line says how that app does its work.": "macleanup 由 <1>Ahsan Mahmood</1> 编写，他以 <2>Zaions</2> 之名发布产品。如果你读这份文档是为了清理 Mac，那么 linux-cleanup 和 windowsweep 在 Linux 和 Windows 上做同样的事，移除任何内容之前也同样先试运行。其他产品解决的是不相关的问题；每一行都说明那个 App 是怎样做事的。",
+  "Show the products as": "产品显示方式",
+  "Back to the manual: <1>preview a run with --dry-run</1>, or <2>the documentation home</2>.": "回到手册：<1>用 --dry-run 预览一次运行</1>，或前往<2>文档首页</2>。",
+  "All products from Zaions": "Zaions 的所有产品",
+  "Runs on: {systems}.": "运行平台：{systems}。",
+  "Visit {name}": "访问 {name}",
+  "Read his documentation": "阅读他的文档",
+  "Read its documentation": "阅读它的文档"
+}

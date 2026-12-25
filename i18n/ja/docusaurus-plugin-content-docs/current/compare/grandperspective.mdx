@@ -1,0 +1,47 @@
+---
+title: "GrandPerspectiveからmacleanupへの移行"
+description: "GrandPerspectiveのツリーマップのかわりにmacleanupのレポートが示すもの、マップに見えるだけのものを片付ける方法、日付入りの比較表。"
+topics: [compare, migration]
+keywords: [grandperspective alternative, mac disk tree map, mac large files report]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# GrandPerspectiveからの移行
+
+ディスクをツリーマップで見るのが好きなら、移行する必要はまったくありません。GrandPerspectiveは無料で、macleanupにそのような図はありません。2つが出会うのは、スキャンのあとです。GrandPerspectiveは大きなブロックを見せ、消しても安全かどうかの判断は利用者に任せます。番号の付いたセクションは、そのブロックが何で、消すと何を失うのかをすでに知っています。
+
+## 色付きのブロックから、セクション番号へ {/* #from-a-coloured-block-to-a-section-number */}
+
+| GrandPerspectiveでは | macleanupでは |
+|---|---|
+| ディスク使用量のツリーマップ | [セクション26](/reference/sections#section-26--disk-usage-report)。テキストだけです |
+| 大きいファイルを見つける | [セクション18](/reference/sections#section-18--large-files-report)。日数では絞り込みません |
+| 画面から削除する | [セクション24](/reference/sections#section-24--large-stale-files)。確認のうえ、ゴミ箱に移動します |
+| あの巨大な`node_modules`のブロック | [セクション23](/reference/sections#section-23)。完全に削除します |
+
+## マップとスクリプトを一緒に使う {/* #using-the-map-and-the-script-together */}
+
+1. GrandPerspectiveでスキャンし、いちばん大きいブロックを3つ書き留めます。続きは、auditプロファイルに尋ねます。
+
+   ```bash
+   npx macleanup --profile audit --dry-run
+   ```
+
+2. そのうちの1つはビルドフォルダですか？ 自分で決めた基準で、セクション23をプレビューしてください。
+
+   ```bash
+   npx macleanup --only 23 --stale-build-days 90 --dry-run
+   ```
+
+3. `~/Library/Caches`にありますか？ それはユーザーキャッシュです。
+
+   ```bash
+   npx macleanup --only 5 --dry-run
+   ```
+
+4. セクション23を本実行する前に、作り直したくないプロジェクトを`--exclude-path`で守ってください。[古いビルドの生成物](/reference/sections#section-23)で説明しています。
+
+## GrandPerspectiveの価格と記載内容、日付入り {/* #grandperspectives-prices-and-rows-dated */}
+
+<RivalFacts slug="grandperspective" />

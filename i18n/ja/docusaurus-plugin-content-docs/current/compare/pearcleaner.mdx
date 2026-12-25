@@ -1,0 +1,48 @@
+---
+title: "Pearcleanerからmacleanupへの移行"
+description: "macleanupの残存データのスキャンと使っていないアプリのセクションをPearcleanerと並べて比較。macleanupで加わるキャッシュとログ、macleanupにないもの、日付入りの比較表。"
+topics: [compare, migration]
+keywords: [pearcleaner alternative, orphaned files mac, homebrew cache cleanup mac]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Pearcleanerからの移行
+
+Pearcleanerはアプリから始め、macleanupはファイルの種類から始めて、それぞれに番号を付けます。Finderでアプリを右クリックして削除したり、PearcleanerでHomebrewのパッケージを管理したりしているなら、その用途には使い続けてください。残存データの検索は、ここに直接対応するものがあります。さらにmacleanupでは、Pearcleanerの一覧にないキャッシュ、ログ、ビルドフォルダも対象になります。
+
+## Pearcleanerのサイドバーとの対応 {/* #pearcleaners-sidebar-matched-up */}
+
+| Pearcleanerでは | macleanupでは |
+|---|---|
+| 残存ファイルの検索 | [セクション12](/reference/sections#section-12--orphaned-app-data) |
+| アプリのアンインストール | [セクション21](/reference/sections#section-21) |
+| Homebrewの管理 | [セクション3](/reference/sections#section-3--package-manager-caches)が消去するのはキャッシュだけです |
+| 開発環境の管理 | セクション[1](/reference/sections#section-1--xcode-caches-deriveddata-simulators)、[2](/reference/sections#section-2--android--gradle-caches)、[3](/reference/sections#section-3--package-manager-caches)、[4](/reference/sections#section-4--docker-prune)を`--profile dev`で |
+| Finderでの右クリック | なし |
+
+## 2つの残存データの一覧を突き合わせる {/* #checking-the-two-orphan-lists-against-each-other */}
+
+1. 残存データのプレビューを実行し、同じフォルダをPearcleanerで並べて開きます。macleanupの一覧に載るのは、インストール済みのどのアプリのものでもなく、`--idle-days`のあいだ触れられていない項目だけです。
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+2. 次に、Pearcleanerの画面に出てこないファイルです。キャッシュ、ログ、一時ファイルを見ます。
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+3. 開発用のMacでは、`--profile dev`をプレビューします。含まれているセクション23はビルドフォルダを完全に削除します。Dockerボリュームには、自分で求めないかぎり触れません。
+
+   ```bash
+   npx macleanup --profile dev --dry-run
+   ```
+
+[何を壊す可能性があるか](/reference/cli#brew-autoremove)を読むまで、`--brew-autoremove`は付けないでください。
+
+## Pearcleanerの記載内容、出典付き {/* #pearcleaners-rows-with-sources */}
+
+<RivalFacts slug="pearcleaner" />

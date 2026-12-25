@@ -1,0 +1,49 @@
+---
+title: "BuhoCleanerからmacleanupへの移行"
+description: "BuhoCleanerのFlash Cleanのかわりになるmacleanupの機能、アンインストーラやDNSの消去に対応するセクション、なくなるもの、日付入りの比較表。"
+topics: [compare, migration]
+keywords: [buhocleaner alternative, buhocleaner vs macleanup, flush dns mac command]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# BuhoCleanerからの移行
+
+ワンタップで済むことがBuhoCleanerを買った理由なら、macleanupは遅く感じるはずです。それは意図したものです。Flash Cleanのかわりに、読んで確かめるプレビューと、自分で答える確認があるので、消える前に何が消えるのかがわかります。RAM、CPU、ファンを見るメニューバーのモニタに対応するものはありません。よく見ているなら、BuhoCleanerを残してください。
+
+## Flash Cleanと、そのほかの対応 {/* #flash-clean-and-the-rest-translated */}
+
+| BuhoCleanerでは | macleanupでは |
+|---|---|
+| Flash Clean | `--all`。安全セットのセクション0、3、5、7、8、9、15、18、22、26 |
+| Xcodeのキャッシュクリーナー | [セクション1](/reference/sections#section-1--xcode-caches-deriveddata-simulators) |
+| DNSキャッシュの消去 | [セクション20](/reference/sections#section-20--dns--mdns-reset)。`en0`のDHCPも更新します |
+| 残りものごとアンインストール | セクション[21](/reference/sections#section-21)と[12](/reference/sections#section-12--orphaned-app-data) |
+| ディスク容量の分析 | [セクション26](/reference/sections#section-26--disk-usage-report)。テキストで表示します |
+| メニューバーのRAM、CPU、ファンのモニタ | なし |
+
+## 最初の一括実行を、ゆっくりと {/* #your-first-batch-slowly */}
+
+1. Flash Cleanのかわりになるセットが何をするかを見ます。
+
+   ```bash
+   npx macleanup --dry-run --all
+   ```
+
+2. プレビューが約束できないことを知っておきます：[プレビューの正直な限界](/before-you-run/dry-run#the-honest-limits-of-a-preview)。
+
+3. セットを本実行し、確認が出るたびに答えます。
+
+   ```bash
+   npx macleanup --all
+   ```
+
+4. BuhoCleanerのXcodeクリーナーを使っていましたか？ セクション1は`--all`に入らないので、単独でプレビューしてください。
+
+   ```bash
+   npx macleanup --only 1 --dry-run
+   ```
+
+## BuhoCleanerの価格と記載内容、日付入り {/* #buhocleaners-prices-and-rows-dated */}
+
+<RivalFacts slug="buhocleaner" />

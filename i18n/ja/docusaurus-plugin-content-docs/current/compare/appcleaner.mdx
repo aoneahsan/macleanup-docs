@@ -1,0 +1,48 @@
+---
+title: "AppCleanerからmacleanupへの移行"
+description: "macleanupのセクション12と21がアプリのアンインストールと残りものをどう扱うか、AppCleanerのドラッグ＆ドロップのウインドウが加えるもの、日付入りの比較表。"
+topics: [compare, migration]
+keywords: [appcleaner alternative, orphaned app data mac, remove app leftovers mac]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# AppCleanerからの移行
+
+アプリを小さなウインドウに落として削除したいだけなら、AppCleanerがすでにうまくやってくれるので、そのまま使い続けて構いません。macleanupが向いているのは別の場面です。アプリは何か月も前にゴミ箱に入れたのに、そのデータがまだMacに残っているときです。セクション12がそのデータを探し、セクション21がしばらく開いていないアプリを見つけます。どちらも、ウインドウに落とす方法では頼めません。何を落とせばよいか、もうわからないからです。
+
+## アプリを落とすか、残りものを探すか {/* #dropping-an-app-versus-searching-for-leftovers */}
+
+| AppCleanerでは | macleanupでは |
+|---|---|
+| ウインドウにアプリを1つ落とす | コマンドラインに対応するものはありません。[デスクトップアプリ](/desktop-app/overview#what-it-adds)にはアプリの画面があります |
+| 関連ファイルごとアプリを削除する | [セクション21](/reference/sections#section-21)。コンテナとサポートファイルも削除します |
+| 手でゴミ箱に入れたアプリのファイル | [セクション12](/reference/sections#section-12--orphaned-app-data) |
+
+## もうないアプリの後片付け {/* #clearing-out-what-is-already-gone */}
+
+1. セクション12が残存データと呼ぶものを一覧にします。これは推定なので、信じる前に1行ずつ読んでください。
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+2. 60日間開いていないアプリはどれかを尋ねます。使える情報がないアプリは意図してスキップされます。一覧が短くても、残りが使われているという意味ではありません。
+
+   ```bash
+   npx macleanup --only 21 --threshold 60 --dry-run
+   ```
+
+3. アプリのコンテナから必要なものを書き出し、セクション21を実行して、番号でアプリを選びます。アンインストールすると、アプリのローカルデータも一緒に消えます。
+
+   ```bash
+   npx macleanup --only 21
+   ```
+
+どちらのセクションも項目をゴミ箱に移動し、Finderが移動に失敗したものは元の場所に残ります。ゴミ箱を空にすると、完全になくなります。
+
+## AppCleanerの記載内容、日付入り {/* #appcleaners-listing-dated */}
+
+AppCleanerのページには、キャッシュ、ログ、ディスクマップ、無料で使えるか、公証やMac App Store、ソースのライセンスについての記載がありませんでした。そのため、下の表では省いています。機能がないという意味ではありません。
+
+<RivalFacts slug="appcleaner" hideNotStated />

@@ -1,0 +1,54 @@
+---
+title: "CCleaner for Macからmacleanupへの移行"
+description: "CCleaner for Macのキャッシュとブラウザのクリーンアップに対応するmacleanupのセクション、重複写真などなくなるもの、日付入りの比較表。"
+topics: [compare, migration]
+keywords: [ccleaner mac alternative, clear browser cache mac command line, ccleaner vs macleanup]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# CCleaner for Macからの移行
+
+CCleanerで閲覧履歴を消しているなら、何よりも先にこれを読んでください。macleanupは履歴を消しません。ブラウザのセクションは、すべてのプロファイルのHTTPキャッシュとコードキャッシュを消去し、履歴、ログイン情報、ブックマーク、拡張機能はそのまま残します。重複写真の整理に対応するものもありません。キャッシュ、一時ファイル、使っていないアプリを片付けたい方には、それぞれに対応する番号があります。
+
+## CCleanerのチェックボックスはどこへ行ったか {/* #where-ccleaners-checkboxes-went */}
+
+| CCleaner for Macでは | macleanupでは |
+|---|---|
+| キャッシュと一時ファイル | セクション[5](/reference/sections#section-5--user-caches)と[8](/reference/sections#section-8--temp-files) |
+| ブラウザのクリーンアップ | [セクション19](/reference/sections#section-19--browser-caches)。Safariは案内だけです |
+| 大きいアプリや使っていないアプリの削除 | [セクション21](/reference/sections#section-21) |
+| 重複写真の整理 | なし |
+| スケジュール | [デスクトップアプリ](/desktop-app/plans)のProとTeamで、プレビューと安全セットの実行をスケジュールできます |
+
+## クリーンアップを切り替える {/* #switching-your-cleaning-over */}
+
+1. 動きがいちばん違うブラウザから始めてください。しばらくはページの読み込みが遅くなり、一部のサイトからサインアウトされることがあります。
+
+   ```bash
+   npx macleanup --only 19 --dry-run
+   ```
+
+2. 次は、CCleanerの1回分の残りです。キャッシュ、ログ、一時ファイル、アップデートのキャッシュが対象で、ゴミ箱には触れません。
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+3. ソフトウェアを開発しているなら、開発向けのプロファイルもプレビューしてください。セクション23が含まれ、完全に削除します。
+
+   ```bash
+   npx macleanup --profile dev --dry-run
+   ```
+
+4. ブラウザのセクションを本実行し、レポートを開きます。
+
+   ```bash
+   npx macleanup --only 19
+   ```
+
+## CCleanerのプランと記載内容、日付入り {/* #ccleaners-plans-and-rows-dated */}
+
+CCleanerのMac向けページには、ログ、削除したアプリのデータ、ディスクマップ、公証やMac App Store、ソースコードについての記載がありませんでした。そのため表から外しています。外したのは記載がないという意味で、機能がないという意味ではありません。
+
+<RivalFacts slug="ccleaner-mac" hideNotStated />

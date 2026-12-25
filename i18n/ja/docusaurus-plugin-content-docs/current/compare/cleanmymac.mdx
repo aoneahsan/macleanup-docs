@@ -1,0 +1,56 @@
+---
+title: "CleanMyMacからmacleanupへの移行"
+description: "CleanMyMacが片付けるものに対応するmacleanupのセクション、最初に実行するプレビューのコマンド、macleanupがしないこと、日付入りの比較表。"
+topics: [compare, migration]
+keywords: [cleanmymac alternative, move from cleanmymac, cleanmymac free alternative]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# CleanMyMacからの移行
+
+CleanMyMacは1つのウインドウですべてを判断し、マルウェアのスキャン、ソフトウェアのアップデート、動作の調整もします。それらを使っているなら、そのまま使い続けてください。macleanupがするのはクリーンアップだけです。パスを並べ、セクションごとに確認します。
+
+今日決める必要はありません。試しているあいだ、CleanMyMacは入れたままにしておいてください。以下の手順がCleanMyMacに触れることはありません。
+
+## CleanMyMacの機能を、セクション番号で {/* #cleanmymacs-modules-by-section-number */}
+
+| CleanMyMacでは | macleanupでは |
+|---|---|
+| 古いキャッシュとログ | [セクション5と7](/reference/sections#section-5--user-caches)、または`--profile minimal` |
+| Xcodeの不要ファイル | [セクション1](/reference/sections#section-1--xcode-caches-deriveddata-simulators) |
+| 残りものごとアプリをアンインストール | 使っていないアプリには[セクション21](/reference/sections#section-21) |
+| もうないアプリの残りもの | [セクション12](/reference/sections#section-12--orphaned-app-data) |
+| マルウェアのスキャン、ソフトウェアのアップデート、動作の調整 | なし。macleanupがするのはクリーンアップだけです |
+
+## 両方を入れたままの最初の1週間 {/* #a-first-week-with-both-installed */}
+
+1. セクションの一覧を表示します。ここからは番号で選びます。
+
+   ```bash
+   npx macleanup --list
+   ```
+
+2. キャッシュとログの行にある、毎週の片付け用のプロファイルをプレビューします。ゴミ箱には触れません。
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+3. パスを読み終えたら、削除したアプリが何を残したかを尋ねます。
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+4. 最初の本実行の前に、[プレビューの限界](/before-you-run/dry-run#the-honest-limits-of-a-preview)を読んでください。セクション5が片付ける`~/Library/Caches`には、macOSとアプリがまた書き込みます。そのあと、単独で実行してください。レポートは`~/.macleanup/reports/`に入ります。
+
+   ```bash
+   npx macleanup --only 5
+   ```
+
+5. ウインドウがないと物足りませんか？ [デスクトップアプリ](/desktop-app/overview)は同じスクリプトを実行します。[プラン](/desktop-app/plans)が数えるのは本実行だけで、プレビューはいつでも無料です。
+
+## CleanMyMacの価格と記載内容、確認した時点のもの {/* #cleanmymacs-prices-and-rows-as-we-found-them */}
+
+<RivalFacts slug="cleanmymac" />

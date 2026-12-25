@@ -1,0 +1,53 @@
+---
+title: "MacKeeperからmacleanupへの移行"
+description: "MacKeeperのクリーンアップとアンインストーラに対応するmacleanupのセクション、ウイルス対策やVPNなど別に用意が必要なもの、日付入りの比較表。"
+topics: [compare, migration]
+keywords: [mackeeper alternative, mackeeper vs macleanup, mac cleanup without subscription]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# MacKeeperからの移行
+
+MacKeeperは、クリーンアップのまわりにウイルス対策、VPN、アドウェアのブロック、情報漏えいの監視を備えたサブスクリプションです。macleanupはクリーンアップだけです。ほかの機能を頼りにしているなら、サブスクリプションに手を付ける前に、かわりを用意してください。ここにそのかわりになるものはありません。
+
+## サブスクリプションのどの部分にあたるか {/* #which-part-of-the-subscription-this-covers */}
+
+| MacKeeperでは | macleanupでは |
+|---|---|
+| 不要ファイルと使っていないアプリ | [`--profile minimal`](/reference/profiles)と[セクション21](/reference/sections#section-21) |
+| 残りものも削除するアンインストーラ | セクション[21](/reference/sections#section-21)と[12](/reference/sections#section-12--orphaned-app-data) |
+| ウイルス対策、VPN、アドウェアのブロック、個人情報の監視 | なし |
+| 24時間年中無休のチャットサポート | [GitHubのissue](https://github.com/aoneahsan/macleanup/issues) |
+
+## 解約する前に試す {/* #trying-it-before-you-cancel-anything */}
+
+1. 安全セットをプレビューします。コマンドラインにアカウントは要りません。
+
+   ```bash
+   npx macleanup --dry-run --all
+   ```
+
+2. そのプレビューをデスクトップのファイルに保存し、自分のペースで読みます。
+
+   ```bash
+   npx macleanup --dry-run --all --no-color > ~/Desktop/macleanup-preview.txt
+   ```
+
+3. 初期値の100日間、開いていないアプリはどれかを見ます。
+
+   ```bash
+   npx macleanup --only 21 --dry-run
+   ```
+
+4. 最初の本実行は、セット全体ではなく、小さなセクション1つにします。
+
+   ```bash
+   npx macleanup --only 8
+   ```
+
+セクション8が削除するのは、ご自身が所有する、最上位にある2日以上前の一時ファイルだけで、直接削除します。取り戻せるのはバックアップからだけです。
+
+## MacKeeperのプランと記載内容、日付入り {/* #mackeepers-plans-and-rows-dated */}
+
+<RivalFacts slug="mackeeper" />

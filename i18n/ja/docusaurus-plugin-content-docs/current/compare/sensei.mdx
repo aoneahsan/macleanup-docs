@@ -1,0 +1,50 @@
+---
+title: "Senseiからmacleanupへの移行"
+description: "Senseiのクリーンアップのタブとアンインストーラのかわりにmacleanupで使うもの、モニタ機能がSenseiに残る理由、日付入りのSenseiの価格と機能の表。"
+topics: [compare, migration]
+keywords: [sensei mac alternative, sensei vs macleanup, mac cache and log cleaner]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Senseiからの移行
+
+メニューバーのゲージ、ドライブの状態、ベンチマークのためにSenseiを買いましたか？ それなら使い続けてください。macleanupにはモニタも、S.M.A.R.T.の読み取りも、ベンチマークもありません。引き継げるのは、Senseiのクリーンアップのタブとアンインストーラです。実行のたびに、何を移動し、何を削除したかを伝えます。
+
+## クリーンアップのタブを、セクションごとに {/* #the-cleaning-tab-section-by-section */}
+
+| Senseiでは | macleanupでは |
+|---|---|
+| 古いキャッシュとシステムログ | セクション[5](/reference/sections#section-5--user-caches)、[6](/reference/sections#section-6)、[7](/reference/sections#section-7--logs) |
+| 大きいダウンロード | [セクション18](/reference/sections#section-18--large-files-report)。レポートです |
+| インストール用ファイルの残り | [セクション15](/reference/sections#section-15--installer-leftovers-report)。レポートです |
+| アンインストーラ | [セクション21](/reference/sections#section-21) |
+| CPU、GPU、バッテリー、温度のモニタ | [セクション0](/reference/sections#section-0--system-health-and-process-monitor)は、その時点の状態を1回だけテキストで示すもので、モニタではありません |
+
+## クリーンアップを引き継ぎ、ゲージは残す {/* #handing-over-the-cleaning-keeping-the-gauges */}
+
+1. 3つのレポートから始めます。ファイルを書き込み、何も削除しません。
+
+   ```bash
+   npx macleanup --only "0,15,18"
+   ```
+
+2. 安全セットをプレビューします。深いセクションが選ばれることはありません。
+
+   ```bash
+   npx macleanup --dry-run --all
+   ```
+
+3. ログだけを消去します。システムログの部分にはsudoが必要です。`--no-sudo`を付けると、その部分は途中まで実行されるのではなく、まるごとスキップされます。
+
+   ```bash
+   npx macleanup --only 7 --no-sudo
+   ```
+
+4. セッションの概要を開きます。試行、完了、スキップ、失敗を別々に数えています：[レポートとログ](/reference/reports-and-logs)。
+
+## Senseiの価格と記載内容、日付入り {/* #senseis-prices-and-rows-dated */}
+
+Senseiのページには、削除したアプリのデータ、ディスクマップ、無料で使う方法、公証やMac App Store、ソースについての記載がありませんでした。推測せずに、それらの行を省きました。下の表にないことは「いいえ」という意味ではありません。
+
+<RivalFacts slug="sensei" hideNotStated />

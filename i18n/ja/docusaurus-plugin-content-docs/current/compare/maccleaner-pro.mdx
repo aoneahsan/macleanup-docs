@@ -1,0 +1,48 @@
+---
+title: "MacCleaner Proからmacleanupへの移行"
+description: "MacCleaner Proに付属するツールに対応するmacleanupのセクション、重複ファイルやメモリのクリーンアップなど対応のないもの、日付入りの比較表。"
+topics: [compare, migration]
+keywords: [maccleaner pro alternative, nektony alternative, mac cache log cleaner free]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# MacCleaner Proからの移行
+
+MacCleaner Proは6つのアプリのセット、macleanupは28のセクションを持つ1つのスクリプトです。重複ファイルの検索、メモリのクリーンアップ、目で見るディスク分析を使っているなら、それらはMacCleaner Proに残ります。キャッシュ、ログ、アンインストール、残りものの片付けには、それぞれ対応するセクション番号があります。
+
+## 6つのアプリを、セクションに {/* #the-six-apps-mapped-to-sections */}
+
+| MacCleaner Proでは | macleanupでは |
+|---|---|
+| キャッシュとログの消去 | `--profile cache-only` |
+| App Cleaner & Uninstaller | [セクション21](/reference/sections#section-21) |
+| アプリの残りもの | [セクション12](/reference/sections#section-12--orphaned-app-data) |
+| ディスク容量の分析 | [セクション26](/reference/sections#section-26--disk-usage-report)。テキストで表示します |
+| 重複ファイルの検索、メモリのクリーンアップ | なし |
+
+## 実行する前に読む {/* #reading-before-running */}
+
+1. 何かを削除させる前に、スクリプトを読んでください。[公開されていて](https://github.com/aoneahsan/macleanup)、[Nodeの要らないチェックアウト](/getting-started/installation#method-3--direct-git-checkout-no-node-required)なら、クローンしたものをそのまま実行できます。
+
+2. キャッシュのプロファイルをプレビューします。セクションは`3, 5, 6, 7, 9, 19`です。
+
+   ```bash
+   npx macleanup --profile cache-only --dry-run
+   ```
+
+3. auditプロファイルをプレビューすると、残りもの、使っていないアプリ、フォルダのサイズが1つの一覧で見られます。
+
+   ```bash
+   npx macleanup --profile audit --dry-run
+   ```
+
+4. セクション26は報告するだけなので、すぐに本実行しても安全です。
+
+   ```bash
+   npx macleanup --only 26
+   ```
+
+## MacCleaner Proの記載内容、日付入り {/* #maccleaner-pros-rows-dated */}
+
+<RivalFacts slug="maccleaner-pro" />

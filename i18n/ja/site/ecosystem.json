@@ -1,0 +1,19 @@
+{
+  "Grid": "グリッド",
+  "List": "リスト",
+  "Table": "表",
+  "Product": "製品",
+  "Runs on": "対応環境",
+  "Links": "リンク",
+  "More apps by Ahsan Mahmood": "Ahsan Mahmoodのほかのアプリ",
+  "{count} other apps and packages from the maker of macleanup: linux-cleanup and windowsweep for Linux and Windows, developer packages, and Android and web apps.": "macleanupの開発者による、ほかの{count}のアプリとパッケージ。Linux用のlinux-cleanup、Windows用のwindowsweep、開発者向けパッケージ、AndroidアプリとWebアプリがあります。",
+  "Other apps by the maker of macleanup": "macleanupの開発者による、ほかのアプリ",
+  "macleanup is written by <1>Ahsan Mahmood</1>, who publishes his products under <2>Zaions</2>. If you read these docs to clean a Mac, linux-cleanup and windowsweep do the same job on Linux and Windows, with the same dry run before anything is removed. The others solve unrelated problems; each line says how that app does its work.": "macleanupを書いているのは<1>Ahsan Mahmood</1>で、製品は<2>Zaions</2>の名前で公開しています。Macを片付けるためにこのドキュメントを読んでいる方へ：linux-cleanupとwindowsweepは、何かを削除する前の同じドライランで、LinuxとWindowsの同じ仕事をします。ほかは別の問題を解くものです。各行に、そのアプリがどう働くかを書いています。",
+  "Show the products as": "製品の表示方法",
+  "Back to the manual: <1>preview a run with --dry-run</1>, or <2>the documentation home</2>.": "マニュアルに戻る：<1>--dry-runで実行をプレビュー</1>、または<2>ドキュメントのホーム</2>。",
+  "All products from Zaions": "Zaionsの全製品",
+  "Runs on: {systems}.": "対応環境：{systems}。",
+  "Visit {name}": "{name}を見る",
+  "Read his documentation": "本人のドキュメントを読む",
+  "Read its documentation": "ドキュメントを読む"
+}

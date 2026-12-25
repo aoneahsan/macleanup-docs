@@ -1,0 +1,52 @@
+---
+title: "OnyXからmacleanupへの移行"
+description: "OnyXのキャッシュのクリーンアップとメンテナンスに対応するmacleanupのセクション、隠し設定などOnyXに残るもの、日付入りのOnyXの機能の表。"
+topics: [compare, migration]
+keywords: [onyx alternative mac, onyx vs macleanup, mac maintenance command line]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# OnyXからの移行
+
+OnyXは、macOSのバージョンごとに別のビルドを配布しています。macleanupは、macOS 11以降に対応する1つのスクリプトです。Finder、Dock、Safariの隠し設定や、システムファイルの検証のためにOnyXを開いているなら、使い続けてください。どれもここにはありません。移せるのはクリーンアップの作業で、それぞれにセクション番号があります。
+
+## OnyXのタブと、セクションの一覧 {/* #onyxs-tabs-against-the-section-list */}
+
+| OnyXでは | macleanupでは |
+|---|---|
+| キャッシュの削除 | セクション[5](/reference/sections#section-5--user-caches)、[6](/reference/sections#section-6)、[19](/reference/sections#section-19--browser-caches)、[27](/reference/sections#section-27--macos-ui-maintenance) |
+| アプリケーションのアンインストール | [セクション21](/reference/sections#section-21)。決めた日数のあいだ使っていないアプリが対象です |
+| メンテナンスの作業 | [セクション13](/reference/sections#section-13--system-maintenance-periodic)が`periodic`を実行します。sudoが必要です |
+| Finder、Dock、Safariの隠し設定 | なし |
+| システムファイルの検証、データベースの再構築 | なし |
+
+## OnyXでの習慣を作り直す {/* #rebuilding-your-onyx-routine */}
+
+1. キャッシュのすべての層を、1つのプロファイルでプレビューします。ログも一緒に対象になります。
+
+   ```bash
+   npx macleanup --profile cache-only --dry-run
+   ```
+
+2. 管理者パスワードがわかりませんか？ セクション6にはsudoが必要で、`--no-sudo`を付けると、途中まで実行されるのではなく、まるごとスキップされます。
+
+   ```bash
+   npx macleanup --profile cache-only --no-sudo --dry-run
+   ```
+
+3. OnyXの一覧には決して出てこないものを探します。削除したアプリのデータです。
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+4. いちばん信頼できるセクションを1つ選び、それだけを実行し、答える前に確認の文を読んでください。
+
+   ```bash
+   npx macleanup --only 7
+   ```
+
+## OnyXの記載内容、公式ページの説明どおり {/* #onyx-as-its-pages-described-it */}
+
+<RivalFacts slug="onyx" />

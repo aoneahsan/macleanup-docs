@@ -1,0 +1,48 @@
+---
+title: "DaisyDiskからmacleanupへの移行"
+description: "ディスクの容量がどこへ行ったかに、macleanupのレポートのセクションが文字でどう答えるか、DaisyDiskのマップがなくなって失うもの、日付入りの比較表。"
+topics: [compare, migration]
+keywords: [daisydisk alternative, mac disk usage report, daisydisk vs macleanup]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# DaisyDiskからの移行
+
+目で見て考える方は、DaisyDiskを使い続けてください。macleanupにマップはなく、レポートはただのテキストです。かわりに、キャッシュ、ログ、アプリの残りものがどこにあるかをすでに知っているクリーンアップのセクションがあるので、目で探し回らずに済みます。2つは役割が違い、1台のMacで問題なく一緒に使えます。
+
+## サンバースト図を、文字にすると {/* #the-sunburst-said-in-text */}
+
+| DaisyDiskでは | macleanupでは |
+|---|---|
+| サンバースト図のディスクマップ | [セクション26](/reference/sections#section-26--disk-usage-report)。フォルダのサイズをテキストで表示します |
+| いちばん大きいファイルを見つける | [セクション18](/reference/sections#section-18--large-files-report)。`$HOME`にある500 MB以上のものすべて |
+| 選んだ大きいファイルを削除する | [セクション24](/reference/sections#section-24--large-stale-files)。大きくて触れられていないものを、ゴミ箱に移動します |
+
+## 容量がどこへ行ったかを尋ねる {/* #asking-where-the-space-went */}
+
+1. レポートのセクションを2つ実行します。どちらも何も削除しません。
+
+   ```bash
+   npx macleanup --only "18,26"
+   ```
+
+2. `~/.macleanup/reports/`にある日付入りの`.txt`ファイルを開きます。それが、文字で書かれたマップです。
+
+3. 6か月間触れていない大きいファイルをプレビューします。候補になるのは、アクセス日時と変更日時がどちらも古いファイルだけです。先週開いた大きいファイルはこの一覧に出ません。そうしたファイルは、セクション18に出てきます。
+
+   ```bash
+   npx macleanup --only 24 --large-file-size-gb 2 --large-file-days 180 --dry-run
+   ```
+
+4. 次に、マップでは名前のわからない容量をプレビューします。キャッシュ、ログ、一時ファイルです。
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+## DaisyDiskの価格と記載内容、日付入り {/* #daisydisks-price-and-rows-dated */}
+
+DaisyDiskのページに書かれているのは、マップのことです。キャッシュやログを消去するか、削除したアプリのデータを見つけるか、アプリをアンインストールするか、ソースを公開しているかの記載はなかったので、表には載せていません。ページに書かれていないだけで、「いいえ」という意味ではありません。
+
+<RivalFacts slug="daisydisk" hideNotStated />

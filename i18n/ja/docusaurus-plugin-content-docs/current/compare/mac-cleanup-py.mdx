@@ -1,0 +1,51 @@
+---
+title: "mac-cleanup-pyからmacleanupへの移行"
+description: "macleanupの番号付きセクションとmac-cleanup-pyのモジュールの対応、PythonもNodeも使わずにチェックアウトから実行する方法、加わるセクション、比較表。"
+topics: [compare, migration]
+keywords: [mac-cleanup-py alternative, mac cleanup script, bash mac cleanup]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# mac-cleanup-pyからの移行
+
+この一覧の中で、いちばん近いのがmac-cleanup-pyです。コードを読めるコマンドラインのクリーナーです。すでにPythonを使っていて、pipやHomebrewでのインストールが好みなら、これで足ります。移行で変わるのは、ほとんど言葉だけです。名前の付いたモジュールが番号付きのセクションになり、`--only`で選びます。
+
+## モジュールがセクション番号に {/* #modules-become-section-numbers */}
+
+| mac-cleanup-pyでは | macleanupでは |
+|---|---|
+| `pip3 install`または`brew install` | `npx macleanup`、または[Nodeの要らないgitのチェックアウト](/getting-started/installation#method-3--direct-git-checkout-no-node-required) |
+| キャッシュの消去 | セクション[3](/reference/sections#section-3--package-manager-caches)と[5](/reference/sections#section-5--user-caches) |
+| ログの削除 | [セクション7](/reference/sections#section-7--logs) |
+| ツールごとのモジュール | `--only`と[セクション番号](/reference/sections) |
+| 保存したモジュールの組み合わせ | [プロファイル](/reference/profiles)と[`~/.macleanuprc`](/reference/configuration) |
+
+加わるのは、セクション12（アプリの残存データ）とセクション21（使っていないアプリ）です。どちらも`--all`では実行されません。
+
+## クローンから、bashだけで {/* #from-a-clone-with-bash-and-nothing-else */}
+
+1. クローンして、セクションの一覧を表示します。PythonもNodeも要りません。
+
+   ```bash
+   git clone https://github.com/aoneahsan/macleanup.git
+   cd macleanup
+   chmod +x macleanup.sh
+   ./macleanup.sh --list
+   ```
+
+2. モジュールの一覧のかわりになる3つのセクションをプレビューします。
+
+   ```bash
+   ./macleanup.sh --only "3,5,7" --dry-run
+   ```
+
+3. 自分のスクリプトに組み込みますか？ イベントのストリームはNDJSONで、スキーマは[`--json-events`](/reference/json-events)に書いてあります。
+
+   ```bash
+   ./macleanup.sh --only "3,5,7" --dry-run --json-events
+   ```
+
+## mac-cleanup-pyの記載内容、日付入り {/* #mac-cleanup-pys-rows-dated */}
+
+<RivalFacts slug="mac-cleanup-py" />

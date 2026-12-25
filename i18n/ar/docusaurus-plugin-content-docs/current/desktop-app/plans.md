@@ -43,7 +43,7 @@ keywords: [macleanup pricing, macleanup pro, macleanup team, macleanup free plan
 
 ## الدفع والإلغاء {#billing}
 
-تُفتح صفحة الدفع في متصفحك عبر Polar، مزوّد الدفع. يمكنك الإلغاء في أي وقت: تستمر خطتك حتى نهاية المدة التي دفعت مقابلها، ثم تنتقل إلى Free.
+تُفتح صفحة الدفع في متصفحك عبر Polar، مزوّد الدفع. يمكنك الإلغاء في أي وقت من صفحتك على Polar: [polar.sh/macleanup/portal](https://polar.sh/macleanup/portal). تستمر خطتك حتى نهاية المدة التي دفعت مقابلها، ثم تنتقل إلى Free.
 
 لأسئلة الفوترة، انظر [شروط الخدمة](https://macleanup.aoneahsan.com/terms).
 

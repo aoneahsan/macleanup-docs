@@ -43,7 +43,7 @@ keywords: [macleanup pricing, macleanup pro, macleanup team, macleanup free plan
 
 ## 支払いと解約 {#billing}
 
-支払いの手続きは、決済サービスのPolarを通してブラウザで開きます。いつでも解約できます。プランは支払い済みの期間の終わりまで続き、そのあとFreeに移ります。
+支払いの手続きは、決済サービスのPolarを通してブラウザで開きます。解約は、Polarのページからいつでもできます：[polar.sh/macleanup/portal](https://polar.sh/macleanup/portal)。プランは支払い済みの期間の終わりまで続き、そのあとFreeに移ります。
 
 請求についての質問は、[利用規約](https://macleanup.aoneahsan.com/terms)をご覧ください。
 

@@ -43,7 +43,7 @@ Team 的团队报告只有运行数字，路径留在各自的 Mac 上。见 [Ap
 
 ## 付款和取消 {#billing}
 
-结账页会在浏览器中打开，由支付服务商 Polar 处理。你可以随时取消；套餐会用到已付费周期结束，然后转为 Free。
+结账页会在浏览器中打开，由支付服务商 Polar 处理。你可以随时在自己的 Polar 页面取消：[polar.sh/macleanup/portal](https://polar.sh/macleanup/portal)。套餐会用到已付费周期结束，然后转为 Free。
 
 账单方面的问题，见[服务条款](https://macleanup.aoneahsan.com/terms)。
 

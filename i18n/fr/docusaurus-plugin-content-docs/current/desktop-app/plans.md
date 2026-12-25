@@ -43,7 +43,7 @@ Le propriétaire d’une équipe vous invite par e-mail. Connectez-vous à l’a
 
 ## Payer et résilier {#billing}
 
-Le paiement s’ouvre dans votre navigateur par Polar, le prestataire de paiement. Vous pouvez résilier à tout moment ; votre plan court jusqu’à la fin de la période payée, puis passe à Free.
+Le paiement s’ouvre dans votre navigateur par Polar, le prestataire de paiement. Vous pouvez résilier à tout moment sur votre page Polar : [polar.sh/macleanup/portal](https://polar.sh/macleanup/portal). Votre plan court jusqu’à la fin de la période payée, puis passe à Free.
 
 Pour les questions de facturation, voir les [Conditions d’utilisation](https://macleanup.aoneahsan.com/terms).
 

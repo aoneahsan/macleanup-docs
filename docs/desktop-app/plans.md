@@ -52,8 +52,8 @@ expires after 14 days, and it cannot be accepted when every seat is in use.
 ## Paying and cancelling {#billing}
 
 Checkout opens in your browser through Polar, the payment provider. You can
-cancel any time; your plan runs to the end of the period you paid for, then
-moves to Free.
+cancel any time, on your Polar page: [polar.sh/macleanup/portal](https://polar.sh/macleanup/portal).
+Your plan runs to the end of the period you paid for, then moves to Free.
 
 For billing questions, see the
 [Terms of Service](https://macleanup.aoneahsan.com/terms).

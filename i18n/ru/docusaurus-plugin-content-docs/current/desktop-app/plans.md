@@ -43,7 +43,7 @@ keywords: [macleanup pricing, macleanup pro, macleanup team, macleanup free plan
 
 ## Оплата и отмена {#billing}
 
-Оплата открывается в браузере через платёжного провайдера Polar. Отменить можно в любое время; тариф действует до конца оплаченного периода, затем включается Free.
+Оплата открывается в браузере через платёжного провайдера Polar. Отменить можно в любое время на вашей странице Polar: [polar.sh/macleanup/portal](https://polar.sh/macleanup/portal). Тариф действует до конца оплаченного периода, затем включается Free.
 
 Вопросы об оплате — в [Условиях использования](https://macleanup.aoneahsan.com/terms).
 

@@ -43,7 +43,7 @@ O proprietário da equipe convida você por e-mail. Entre no app de desktop com 
 
 ## Pagar e cancelar {#billing}
 
-O pagamento abre no seu navegador pela Polar, o provedor de pagamentos. Você pode cancelar quando quiser; seu plano vale até o fim do período pago e depois passa para o Free.
+O pagamento abre no seu navegador pela Polar, o provedor de pagamentos. Você pode cancelar quando quiser na sua página da Polar: [polar.sh/macleanup/portal](https://polar.sh/macleanup/portal). Seu plano vale até o fim do período pago e depois passa para o Free.
 
 Para dúvidas de cobrança, veja os [Termos de Serviço](https://macleanup.aoneahsan.com/terms).
 

@@ -43,7 +43,7 @@ La persona propietaria de un equipo te invita por correo. Inicia sesión en la a
 
 ## Pagar y cancelar {#billing}
 
-El pago se abre en tu navegador a través de Polar, el proveedor de pagos. Puedes cancelar cuando quieras; tu plan sigue hasta el final del período que pagaste y después pasa a Free.
+El pago se abre en tu navegador a través de Polar, el proveedor de pagos. Puedes cancelar cuando quieras en tu página de Polar: [polar.sh/macleanup/portal](https://polar.sh/macleanup/portal). Tu plan sigue hasta el final del período que pagaste y después pasa a Free.
 
 Para dudas sobre la facturación, consulta los [Términos del servicio](https://macleanup.aoneahsan.com/terms).
 

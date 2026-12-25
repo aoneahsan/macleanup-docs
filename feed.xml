@@ -5,8 +5,16 @@
     <link>https://macleanup-docs.aoneahsan.com/changelog</link>
     <description>Every macleanup release: what changed, newest first.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://macleanup-docs.aoneahsan.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>macleanup 5.3.3 — a preview lists everything the run deletes</title>
+      <link>https://macleanup-docs.aoneahsan.com/changelog#533--a-preview-lists-everything-the-run-deletes</link>
+      <guid isPermaLink="false">macleanup-5.3.3</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <category>release</category>
+      <description>With --only or --profile, --dry-run left out the steps that ask a question first, although the same run with --yes carried them out. It now shows them: browser caches (19), all simulator data (1), old Gradle distributions (2), Docker (4), local snapshots (11), the deep cache (14) and the system font cache (27).</description>
+    </item>
     <item>
       <title>macleanup 5.3.2 — the README&apos;s section table corrected</title>
       <link>https://macleanup-docs.aoneahsan.com/changelog#532--the-readmes-section-table-corrected</link>

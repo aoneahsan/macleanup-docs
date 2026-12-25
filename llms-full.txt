@@ -26,7 +26,7 @@ System, user and browser caches
 ~/Library/Caches and Saved Application State, /Library/Caches (sudo), and the cache directories of Chrome, Brave, Edge, Vivaldi, Chromium, Opera, DuckDuckGo, Arc and the Firefox family. Bookmarks, history and passwords are not touched.
 
 Logs, temp files and update caches
-Old user and system logs, $TMPDIR / /tmp / ~/tmp entries you own, and downloaded update caches. Trash is emptied only when you say so.
+Old user and system logs, your own old top-level files in $TMPDIR and /tmp, and downloaded update caches. Trash is emptied only when you say so.
 
 Stale build artefacts
 node_modules, vendor, dist, .next, target, Pods and similar directories inside your scan roots — but only when they have been untouched (atime AND mtime) for the full idle threshold.
@@ -46,7 +46,7 @@ Per-section confirmation
 Destructive operations prompt before running unless you pass --yes. Section 14 additionally requires a typed "yes" and a reboot afterwards.
 
 The deep sections never auto-run
-Sections 6, 11, 14, 21 and 24 are refused in batch mode unless you add --i-understand-deep on top of --yes. --all (even --all --yes) never runs them.
+Sections 6, 10, 11, 14, 21 and 24 are refused in batch mode unless you add --i-understand-deep on top of --yes. --all (even --all --yes) never runs them.
 
 Two conditions before a non-cache delete
 In sections 12, 21, 23 and 24 an item is removed automatically only when it is both unused by any installed tool and untouched for at least --idle-days days.
@@ -204,7 +204,7 @@ Does the script send anything over the network? Not during a cleanup. The one ex
 FAQ →
 Is the desktop app documented here too? Yes. The app runs the same script, so every section page applies to it. The desktop app pages cover installing it, Full Disk Access, the assistant, plans and keyboard shortcuts.
 The desktop app →
-This page was last updated 21 December 2026 . All questions and answers .
+This page was last updated 25 December 2026 . All questions and answers .
 
 ---
 
@@ -886,7 +886,7 @@ changelog lives with the source:
 CHANGELOG.md .
 Versions follow semantic versioning .
 
-This documentation describes 5.3.2 . Verify the published version with
+This documentation describes 5.3.3 . Verify the published version with
 macleanup --check-update before installing or updating.
 
 ```
@@ -896,6 +896,12 @@ macleanup --check-update # what is published
 ```
 
 Entries before 5.0.0 use the names that were current at the time.
+
+## 5.3.3 — a preview lists everything the run deletes
+
+Released 2026-12-25.
+
+- With --only or --profile , --dry-run left out the steps that ask a question first, although the same run with --yes carried them out. It now shows them: browser caches (19), all simulator data (1), old Gradle distributions (2), Docker (4), local snapshots (11), the deep cache (14) and the system font cache (27).
 
 ## 5.3.2 — the README's section table corrected
 
@@ -1269,12 +1275,12 @@ loss arising from its use.
 
 - Introduction — what the current version does.
 
-- CLI reference — every flag in 4.7.1.
+- CLI reference — every flag, with its default.
 
 - Recovery — the 4.3.0 incident in full.
 
 Edit this page
-Last updated on Dec 24, 2026
+Last updated on Dec 25, 2026
 
 ---
 
@@ -2042,8 +2048,8 @@ recovery tier decide what a run changes.
 
 ## Speak
 
-Hold Speak to ask by voice, for up to 30 seconds. The recording is turned
-into text, which you check and can edit before it is sent. The recording is not
+Press Speak to ask by voice, for up to 30 seconds, and Stop when you are
+done. The recording is turned into text, which you check and can edit before it is sent. The recording is not
 stored. macOS asks once for microphone access; typing still works without it.
 
 ## Levels and monthly questions
@@ -2066,7 +2072,7 @@ section, its number, status, sizes and item count. It holds no file paths and
 is not a backup of your files. Deleting a backup, or your account, removes it.
 See Privacy in the app .
 Edit this page
-Last updated on Dec 24, 2026
+Last updated on Dec 25, 2026
 
 ---
 
@@ -2322,8 +2328,8 @@ An account is optional. Signed in with Google, each run summary syncs only :
 
 Synced Never synced Section ids File and folder paths Byte counts File names or contents Statuses — completed, skipped, failed Reports, logs and receipts macOS version Archives
 
-The account itself holds your email address and name from Google, your plan,
-your monthly run count and your saved shortcuts. It is stored with Supabase,
+The account itself holds your email address and name from Google, your
+language, your plan, your monthly run count and your saved shortcuts. It is stored with Supabase,
 the backend provider. Payments go through Polar, which tells the app your plan
 and payment status; the card number never reaches macleanup.
 
@@ -2332,7 +2338,10 @@ path appears only in the local stream, log and report.
 
 ## Network requests
 
-- Update check — contacts GitHub Releases.
+- Update check — contacts GitHub Releases, and asks Native Update, our
+update service, for the oldest version that still works. It sends the app
+version and a random number made for that install. A copy that can't update
+itself also sends the macOS version and a log of its update attempts.
 
 - Sign-in and sync — only when you sign in.
 
@@ -2386,7 +2395,7 @@ Privacy Policy .
 - FAQ — privacy questions about the command line.
 
 Edit this page
-Last updated on Dec 24, 2026
+Last updated on Dec 25, 2026
 
 ---
 
@@ -3906,10 +3915,10 @@ You want to Read Know exactly what disappears What gets deleted Preview a run sa
 
 ## Project facts
 
-Package macleanup on npm — current documented version 5.3.2 Command installed macleanup Source github.com/aoneahsan/macleanup Requirements macOS 11+, bash 3.2+; Node only if you use npx or a global npm install Licence MIT — use, modify, redistribute, sell; no warranty, no liability Maintained by The macleanup team
+Package macleanup on npm — current documented version 5.3.3 Command installed macleanup Source github.com/aoneahsan/macleanup Requirements macOS 11+, bash 3.2+; Node only if you use npx or a global npm install Licence MIT — use, modify, redistribute, sell; no warranty, no liability Maintained by The macleanup team
 
 Edit this page
-Last updated on Dec 24, 2026
+Last updated on Dec 25, 2026
 
 ---
 

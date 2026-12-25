@@ -22,7 +22,7 @@ Docusaurus or the `eval` package stops copying globals, then drop the flag). Upg
 | `react` | ^19.3.1 | runtime |
 | `react-dom` | ^19.3.1 | runtime |
 | `@supabase/realtime-js` | ^2.121.0 | runtime |
-| `strata-storage` | ^5.0.0 | runtime |
+| `strata-storage` | ^5.0.1 | runtime |
 | `@docusaurus/module-type-aliases` | ^3.10.2 | dev |
 | `@docusaurus/plugin-content-docs` | ^3.10.2 | dev |
 | `@docusaurus/types` | ^3.10.2 | dev |
@@ -46,3 +46,5 @@ throws positions away and splits badly on ordinary spaced text, and it has no Ur
 (lunr's own splits on spaces) and adds `lunr.ur.js`, a trimmer that keeps Urdu letters. Recheck on every
 `lunr-languages` release; remove the patch when it ships Urdu and a Hindi tokenizer that finds a word on `/hi/search/`.
 The script fonts are `@fontsource-variable/*`, self-hosted, loaded only by the languages that need them.
+
+2026-12-25: strata-storage 5.0.1, Yarn 4.19.0.

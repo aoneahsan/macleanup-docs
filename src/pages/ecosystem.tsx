@@ -30,7 +30,7 @@ function Products({view}: {view: View}): ReactNode {
   const logo = (id: string) => <img src={`/img/ecosystem/${id}.svg`} width={44} height={44} alt="" loading="lazy" />;
   if (view === 'table') {
     return (
-      <table className={styles.table}>
+      <table className={styles.table} tabIndex={0}>
         <thead><tr><th scope="col">{say('Product')}</th><th scope="col">{say('Runs on')}</th><th scope="col">{say('Links')}</th></tr></thead>
         <tbody>
           {PRODUCTS.map((product) => (

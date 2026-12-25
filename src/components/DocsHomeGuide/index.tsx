@@ -48,7 +48,7 @@ function Cell({ value }: { value: string }): ReactNode {
 /** A table with a header row and plain-text rows. */
 function Table({ head, rows }: { head: readonly string[]; rows: readonly GuideRow[] }): ReactNode {
   return (
-    <table>
+    <table tabIndex={0}>
       <thead><tr>{head.map((h) => <th key={h}>{say(h)}</th>)}</tr></thead>
       <tbody>{rows.map((row) => <tr key={row[0]}>{row.map((value, i) => <td key={`${row[0]}-${i}`}><Cell value={value} /></td>)}</tr>)}</tbody>
     </table>
@@ -148,7 +148,7 @@ export default function DocsHomeGuide(): ReactNode {
 
       <Part id="troubleshooting-map" title="Troubleshooting map">
         <p className={styles.sectionLead}>{say('Find the symptom, then open the page that covers it.')}</p>
-        <table>
+        <table tabIndex={0}>
           <thead><tr><th>{say('What you see')}</th><th>{say('Where to look')}</th></tr></thead>
           <tbody>{TROUBLE_MAP.map((row) => <tr key={row.symptom}><td><Prose text={row.symptom} /></td><td><Link to={row.where.to}>{say(row.where.label)}</Link></td></tr>)}</tbody>
         </table>

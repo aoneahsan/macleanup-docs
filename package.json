@@ -51,7 +51,7 @@
     "prism-react-renderer": "^2.4.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "strata-storage": "^5.0.0"
+    "strata-storage": "^5.0.1"
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "^3.10.2",
@@ -73,7 +73,7 @@
       "last 5 safari version"
     ]
   },
-  "packageManager": "yarn@4.17.1",
+  "packageManager": "yarn@4.19.0",
   "resolutions": {
     "lunr-languages@npm:^1.4.0": "patch:lunr-languages@npm%3A1.20.0#~/.yarn/patches/lunr-languages-npm-1.20.0-ae51fc2aa1.patch"
   }

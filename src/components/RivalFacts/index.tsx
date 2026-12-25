@@ -65,7 +65,7 @@ export default function RivalFacts({ slug, hideNotStated = false }: { slug: stri
         {rich(say('Last checked <1>{date}</1>.', { date: day(rival.lastChecked) }), [(date) => <time dateTime={rival.lastChecked}>{date}</time>])}{' '}
         <Theirs href={rival.officialUrl}>{say('Check {name} yourself', { name: rival.name })}</Theirs>
       </p>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>{say('{name} plan', { name: rival.name })}</th>
@@ -94,7 +94,7 @@ export default function RivalFacts({ slug, hideNotStated = false }: { slug: stri
       <p>
         {rich(say("macleanup's own prices are on <1>Plans and allowance</1>."), [(text) => <Link to="/desktop-app/plans">{text}</Link>])}
       </p>
-      <table>
+      <table tabIndex={0}>
         <thead>
           <tr>
             <th>{say('What')}</th>

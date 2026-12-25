@@ -9953,7 +9953,7 @@ __metadata:
     prism-react-renderer: "npm:^2.4.1"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
-    strata-storage: "npm:^5.0.0"
+    strata-storage: "npm:^5.0.1"
     typescript: "npm:~7.1.2"
   languageName: unknown
   linkType: soft
@@ -13712,15 +13712,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"strata-storage@npm:^5.0.0":
-  version: 5.0.0
-  resolution: "strata-storage@npm:5.0.0"
+"strata-storage@npm:^5.0.1":
+  version: 5.0.1
+  resolution: "strata-storage@npm:5.0.1"
   peerDependencies:
     "@angular/core": ">=21.0.6"
     "@angular/forms": ">=21.0.6"
     "@capacitor/core": ^9.0.0
     firebase: ">=10.0.0"
     react: ">=19.2.3"
+    rxjs: ">=7.4.0"
     vue: ">=3.5.26"
   peerDependenciesMeta:
     "@angular/core":
@@ -13733,11 +13734,13 @@ __metadata:
       optional: true
     react:
       optional: true
+    rxjs:
+      optional: true
     vue:
       optional: true
   bin:
     strata-storage: bin/cli.js
-  checksum: 10c0/fcbe972f9994b4377613accd595c586949f839d0d037f2a685f379947716fbe6398435cd2126b9930f7afcad16a57e168bfccdcc6829479ecff60c2f0a26ca55
+  checksum: 10c0/7f1ad79d9d276491459bc7bf9bdcfcc7dec43bd6a6af602c9229f9451a6899290d0d69e17c2ec7e4a83d4e1e0f0fafb348a516383127848154ab343a685808e0
   languageName: node
   linkType: hard
 

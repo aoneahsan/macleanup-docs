@@ -143,9 +143,15 @@
 }
 
 /* Links inside prose and tables carry an underline, not colour alone (axe link-in-text-block). */
-.markdown a:not(.button) {
+.markdown a:not(.button), main :is(p, dd, td) > a:not(.button, .card) {
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+/* Mermaid's own grey behind an arrow's label stops at 4.43:1; the page colours pass in both modes. */
+.docusaurus-mermaid-container :is(.edgeLabel, .labelBkg, .edgeLabel p) {
+  background-color: var(--ifm-background-color) !important;
+  color: var(--ifm-font-color-base) !important;
 }
 
 /* The "Built by Ahsan Mahmood at Zaions" links in the copyright line read on the dark footer. */

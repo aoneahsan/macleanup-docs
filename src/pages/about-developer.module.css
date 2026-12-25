@@ -116,3 +116,9 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Inside a list line a link carries an underline, not colour alone. */
+.block li a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

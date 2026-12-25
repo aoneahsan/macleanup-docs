@@ -1,0 +1,48 @@
+---
+title: "Pasar de MacCleaner Pro a macleanup"
+description: "Qué secciones de macleanup equivalen a las herramientas de MacCleaner Pro, qué no tiene equivalente, como duplicados y memoria, y una tabla con fechas."
+topics: [compare, migration]
+keywords: [maccleaner pro alternative, nektony alternative, mac cache log cleaner free]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Pasar desde MacCleaner Pro
+
+MacCleaner Pro son seis apps en un paquete; macleanup es un script con 28 secciones. Si usas el buscador de duplicados, el limpiador de memoria o el analizador visual del disco, eso se queda en MacCleaner Pro. La limpieza de cachés, registros, apps y restos equivale cada una a un número de sección.
+
+## Las seis apps, llevadas a secciones {/* #the-six-apps-mapped-to-sections */}
+
+| En MacCleaner Pro | En macleanup |
+|---|---|
+| Vaciar cachés y registros | `--profile cache-only` |
+| App Cleaner & Uninstaller | [Sección 21](/reference/sections#section-21) |
+| Restos de apps | [Sección 12](/reference/sections#section-12--orphaned-app-data) |
+| Analizador de espacio en disco | [Sección 26](/reference/sections#section-26--disk-usage-report), como texto |
+| Buscador de duplicados, limpiador de memoria | Nada |
+
+## Leer antes de ejecutar {/* #reading-before-running */}
+
+1. Lee el script antes de dejar que elimine nada. Es [público](https://github.com/aoneahsan/macleanup), y el [checkout sin Node](/getting-started/installation#method-3--direct-git-checkout-no-node-required) lo ejecuta directamente desde el clon.
+
+2. Mira la vista previa del perfil de cachés, que son las secciones `3, 5, 6, 7, 9, 19`.
+
+   ```bash
+   npx macleanup --profile cache-only --dry-run
+   ```
+
+3. Mira la vista previa del perfil de auditoría para ver en una sola lista los restos, las apps inactivas y los tamaños de carpetas.
+
+   ```bash
+   npx macleanup --profile audit --dry-run
+   ```
+
+4. La sección 26 solo informa, así que puedes ejecutarla de verdad desde el principio.
+
+   ```bash
+   npx macleanup --only 26
+   ```
+
+## Datos de MacCleaner Pro, con fecha {/* #maccleaner-pros-rows-dated */}
+
+<RivalFacts slug="maccleaner-pro" />

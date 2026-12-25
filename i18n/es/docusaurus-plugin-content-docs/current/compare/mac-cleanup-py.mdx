@@ -1,0 +1,51 @@
+---
+title: "Pasar de mac-cleanup-py a macleanup"
+description: "Las secciones de macleanup junto a los módulos de mac-cleanup-py: ejecutarla desde un checkout sin Python ni Node, qué secciones añade y una tabla de datos."
+topics: [compare, migration]
+keywords: [mac-cleanup-py alternative, mac cleanup script, bash mac cleanup]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Pasar desde mac-cleanup-py
+
+De toda esta lista, mac-cleanup-py es el vecino más cercano: un limpiador de línea de comandos cuyo código puedes leer. Si ya usas Python y te gusta instalar con pip o Homebrew, cumple. Cambiar es sobre todo cuestión de vocabulario. Los módulos con nombre pasan a ser secciones numeradas, y se eligen con `--only`.
+
+## Los módulos pasan a ser números de sección {/* #modules-become-section-numbers */}
+
+| En mac-cleanup-py | En macleanup |
+|---|---|
+| `pip3 install` o `brew install` | `npx macleanup`, o un [checkout de git sin Node](/getting-started/installation#method-3--direct-git-checkout-no-node-required) |
+| Vaciar la caché | Secciones [3](/reference/sections#section-3--package-manager-caches) y [5](/reference/sections#section-5--user-caches) |
+| Eliminar registros | [Sección 7](/reference/sections#section-7--logs) |
+| Un módulo por herramienta | `--only` con [números de sección](/reference/sections) |
+| Un conjunto de módulos guardado | [Perfiles](/reference/profiles) y [`~/.macleanuprc`](/reference/configuration) |
+
+Lo que ganas son la sección 12 (restos de apps) y la 21 (apps sin uso). Ninguna de las dos se ejecuta como parte de `--all`.
+
+## Desde un clon, con bash y nada más {/* #from-a-clone-with-bash-and-nothing-else */}
+
+1. Clónalo y lista las secciones. Sin Python, sin Node.
+
+   ```bash
+   git clone https://github.com/aoneahsan/macleanup.git
+   cd macleanup
+   chmod +x macleanup.sh
+   ./macleanup.sh --list
+   ```
+
+2. Mira la vista previa de las tres secciones que ocupan el lugar de tu lista de módulos.
+
+   ```bash
+   ./macleanup.sh --only "3,5,7" --dry-run
+   ```
+
+3. ¿La usas dentro de tus propios scripts? El flujo de eventos es NDJSON, y [`--json-events`](/reference/json-events) documenta su esquema.
+
+   ```bash
+   ./macleanup.sh --only "3,5,7" --dry-run --json-events
+   ```
+
+## Datos de mac-cleanup-py, con fecha {/* #mac-cleanup-pys-rows-dated */}
+
+<RivalFacts slug="mac-cleanup-py" />

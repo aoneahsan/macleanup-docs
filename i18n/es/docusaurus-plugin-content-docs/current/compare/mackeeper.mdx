@@ -1,0 +1,53 @@
+---
+title: "Pasar de MacKeeper a macleanup"
+description: "Las secciones de macleanup para la limpieza y el desinstalador de MacKeeper, qué tendrías que buscar aparte, como antivirus y VPN, y una tabla con fechas."
+topics: [compare, migration]
+keywords: [mackeeper alternative, mackeeper vs macleanup, mac cleanup without subscription]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Pasar desde MacKeeper
+
+MacKeeper es una suscripción con antivirus, una VPN, bloqueo de adware y vigilancia de filtraciones alrededor de la limpieza. macleanup es solo la limpieza. Si dependes de algo de lo demás, busca un reemplazo antes de tocar tu suscripción; nada de aquí ocupa su lugar.
+
+## Qué parte de la suscripción cubre esto {/* #which-part-of-the-subscription-this-covers */}
+
+| En MacKeeper | En macleanup |
+|---|---|
+| Archivos basura y apps sin uso | [`--profile minimal`](/reference/profiles) y la [sección 21](/reference/sections#section-21) |
+| Desinstalador que quita los restos | Secciones [21](/reference/sections#section-21) y [12](/reference/sections#section-12--orphaned-app-data) |
+| Antivirus, VPN, bloqueo de adware, vigilancia de identidad | Nada |
+| Soporte por chat 24/7 | [Incidencias en GitHub](https://github.com/aoneahsan/macleanup/issues) |
+
+## Probarla antes de cancelar nada {/* #trying-it-before-you-cancel-anything */}
+
+1. Mira la vista previa del lote seguro. La línea de comandos no pide ninguna cuenta.
+
+   ```bash
+   npx macleanup --dry-run --all
+   ```
+
+2. Guarda esa vista previa en un archivo en tu escritorio y léela a tu ritmo.
+
+   ```bash
+   npx macleanup --dry-run --all --no-color > ~/Desktop/macleanup-preview.txt
+   ```
+
+3. Mira qué apps llevas 100 días sin abrir, el umbral predeterminado.
+
+   ```bash
+   npx macleanup --only 21 --dry-run
+   ```
+
+4. Que la primera ejecución real sea una sola sección pequeña, no el lote.
+
+   ```bash
+   npx macleanup --only 8
+   ```
+
+La sección 8 quita solo tus archivos temporales del primer nivel con al menos dos días, y los elimina directamente. Solo una copia de seguridad los devuelve.
+
+## Planes y datos de MacKeeper, con fecha {/* #mackeepers-plans-and-rows-dated */}
+
+<RivalFacts slug="mackeeper" />

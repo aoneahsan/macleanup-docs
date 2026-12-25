@@ -1,0 +1,52 @@
+---
+title: "Pasar de OnyX a macleanup"
+description: "Qué secciones de macleanup cubren la limpieza de cachés y el mantenimiento de OnyX, qué se queda en OnyX, como los ajustes ocultos, y una tabla con fechas."
+topics: [compare, migration]
+keywords: [onyx alternative mac, onyx vs macleanup, mac maintenance command line]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Pasar desde OnyX
+
+OnyX publica una versión distinta para cada versión de macOS. macleanup es un solo script para macOS 11 y posteriores. Si abres OnyX por sus ajustes ocultos del Finder, el Dock y Safari, o para verificar archivos del sistema, consérvala: nada de eso está aquí. Lo que se traslada son sus tareas de limpieza, y cada una tiene un número de sección.
+
+## Las pestañas de OnyX y la lista de secciones {/* #onyxs-tabs-against-the-section-list */}
+
+| En OnyX | En macleanup |
+|---|---|
+| Eliminar cachés | Secciones [5](/reference/sections#section-5--user-caches), [6](/reference/sections#section-6), [19](/reference/sections#section-19--browser-caches) y [27](/reference/sections#section-27--macos-ui-maintenance) |
+| Desinstalar aplicaciones | [Sección 21](/reference/sections#section-21), apps inactivas durante un número de días |
+| Tareas de mantenimiento | La [sección 13](/reference/sections#section-13--system-maintenance-periodic) ejecuta `periodic` y necesita sudo |
+| Ajustes ocultos del Finder, el Dock y Safari | Nada |
+| Verificar archivos del sistema, reconstruir bases de datos | Nada |
+
+## Rehacer tu rutina de OnyX {/* #rebuilding-your-onyx-routine */}
+
+1. Mira la vista previa de todas las capas de caché como un solo perfil. Los registros van incluidos.
+
+   ```bash
+   npx macleanup --profile cache-only --dry-run
+   ```
+
+2. ¿No tienes a mano la contraseña de administrador? La sección 6 necesita sudo, y con `--no-sudo` se omite entera en lugar de ejecutarse a medias.
+
+   ```bash
+   npx macleanup --profile cache-only --no-sudo --dry-run
+   ```
+
+3. Busca algo que OnyX nunca lista: datos de apps que ya quitaste.
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+4. Elige la sección que más confianza te dé, ejecútala sola y lee su pregunta antes de responder.
+
+   ```bash
+   npx macleanup --only 7
+   ```
+
+## OnyX, según lo describían sus páginas {/* #onyx-as-its-pages-described-it */}
+
+<RivalFacts slug="onyx" />

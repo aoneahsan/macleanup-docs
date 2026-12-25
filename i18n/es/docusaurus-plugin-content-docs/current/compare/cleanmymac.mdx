@@ -1,0 +1,56 @@
+---
+title: "Pasar de CleanMyMac a macleanup"
+description: "Qué secciones de macleanup cubren lo que limpia CleanMyMac, qué vistas previas ejecutar primero, qué no hace macleanup y una tabla de datos con fechas."
+topics: [compare, migration]
+keywords: [cleanmymac alternative, move from cleanmymac, cleanmymac free alternative]
+---
+
+import RivalFacts from '@site/src/components/RivalFacts';
+
+# Pasar desde CleanMyMac
+
+CleanMyMac decide por ti en una sola ventana, y además busca malware, actualiza tus programas y ajusta el rendimiento. Si usas eso, quédate con ella. macleanup solo limpia: lista las rutas y te pregunta sección por sección.
+
+No tienes que elegir hoy. Deja CleanMyMac instalada mientras pruebas esto; nada de lo que sigue la toca.
+
+## Los módulos de CleanMyMac, por número de sección {/* #cleanmymacs-modules-by-section-number */}
+
+| En CleanMyMac | En macleanup |
+|---|---|
+| Cachés y registros antiguos | [Secciones 5 y 7](/reference/sections#section-5--user-caches), o `--profile minimal` |
+| Basura de Xcode | [Sección 1](/reference/sections#section-1--xcode-caches-deriveddata-simulators) |
+| Desinstalar una app con sus restos | [Sección 21](/reference/sections#section-21), para apps inactivas |
+| Restos de apps que ya no están | [Sección 12](/reference/sections#section-12--orphaned-app-data) |
+| Búsqueda de malware, actualización de programas, herramientas de rendimiento | Nada. macleanup solo limpia |
+
+## Una primera semana con las dos instaladas {/* #a-first-week-with-both-installed */}
+
+1. Imprime la lista de secciones. A partir de aquí eliges por número.
+
+   ```bash
+   npx macleanup --list
+   ```
+
+2. Mira la vista previa del barrido semanal, el perfil al que apunta la fila de cachés y registros. No toca el Basurero.
+
+   ```bash
+   npx macleanup --profile minimal --dry-run
+   ```
+
+3. Con esas rutas leídas, pregunta qué dejaron las apps eliminadas.
+
+   ```bash
+   npx macleanup --only 12 --dry-run
+   ```
+
+4. Antes de la primera ejecución real, lee [los límites de una vista previa](/before-you-run/dry-run#the-honest-limits-of-a-preview). La sección 5 barre `~/Library/Caches`, que macOS y tus apps vuelven a llenar. Después ejecútala sola; el informe queda en `~/.macleanup/reports/`.
+
+   ```bash
+   npx macleanup --only 5
+   ```
+
+5. ¿Echas de menos una ventana? [La app de escritorio](/desktop-app/overview) ejecuta el mismo script. Sus [planes](/desktop-app/plans) solo cuentan las ejecuciones reales; las vistas previas siguen siendo gratis.
+
+## Precios y datos de CleanMyMac, tal como los encontramos {/* #cleanmymacs-prices-and-rows-as-we-found-them */}
+
+<RivalFacts slug="cleanmymac" />

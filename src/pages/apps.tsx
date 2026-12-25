@@ -13,7 +13,7 @@ const say = speaker(words);
 export default function Apps(): ReactNode {
   return (
     <Layout title={say(APPS_PAGE.metaTitle)} description={say(APPS_PAGE.description)}>
-      <main className="container margin-vert--xl">
+      <main className={`container margin-vert--xl ${styles.page}`}>
         <Heading as="h1">{say(APPS_PAGE.title)}</Heading>
         <p className={styles.lead}>{say(APPS_PAGE.lead)}</p>
         <div className={styles.grid}>

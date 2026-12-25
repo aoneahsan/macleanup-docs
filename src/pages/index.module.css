@@ -233,3 +233,28 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* The main button keeps the bright jade of dark mode in both modes: it has to stand out on the dark jade hero. */
+.buttons :global(.button--secondary):not(:global(.button--outline)) {
+  --ifm-button-background-color: #6ccfa5;
+  --ifm-button-border-color: #6ccfa5;
+  --ifm-button-color: #08130f;
+}
+
+.buttons :global(.button--secondary):not(:global(.button--outline)):hover {
+  --ifm-button-background-color: #8ddbb9;
+  --ifm-button-border-color: #8ddbb9;
+}
+
+/* On the smallest phones the first button stays above the fold in every language. */
+@media (max-width: 480px) {
+  .heroBanner { padding-top: 1.75rem; }
+  .heroTagline { margin-bottom: 1rem; }
+  .heroCode { margin-bottom: 1rem; }
+}
+
+@media (max-width: 360px) {
+  .heroTitle { font-size: 2rem; }
+  .heroTagline { font-size: 0.95rem; margin-bottom: 0.75rem; line-height: 1.45; }
+  .buttons :global(.button) { max-width: 100%; padding-inline: 1rem; font-size: 1.05rem; white-space: normal; }
+}

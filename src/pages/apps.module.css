@@ -6,3 +6,12 @@
 .kicker { font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ifm-color-primary-darker); }
 .title { margin: 0; font-size: 1.35rem; }
 .here { margin-top: auto; font-weight: 700; color: var(--ifm-color-primary-darker); }
+/* A small phone keeps the first card's button in view without a scroll. */
+@media (max-width: 480px) {
+  .page { margin-block: 1.25rem 3rem !important; }
+  .page h1 { font-size: 1.75rem; margin-bottom: .75rem; }
+  .lead { font-size: 1rem; margin-bottom: 0; }
+  .grid { margin-top: 1rem; }
+  .card { gap: .5rem; padding: 1.1rem; }
+  .card p { margin-bottom: .25rem; }
+}

@@ -13,6 +13,17 @@ import styles from './styles.module.css';
 const say = speaker({...common, ...words});
 const PERSON = {'@id': 'https://aoneahsan.com/#person'};
 
+/** Search results cut a title near 60 characters, so a long one drops the site name, then the product name. */
+function pageTitle(named: string, title: string): string {
+  if (`${named} | macleanup`.length <= 60) return `${named} | macleanup`;
+  return named.length <= 60 ? named : `${title} | macleanup`;
+}
+
+/** An English description under 140 characters also says whose page it is; a search result has room for it. */
+function describe(text: string, locale: string): string {
+  return locale === 'en' && text.length < 140 ? `macleanup docs: ${text}` : text;
+}
+
 /** One product's page, as `plugins/ecosystem-pages.ts` hands it over (src/data/ecosystem-details.json). */
 export type ProductPage = {id: string; title: string; description: string; intro: string; sections: {q: string; a: string}[]};
 
@@ -26,6 +37,7 @@ export default function EcosystemDetail({page}: {page: ProductPage}): ReactNode 
   const product = PRODUCTS.find(({id}) => id === page.id);
   if (!product) throw new Error(`EcosystemDetail: ${page.id} is not in the roster`);
   const visit = product.visitName ?? product.name;
+  const named = `${product.name}: ${page.title}`;
   const graph = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -40,8 +52,8 @@ export default function EcosystemDetail({page}: {page: ProductPage}): ReactNode 
       : {'@type': 'SoftwareApplication', name: product.name, url: product.url, applicationCategory: product.category, operatingSystem: product.os, creator: PERSON},
   };
   return (
-    <Layout title={`${product.name}: ${page.title}`} description={page.description}>
-      <Head><script type="application/ld+json">{JSON.stringify(graph)}</script></Head>
+    <Layout title={named} description={describe(page.description, LANGUAGE.code)}>
+      <Head><title>{pageTitle(named, page.title)}</title><script type="application/ld+json">{JSON.stringify(graph)}</script></Head>
       <main className="container margin-vert--xl">
         <Link className={styles.back} to="/ecosystem"><span aria-hidden="true">{BACK} </span>{say('All products from Zaions')}</Link>
         <div className={styles.head}>

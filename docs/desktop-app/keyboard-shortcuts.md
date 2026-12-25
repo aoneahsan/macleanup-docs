@@ -1,6 +1,6 @@
 ---
 title: Desktop app keyboard shortcuts
-description: "The macleanup Mac app's shortcuts: six you can rebind, such as ⌘K to search and ⌘P to preview, and the Mac menu's own, such as ⌘N, ⌘Y and ⌘, which stay as they are."
+description: "The Mac app's shortcuts: six you can rebind, such as ⌘K to search and ⌘P to preview, and the Mac menu's own, such as ⌘N, ⌘Y and ⌘, which stay as they are."
 topics: [desktop-app, keyboard, shortcuts]
 sidebar_position: 6
 sidebar_label: Keyboard shortcuts

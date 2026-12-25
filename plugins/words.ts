@@ -20,14 +20,19 @@ export function speakerFor(part: string): (sentence: string) => string {
   return (sentence) => sentenceIn(words, LOCALE, sentence);
 }
 
-type Node = {type: string; url?: string; children?: Node[]};
+type Node = {type: string; url?: string; data?: {hProperties?: Record<string, string>}; children?: Node[]};
 const PRODUCT_PAGE = /^https:\/\/macleanup\.aoneahsan\.com(\/[\w/-]*)?(#.*)?$/;
+/** Our own sites and our own project pages. Search engines follow these; a link to anyone else carries `nofollow`. */
+const OURS =
+  /^https:\/\/([\w-]+\.)*(aoneahsan|zaions|trizlink|nativeupdate|emporacommerce|lifewellapp|playrentparty)\.com(\/|$)|^https:\/\/(github\.com\/aoneahsan|www\.npmjs\.com\/(package\/|~aoneahsan)|www\.linkedin\.com\/in\/aoneahsan)/;
 
-/** Markdown links to a page of the macleanup website open it in the language of the page they are on. */
+/** Markdown links to the macleanup website open the page's own language; links to other companies are not followed. */
 export function productLinks() {
   const visit = (node: Node): void => {
     const page = LOCALE === 'en' ? null : PRODUCT_PAGE.exec(node.url ?? '');
     if (page) node.url = `https://macleanup.aoneahsan.com/${LOCALE}${page[1] === '/' ? '' : page[1] ?? ''}${page[2] ?? ''}`;
+    if (/^https?:/.test(node.url ?? '') && node.type !== 'image' && !OURS.test(node.url ?? ''))
+      node.data = {...node.data, hProperties: {...node.data?.hProperties, rel: 'noopener noreferrer nofollow'}};
     node.children?.forEach(visit);
   };
   return visit;

@@ -1,6 +1,6 @@
 # Packages — macleanup docs
 
-Last Updated: 2026-12-25
+Last Updated: 2027-01-01
 
 Yarn 4, Node 26.13.1 LTS (`.nvmrc`, `engines.node >=26.13.1`; build sets `NODE_OPTIONS=--no-experimental-webstorage`: Docusaurus's SSG sandbox copies every
 Node global, and Node 26's disabled `localStorage` getter otherwise prints an ExperimentalWarning; re-check when
@@ -52,3 +52,9 @@ The script fonts are `@fontsource-variable/*`, self-hosted, loaded only by the l
 2026-12-25, security pass: every advisory with a fix inside the current ranges is applied (cross-spawn, mermaid, dompurify, katex, es-toolkit, ws, terser, semver, tar 8 through node-gyp 13.2.0). What `yarn npm audit --all --recursive` still lists sits inside Docusaurus 3.10.2 (tinypool 1, sockjs with websocket-driver 0.7, copy-webpack-plugin with serialize-javascript 6, express with qs, cheerio 1.2). It runs only on the machine that builds the site, on our own pages, and none of it reaches a reader. Re-check at the next Docusaurus release.
 
 2026-12-25, evening: the five Noto script faces 6.0.0, released the same day. Their letter maps were split again, so every letter used on our pages was checked against the new maps, and the pages were compared with the old ones.
+
+## 2027-01-01: every package at its latest
+
+- **`package.json`:** 7 updated; no majors.
+- Node 26.15.1; indirect packages refreshed inside their ranges.
+- This section replaces older notes below that say otherwise.

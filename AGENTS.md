@@ -1,6 +1,6 @@
 # macleanup-docs — Project Rules
 
-<!-- fleet:node-26-13-1 v1 --> Node 26.13.1 LTS (.nvmrc), packages latest — 2026-11-16
+<!-- fleet:node-26-15-1 v1 --> Node 26.15.1 LTS (.nvmrc), packages latest — 2027-01-01
 
 **Type:** Docusaurus 3 documentation site for the npm package `macleanup`
 **Live:** https://macleanup-docs.aoneahsan.com (GitHub Pages)
